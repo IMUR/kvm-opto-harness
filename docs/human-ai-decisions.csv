@@ -48,3 +48,7 @@ Publish,Keep this decision record,H,
 Publish,"Redo the diagrams from scratch: show every channel, clearer layout",H,First version showed only two channels; Mermaid layout was messy
 Publish,"Diagram set (circuit, system, board maps, cable), drop Mermaid, generate board maps from the KiCad files",AI,
 Publish,Add charts to the decision record,H,
+Publish,Explain in the README why ESP-KVM's suggested PC817 module is not enough,H,
+Publish,Make the README readable at a glance,H,
+Publish,"README structure: at-a-glance table, module comparison table, collapsed layout section",AI,
+Publish,Move the decision record to the repository root,H,

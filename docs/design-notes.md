@@ -16,6 +16,7 @@ Reasons behind the choices, so they can be argued with.
 
 ## Isolation
 
+- **Why optos at all.** The KVM and the target usually run from different supplies. A shared ground through the front-panel header invites ground loops and back-feeding through pins you did not plan for. With optos, only light crosses the ATX side of the board.
 - The only parts that bridge the two sides are the optos. The gap between their pin rows is the barrier.
 - A custom KiCad design rule (`atx-opto.kicad_dru`) requires 5 mm between any copper in the KVM net class and any in the TARGET class. An edit that closes the gap fails DRC. This is far more than a 5 V system needs electrically; it is there to make the separation obvious and hard to break by accident.
 - KVM ground is a pour on the back copper under the KVM half only. The target half has no pour and no common return: PWR-, PLED- and RST- are three separate nets.

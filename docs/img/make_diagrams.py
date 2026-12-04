@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate every diagram in docs/img/ plus docs/human-ai-decisions.md.
+"""Generate every diagram in docs/img/ plus HUMAN-AI-DECISIONS.md at the repo root.
 
     python3 docs/img/make_diagrams.py
 
@@ -584,9 +584,9 @@ def decisions():
         "(Anthropic's Claude) over several sessions. This page records which decisions came from whom, so a "
         "reviewer can tell a requirement the owner set from a detail the AI chose, and push hardest on the second kind.",
         "",
-        "![Who made each design decision, overall and by phase](img/decisions-by-phase.svg)",
+        "![Who made each design decision, overall and by phase](docs/img/decisions-by-phase.svg)",
         "",
-        "![Decisions in order, coloured by who made them](img/decisions-timeline.svg)",
+        "![Decisions in order, coloured by who made them](docs/img/decisions-timeline.svg)",
         "",
         f"Of the {known} decisions whose origin is recorded, the human made {hum} "
         f"({100 * hum / known:.0f} %, including {total.get('H<-AI', 0)} chosen from options the AI laid out), "
@@ -626,14 +626,14 @@ def decisions():
         "`?` rather than guessed.",
         "- One row per decision that shaped the design or the docs. Mechanical steps (re-running DRC, re-exporting "
         "files) are not counted. The weighting is by count, not importance.",
-        "- The data lives in `human-ai-decisions.csv`; this page and the chart are generated from it by "
-        "`img/make_diagrams.py`. Edit the CSV, then re-run the script.",
+        "- The data lives in `docs/human-ai-decisions.csv`; this page and the charts are generated from it by "
+        "`docs/img/make_diagrams.py`. Edit the CSV, then re-run the script.",
         "- The owner can correct any row. If you contribute, add your decisions with your handle in the `who` column.",
         "",
     ]
-    with open(os.path.join(REPO, "docs", "human-ai-decisions.md"), "w") as f:
+    with open(os.path.join(REPO, "HUMAN-AI-DECISIONS.md"), "w") as f:
         f.write("\n".join(lines))
-    print("wrote docs/human-ai-decisions.md")
+    print("wrote HUMAN-AI-DECISIONS.md")
 
 
 if __name__ == "__main__":

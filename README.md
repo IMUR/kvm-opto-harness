@@ -1,134 +1,132 @@
 # kvm-opto-harness
 
-**An ATX power-control board for [ESP-KVM](https://github.com/espkvm/espkvm).**
-
-ESP-KVM turns an ESP32-P4 and an HDMI-to-CSI adapter into a browser IP-KVM. Its power and reset control needs an optocoupler or relay between the P4 and the target PC's front-panel header. This board is that stage as a proper PCB, with power-LED sensing added: the P4 can press the target's power button and read its power LED with no electrical connection between the two machines. Rev 2 also carries a switched USB pass-through and stacks under the HDMI-to-CSI adapter.
-
-It is designed, measured and documented around ESP-KVM on the [hardware below](#reference-hardware). Nothing in the circuit is ESP-specific, so it should serve any 3.3 V controller that needs isolated ATX control, a DIY [PiKVM](https://docs.pikvm.org/) included, but those uses are untested.
-
-Free to use, change and build. Critique is the point of publishing it: see [Review wanted](#review-wanted).
-
-The design was worked out by a person and an AI assistant together. [docs/human-ai-decisions.md](docs/human-ai-decisions.md) records which decisions came from whom, so you can weigh them accordingly.
+**An isolated ATX power-control board for [ESP-KVM](https://github.com/espkvm/espkvm).** It lets the ESP32-P4 press the target PC's power button and read its power LED, with no electrical connection between the two machines.
 
 | Rev 2 (current) | Rev 1 |
 |---|---|
 | ![rev 2](rev2/docs/atx-opto-board.png) | ![rev 1](rev1/docs/atx-opto-board.png) |
-| 45 x 30 mm, right-angle connectors, USB pass-through | 57 x 41 mm, vertical connectors, ATX only |
+| 45 x 30 mm, stacks under the capture board, USB pass-through | 57 x 41 mm, ATX only |
 
-## Status: read this first
+## At a glance
 
-- **The circuit is proven, the PCBs are not.** The two-opto circuit was built as a hand-wired harness and measured on real hardware. Neither PCB revision has been fabricated or powered yet.
-- Both boards pass KiCad DRC, including a custom rule that keeps 5 mm between the KVM side and the target side, and each board's netlist is checked against the intended circuit by script.
-- Rev 2 has three dimensions that were estimated and need a caliper check before you order. They are listed in [rev2/README.md](rev2/README.md#open-items).
-
-If you build one, please open an issue with what you found. A photo and a line saying "works on board X" is useful.
-
-## Reference hardware
-
-What the author builds with. All three P4 boards are on ESP-KVM's tested-boards list.
-
-| Part | Role | Notes for this harness |
-|---|---|---|
-| [Waveshare ESP32-P4-WIFI6](https://docs.waveshare.com/ESP32-P4-WIFI6) | KVM | Has the 4-pin MX1.25 USB header that rev 2's J3 cable plugs into |
-| [Waveshare ESP32-P4-ETH](https://docs.waveshare.com/ESP32-P4-ETH) | KVM | Same 4-pin MX1.25 USB header. ESP-KVM's default board |
-| [Waveshare ESP32-P4-WIFI6-POE-ETH](https://docs.waveshare.com/ESP32-P4-WIFI6-POE-ETH) | KVM | Has its own USB-A port for a direct cable to the target, so the harness's USB section is left unpopulated |
-| [Waveshare HDMI to CSI Adapter](https://www.waveshare.com/wiki/HDMI_to_CSI_Adapter) (TC358743XBG) | Video capture | Rev 2's 45 x 30 mm outline and hole pattern were taken from this adapter's outline drawing (HC100F) |
-| [52Pi EP-0214](https://wiki.52pi.com/index.php?title=EP-0214) (TC358743XBG) | Video capture | Same chip. Its outline and hole positions are **not verified** against rev 2: measure before relying on the stack |
-
-ATX control uses up to three GPIOs and one ground on any of the P4 boards. Only the USB pass-through and the stacking depend on which boards you have.
-
-## Populate what you need
-
-The PCB is a platform: every channel is independent, and you solder only what your setup uses.
-
-| Example | What gets soldered |
+| | |
 |---|---|
-| P4-WIFI6-POE-ETH managing a Raspberry Pi (the author's) | Two optos, three resistors, a 3-pin header on the P4 side, a 4-pin header on the Pi side. No USB, no switch, no reset |
-| P4-ETH or P4-WIFI6 managing an ATX PC | Everything: both optos (reset optional), all four connectors, the USB-C breakout and the 5 V switch |
-| Just a remote power button | One opto, two resistors, two 2-pin headers |
+| **Built for** | ESP-KVM on a Waveshare ESP32-P4 ([hardware list](#reference-hardware)). Should suit any 3.3 V KVM, PiKVM included, but that is untested |
+| **Does** | Presses power (and optionally reset). Reads the power LED. Rev 2: passes USB through, with a 5 V switch |
+| **Isolation** | PC817 optocouplers. The KVM and the target never share a ground |
+| **Parts** | 1 to 3 PC817s, 2 to 5 resistors, PicoBlade headers. All through-hole. [Fit only what you need](#populate-what-you-need) |
+| **Status** | ⚠️ The circuit is proven as a hand-wired harness. **Neither PCB has been fabricated yet** |
+| **Licence** | Free: [CERN-OHL-P v2](LICENSE) |
+| **Made by** | A person and an AI assistant. [Who decided what](HUMAN-AI-DECISIONS.md) |
 
-![Rev 2 board map, footprints coloured by channel](docs/img/board-map-rev2.svg)
+**Jump to:** [Build it](#build-it) · [Wiring](docs/wiring.md) · [Parts](docs/sourcing.md) · [First power-up](docs/first-power-up.md) · [Design notes](docs/design-notes.md) · [Review wanted](#review-wanted)
 
-The pin order keeps every useful subset on adjacent pins, so shorter headers drop into the same footprints. Details and part lists: [docs/build-variants.md](docs/build-variants.md).
+## Why not the PC817 module ESP-KVM suggests?
+
+ESP-KVM's docs suggest [generic PC817 modules](https://espkvm.io/modules/pc817/) with screw terminals. That works, and it is the quickest route. This board is for a tidier, single-board build:
+
+| | Generic PC817 modules | This board |
+|---|---|---|
+| Boards | Two: one for power and reset, one for LED sense | One |
+| Power-LED sense | Stock input resistor (about 1 kΩ) is sized for logic drive; ESP-KVM suggests swapping it if the reading jumps around | Designed in from the start, sized for motherboard LED current |
+| P4 boot | Depends on the module | 10 kΩ pull-down holds the button released while the P4 boots or flashes |
+| Wiring | Screw terminals, loose wires | Keyed PicoBlade plugs; a Y-cable keeps the case button working |
+| Mounting | Loose in the case | Stacks under the HDMI-to-CSI adapter (rev 2) |
+| USB | Separate cable | Optional pass-through with a 5 V switch (rev 2) |
+| Tested | ESP-KVM's page says it was written from the datasheet, not yet run on one | Circuit measured as a hand-wired harness; PCB not yet built |
+
+Already have a module that works? Keep it. Nothing here needs different firmware.
 
 ## What it does
 
-| Channel | Direction | How |
-|---|---|---|
-| Power button | KVM -> target | GPIO -> 390 ohm -> PC817. The opto's transistor shorts the PWR_SW pair, like a finger on the button. A 10 k pull-down keeps it released while the KVM boots. |
-| Power-LED sense | target -> KVM | The motherboard's PLED pair drives a second PC817 through 390 ohm. Its transistor pulls a KVM GPIO low when the target is on. |
-| Reset | KVM -> target | Same as the power button. Fit it if you want it. |
-| USB (rev 2) | straight through | D+, D-, GND pass through. 5 V goes through a slide switch that ships OFF. **Not isolated.** |
-
-Where it sits in an ESP-KVM build:
-
 ![How the harness connects an ESP-KVM to the target PC](docs/img/system.svg)
 
-The circuit, every channel:
+| Channel | Direction | In one line |
+|---|---|---|
+| Power button | P4 → target | GPIO high lights the opto; its transistor shorts PWR_SW like a finger on the button |
+| Power-LED sense | target → P4 | The motherboard's LED current lights a second opto; the P4 pin reads low when the target is on |
+| Reset (optional) | P4 → target | Same as the power button |
+| USB (rev 2) | straight through | D+, D−, G pass through; 5 V goes through a switch that ships OFF. **Not isolated** |
 
 ![Circuit: power button, power-LED sense, optional reset, and the rev 2 USB pass-through](docs/img/circuit.svg)
 
-Full schematics: [rev 2](rev2/docs/atx-opto-schematic.png) ([PDF](rev2/docs/atx-opto-schematic.pdf)), [rev 1](rev1/docs/atx-opto-schematic.png) ([PDF](rev1/docs/atx-opto-schematic.pdf)).
+Full schematics: [rev 2](rev2/docs/atx-opto-schematic.png) · [rev 1](rev1/docs/atx-opto-schematic.png) (PDFs next to them).
 
-Why optos and not a transistor or a direct wire: the KVM and the target usually run from different supplies. A shared ground through the front-panel header invites ground loops and back-feeding through pins you did not plan for. With optos, the only things crossing the board are light and (on rev 2) the USB cable you would have plugged in anyway.
+## Populate what you need
+
+Every channel is independent. Solder only what your setup uses.
+
+| Setup | Solder |
+|---|---|
+| P4-WIFI6-POE-ETH managing a Raspberry Pi (the author's) | 2 optos, 3 resistors, a 3-pin header (P4 side), a 4-pin header (Pi side). No USB, switch or reset |
+| P4-ETH or P4-WIFI6 managing an ATX PC | Everything, reset optional |
+| Just a remote power button | 1 opto, 2 resistors, two 2-pin headers |
+
+![Rev 2 board map, footprints coloured by channel](docs/img/board-map-rev2.svg)
+
+Shorter headers drop into the same footprints. Details: [docs/build-variants.md](docs/build-variants.md).
 
 ## Which revision
 
 | | Rev 1 | Rev 2 |
 |---|---|---|
-| Size | 57.15 x 40.64 mm, four M3 holes | 45 x 30 mm, three M2.5 holes on the Waveshare HDMI to CSI Adapter's pattern |
-| KVM connector | PicoBlade 1x4, vertical | PicoBlade 1x4, right-angle |
-| Target connector | PicoBlade 1x6, vertical | PicoBlade 1x6, right-angle (pin numbering reversed, see its README) |
-| USB pass-through | no | yes: PicoBlade in, USB-C breakout out, 5 V switch |
-| Risk | Simplest board, nothing estimated | Three estimated dimensions to verify |
+| Size | 57 x 41 mm, four M3 holes | 45 x 30 mm, three M2.5 holes matching the capture board |
+| Connectors | Vertical PicoBlade | Right-angle PicoBlade |
+| USB pass-through | No | Yes |
+| Risk | Lowest: nothing estimated | Three dimensions to check with calipers first ([list](rev2/README.md#open-items)) |
 
-Pick rev 1 if you only want power control and the least to go wrong. Pick rev 2 if you want one tidy stack with the capture board and the USB cable routed through it.
+## Build it
 
-## Using it
+1. **Order the PCB.** Upload the Gerber zip from `rev1/` or `rev2/` to any fab (2 layers, 1.6 mm).
+2. **Buy parts** for the channels you want: [docs/sourcing.md](docs/sourcing.md).
+3. **Make the cable:** [docs/wiring.md](docs/wiring.md).
+4. **Meter checks before connecting both machines:** [docs/first-power-up.md](docs/first-power-up.md).
+5. **Firmware:** set the pins and polarity in ESP-KVM, then enable ATX control ([pin table](docs/wiring.md#kvm-side)).
 
-1. Order the board: upload the Gerber zip in the revision folder to any PCB fab (2 layers, 1.6 mm).
-2. Decide which channels you need ([docs/build-variants.md](docs/build-variants.md)) and buy those parts: part numbers, distributor links and search terms are in [docs/sourcing.md](docs/sourcing.md). Everything is through-hole.
-3. Make the cable: [docs/wiring.md](docs/wiring.md).
-4. Do the meter checks before connecting both machines: [docs/first-power-up.md](docs/first-power-up.md).
+## Reference hardware
 
-Firmware side: [docs/wiring.md](docs/wiring.md#kvm-side) has the pin mapping for ESP-KVM, plus PiKVM's default GPIOs for anyone trying it there.
+What the author builds with. The three P4 boards are on ESP-KVM's tested list.
+
+| Part | Role | Note |
+|---|---|---|
+| [Waveshare ESP32-P4-WIFI6](https://docs.waveshare.com/ESP32-P4-WIFI6) | KVM | 4-pin USB header fits rev 2's J3 |
+| [Waveshare ESP32-P4-ETH](https://docs.waveshare.com/ESP32-P4-ETH) | KVM | Same header; ESP-KVM's default board |
+| [Waveshare ESP32-P4-WIFI6-POE-ETH](https://docs.waveshare.com/ESP32-P4-WIFI6-POE-ETH) | KVM | Own USB-A port to the target; leave the harness USB section empty |
+| [Waveshare HDMI to CSI Adapter](https://www.waveshare.com/wiki/HDMI_to_CSI_Adapter) | Capture | Rev 2's outline and holes come from its drawing |
+| [52Pi EP-0214](https://wiki.52pi.com/index.php?title=EP-0214) | Capture | Same chip; fit against rev 2 **not verified** |
 
 ## Review wanted
 
-Things I would most like a second pair of eyes on:
+Critique is the point of publishing this. Most wanted:
 
-- **Use outside ESP-KVM, PiKVM in particular.** Designed and measured with ESP-KVM on an ESP32-P4. The mapping to PiKVM's ATX GPIOs is on paper only. In particular the sense output is active low and needs a pull-up.
-- **Chassis LED in parallel with the sense opto.** With the case LED still connected, it shares current with the opto. Estimated to leave about 2 mA for the opto, not measured.
-- **Motherboards that drive PLED at 3.3 V or with a large series resistor.** 390 ohm may leave too little current.
-- **USB pass-through at high speed** through a 2.54 mm header and a hand-soldered breakout (rev 2). Fine on paper for keyboard and mouse, untested.
-- **52Pi EP-0214 fit.** Whether its outline and holes match rev 2, which was drawn from the Waveshare adapter.
-- **USB-C breakout CC resistors.** Whether to require 5.1 kΩ CC pull-downs on the breakout, or put them on the harness, for C-to-C cables.
-- **Footprints** for the slide switch and the PicoBlade right-angle headers (rev 2).
-- Anything in [docs/design-notes.md](docs/design-notes.md) you think is wrong.
+- **PLED current.** Is 390 Ω right for motherboards that drive the LED weakly, or with the case LED still connected (estimated about 2 mA left for the opto)? ESP-KVM suggests 220 to 330 Ω for modules that read unreliably.
+- **PiKVM and other KVMs.** Mapping is on paper only; the sense output is active low and needs a pull-up.
+- **USB.** High-speed through a header and hand-soldered breakout; CC resistors for C-to-C cables.
+- **Rev 2 footprints:** the slide switch and right-angle PicoBlades. **EP-0214 fit.**
+- Anything in [docs/design-notes.md](docs/design-notes.md).
 
-Open an issue for any of it. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Open an issue ([CONTRIBUTING.md](CONTRIBUTING.md)). Build reports, even "works on board X" with a photo, are very welcome.
 
-## Repository layout
+<details>
+<summary><b>Repository layout</b></summary>
 
 | Path | What |
 |---|---|
-| `rev1/`, `rev2/` | One self-contained KiCad 7 project per revision (opens in KiCad 8 and 9), with `fab/` Gerbers and drills, a ready-to-upload Gerber zip, `docs/` (schematic PDF, render, BOM, DRC report) and `tools/` |
+| `HUMAN-AI-DECISIONS.md` | Who decided what, with charts (data in `docs/human-ai-decisions.csv`) |
+| `rev1/`, `rev2/` | Self-contained KiCad 7 projects (open in 8 and 9): `fab/` Gerbers and drills, a ready Gerber zip, `docs/` (schematic, render, BOM, DRC report), `tools/` |
 | `docs/build-variants.md` | Which parts to fit for which setup |
 | `docs/sourcing.md` | Part numbers, where to buy, PicoBlade naming, crimping |
-| `docs/img/` | Diagrams, all generated by `docs/img/make_diagrams.py` (board maps are read from the KiCad files) |
-| `docs/human-ai-decisions.md` | Who decided what: the human/AI decision record for this design |
 | `docs/wiring.md` | Cable, front-panel header, KVM pin mapping |
 | `docs/first-power-up.md` | Meter checks before first use |
 | `docs/design-notes.md` | Why the circuit and layout are the way they are |
+| `docs/img/` | Diagrams, generated by `docs/img/make_diagrams.py` |
 
-The schematic and board in each revision are generated by the Python scripts in `tools/` (`tools/build.sh` regenerates everything, needs KiCad 7+ with `kicad-cli`). You can also just open the `.kicad_pcb` and edit by hand.
+Each revision's schematic and board are generated by its `tools/build.sh` (needs KiCad 7+). Editing the KiCad files by hand works too.
 
-## Safety
+</details>
 
-This connects to a PC's low-voltage front-panel header only. It does not touch mains or the ATX power connector. You are still wiring into someone's motherboard: check polarity with a meter, and do not skip [first power-up](docs/first-power-up.md). No warranty.
+## Safety and licence
 
-## License
+Low-voltage front-panel header only: no mains, no ATX power connector. Check polarity with a meter and do the [first power-up](docs/first-power-up.md) checks. No warranty.
 
-Copyright 2026 IMUR.
-
-Licensed under the [CERN Open Hardware Licence Version 2 - Permissive](LICENSE) (CERN-OHL-P v2). You may use, modify, manufacture and distribute this design, commercially or not, provided the notices are kept. It is provided as is, without warranty. This covers the hardware design files, the documentation and the scripts in this repository.
+Copyright 2026 IMUR. Licensed under the [CERN Open Hardware Licence v2, Permissive](LICENSE): use, modify, make and sell, commercially or not, keeping the notices. Covers the design files, documentation and scripts.

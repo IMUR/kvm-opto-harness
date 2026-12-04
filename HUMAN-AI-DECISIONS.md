@@ -2,11 +2,11 @@
 
 This board was designed by a person (the repository owner) working with an AI assistant (Anthropic's Claude) over several sessions. This page records which decisions came from whom, so a reviewer can tell a requirement the owner set from a detail the AI chose, and push hardest on the second kind.
 
-![Who made each design decision, overall and by phase](img/decisions-by-phase.svg)
+![Who made each design decision, overall and by phase](docs/img/decisions-by-phase.svg)
 
-![Decisions in order, coloured by who made them](img/decisions-timeline.svg)
+![Decisions in order, coloured by who made them](docs/img/decisions-timeline.svg)
 
-Of the 45 decisions whose origin is recorded, the human made 30 (67 %, including 6 chosen from options the AI laid out), 1 came from the AI and was explicitly accepted, and the AI made 14 (31 %) without explicit review. 4 early decisions are not attributable.
+Of the 49 decisions whose origin is recorded, the human made 33 (67 %, including 6 chosen from options the AI laid out), 1 came from the AI and was explicitly accepted, and the AI made 15 (31 %) without explicit review. 4 early decisions are not attributable.
 
 Reading the chart: **scope and publication were set by the human; the AI's share is concentrated in rev 2, where it did the layout.** The orange segments are where independent review is most useful.
 
@@ -73,6 +73,10 @@ Reading the chart: **scope and publication were set by the human; the AI's share
 | 47 | Publish | Redo the diagrams from scratch: show every channel, clearer layout | `H` | First version showed only two channels; Mermaid layout was messy |
 | 48 | Publish | Diagram set (circuit, system, board maps, cable), drop Mermaid, generate board maps from the KiCad files | `AI` |  |
 | 49 | Publish | Add charts to the decision record | `H` |  |
+| 50 | Publish | Explain in the README why ESP-KVM's suggested PC817 module is not enough | `H` |  |
+| 51 | Publish | Make the README readable at a glance | `H` |  |
+| 52 | Publish | README structure: at-a-glance table, module comparison table, collapsed layout section | `AI` |  |
+| 53 | Publish | Move the decision record to the repository root | `H` |  |
 
 ## Open, not yet decided
 
@@ -85,5 +89,5 @@ Reading the chart: **scope and publication were set by the human; the AI's share
 
 - Compiled by the AI at the owner's request, from the conversation that produced rev 2 and the publication, and from summary notes of earlier sessions. Rev 1 entries are the least certain; anything unclear is marked `?` rather than guessed.
 - One row per decision that shaped the design or the docs. Mechanical steps (re-running DRC, re-exporting files) are not counted. The weighting is by count, not importance.
-- The data lives in `human-ai-decisions.csv`; this page and the chart are generated from it by `img/make_diagrams.py`. Edit the CSV, then re-run the script.
+- The data lives in `docs/human-ai-decisions.csv`; this page and the charts are generated from it by `docs/img/make_diagrams.py`. Edit the CSV, then re-run the script.
 - The owner can correct any row. If you contribute, add your decisions with your handle in the `who` column.
