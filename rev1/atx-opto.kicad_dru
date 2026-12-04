@@ -1,0 +1,7 @@
+(version 1)
+
+# The whole point of the board: nothing on the KVM side may come near anything
+# on the target side.  Opto pin rows are 7.62 mm apart (6.0 mm pad to pad).
+(rule "isolation_barrier"
+  (constraint clearance (min 5mm))
+  (condition "A.NetClass == 'KVM' && B.NetClass == 'TARGET'"))

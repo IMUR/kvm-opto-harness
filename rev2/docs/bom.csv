@@ -1,0 +1,12 @@
+Ref,Qty,Value,Package / footprint,Fit,Note
+"U1, U2",2,PC817,DIP-4 (7.62 mm row spacing),yes,U2 sits turned 180 deg from U1
+"R1, R3",2,390 ohm 1/8 W 5%,"Axial DIN0204, mounted vertical (2.54 mm pitch)",yes,Series resistor on each opto LED
+R2,1,10 k 1/8 W 5%,"Axial DIN0204, mounted vertical (2.54 mm pitch)",yes,Boot guard on the power-button drive line
+"J1, J3",2,Molex PicoBlade 53048-0410 (1x4) right-angle,1.25 mm horizontal through-hole,yes,J1 KVM ATX: PWR/GND/LED/RST. J3 KVM USB: V/D-/D+/G (clips down)
+J2,1,Molex PicoBlade 53048-0610 (1x6) right-angle,1.25 mm horizontal through-hole,yes,Motherboard side
+J4,1,1x4 straight pin header 2.54 mm,through-hole,yes,USB-C breakout (12x15 mm incl. port; V/D-/D+/G) solders flat on top
+SW1,1,"SK12D07VG3-type right-angle SPDT slide (uxcell SK12D07V-G3 / C&K SK-12D07-VG), 0.5 A 50 V DC",3 pins 2.0 mm pitch + 2 mounting legs (custom footprint; leg span estimated),yes,V lane only; default OPEN (pin 3 unused)
+U3,1,PC817,DIP-4 (7.62 mm row spacing),no,Reset channel - footprint only
+R4,1,390 ohm 1/8 W,Axial vertical,no,Reset channel - footprint only
+R5,1,10 k 1/8 W,Axial vertical,no,Reset channel - footprint only
+H1-H3,3,M2.5 mounting hole,2.7 mm unplated,-,HC100F pattern (30 x 23 mm) minus the top-right hole

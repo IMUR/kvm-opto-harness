@@ -1,0 +1,10 @@
+Ref,Qty,Value,Package / footprint,Fit,Note
+"U1, U2",2,PC817,DIP-4 (7.62 mm row spacing),yes,Same part as the as-built harness. U2 sits turned 180 deg from U1.
+"R1, R3",2,390 ohm 1/8 W,"Axial, 7.62 mm lead pitch (DIN0204)",yes,Series resistor on each opto LED
+R2,1,10 k 1/8 W,"Axial, 7.62 mm lead pitch (DIN0204)",yes,Boot guard on the power-button drive line
+J1,1,Molex PicoBlade 53047-0410 (1x4),1.25 mm vertical through-hole,yes,KVM side: PWR / GND / LED / RST
+J2,1,Molex PicoBlade 53047-0610 (1x6),1.25 mm vertical through-hole,yes,Motherboard side: PWR+ PWR- LED+ LED- RST+ RST-
+U3,1,PC817,DIP-4 (7.62 mm row spacing),no,Reset channel - footprint only
+R4,1,390 ohm 1/8 W,"Axial, 7.62 mm lead pitch (DIN0204)",no,Reset channel - footprint only
+R5,1,10 k 1/8 W,"Axial, 7.62 mm lead pitch (DIN0204)",no,Reset channel - footprint only
+H1-H4,4,M3 mounting hole,3.2 mm unplated,-,Corner holes on a 50.15 x 33.64 mm pattern
