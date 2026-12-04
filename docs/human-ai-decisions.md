@@ -1,0 +1,92 @@
+# Human / AI decision record
+
+This board was designed by a person (the repository owner) working with an AI assistant (Anthropic's Claude) over several sessions. This page records which decisions came from whom, so a reviewer can tell a requirement the owner set from a detail the AI chose, and push hardest on the second kind.
+
+## Categories
+
+| Code | Meaning |
+|---|---|
+| `H` | The human set it: a requirement, a choice, or a correction |
+| `H<-AI` | The human chose, from options or facts the AI supplied |
+| `AI->H` | The AI proposed it and the human explicitly agreed |
+| `AI` | The AI decided while implementing, and the human did not explicitly review it. Most layout and documentation detail is here |
+| `?` | Made in an earlier session whose notes do not say who proposed it |
+
+## Summary
+
+| Category | Count | Share of all |
+|---|---|---|
+| Human decided (`H`) | 22 | 48 % |
+| Human decided, from options or facts the AI supplied (`H<-AI`) | 6 | 13 % |
+| AI proposed, human accepted (`AI->H`) | 1 | 2 % |
+| AI decided, not explicitly reviewed (`AI`) | 13 | 28 % |
+| Unknown (earlier sessions, not recorded) (`?`) | 4 | 9 % |
+| **Total** | **46** | |
+
+Of the 42 decisions whose origin is recorded, the human made 28 (67 %), 1 came from the AI and was explicitly accepted, and the AI made 13 (31 %) without explicit review.
+
+Rough reading: **what the board is for and how it should behave came from the human; how it is laid out, checked and written up mostly came from the AI.** The `AI` rows are where independent review is most useful.
+
+## Decisions
+
+| # | Phase | Decision | Who | Note |
+|---|---|---|---|---|
+| 1 | Scope | Build an opto-isolated ATX power interface for ESP-KVM | `H` |  |
+| 2 | Scope | Circuit: two PC817s, 390 ohm series resistors, 10 k boot guard, internal pull-up on the sense input, GPIO 21/22/20 | `H` | Carried over from the hand-wired harness the human built and measured first |
+| 3 | Scope | Wiring rules (single KVM ground, collector to the high pin, sense anode to the rail, polarity in firmware) | `H` | From the harness; parts may have been worked out with an AI in earlier sessions |
+| 4 | Scope | Priority order: functional, elegant circuit, I/O connectivity, form factor | `H` |  |
+| 5 | Scope | Through-hole only; deliver KiCad project plus Gerbers | `H` |  |
+| 6 | Rev 1 | PicoBlade connectors, 1x4 to the KVM and 1x6 to the motherboard | `?` | Made in an earlier session; the record does not say who proposed it |
+| 7 | Rev 1 | No LEDs on the board | `?` | Earlier session |
+| 8 | Rev 1 | Reset channel laid out but not fitted | `?` | Earlier session |
+| 9 | Rev 1 | Board size 57 x 41 mm, four M3 holes | `?` | Earlier session |
+| 10 | Rev 1 | 5 mm KVM-to-target clearance enforced as a KiCad design rule | `AI` |  |
+| 11 | Rev 1 | Generate schematic and board from scripts, with a netlist check against the intended circuit | `AI` |  |
+| 12 | Rev 1 | 5% carbon-film resistors are acceptable | `H<-AI` | Human found only 5% parts and asked; AI confirmed |
+| 13 | Rev 2 | Add a USB pass-through: 4-pin header in, header for a USB-C breakout out, switch on the 5 V wire | `H` |  |
+| 14 | Rev 2 | USB header pin order V D- D+ G | `H` | AI could not resolve it from the Waveshare schematic |
+| 15 | Rev 2 | 5 V switch ships OFF | `H` |  |
+| 16 | Rev 2 | Use a rated slide switch, no exposed jumper pins for power | `H` |  |
+| 17 | Rev 2 | Reject a DIP switch | `H<-AI` | AI reported DIP poles are rated around 100 mA |
+| 18 | Rev 2 | USB not isolated; USB ground kept off the opto-side ground net | `AI` |  |
+| 19 | Rev 2 | Match the HDMI-to-CSI adapter outline and holes so the boards stack | `H` |  |
+| 20 | Rev 2 | Right-angle connectors and switch | `H` |  |
+| 21 | Rev 2 | Number J2 from the bottom pin to avoid crossing traces | `AI` |  |
+| 22 | Rev 2 | Connector placement: J1 and J3 on the left edge, J2 and J4 on the right, switch on the top edge | `AI` |  |
+| 23 | Rev 2 | Lane spacing, 45-degree routing, 0.4 mm tracks, 0.25 mm clearance, silk-to-edge check off | `AI` |  |
+| 24 | Rev 2 | Put the breakout 10 mm in, lower J2, move the optos left | `H` | AI asked which reading was meant; human directed the layout |
+| 25 | Rev 2 | Keep the sense channel between power and reset | `AI->H` | Human suggested moving it; AI argued for the middle; human later endorsed it as a good call |
+| 26 | Rev 2 | Drop the top-right mounting hole for the 12 mm breakout | `H` |  |
+| 27 | Rev 2 | Breakout lies flat on a straight header, its edge flush with the board edge | `H` |  |
+| 28 | Rev 2 | Breakout pad position (x = 33.7 mm), estimated from a product photo | `AI` |  |
+| 29 | Rev 2 | A 0.5 A switch is adequate | `H<-AI` | Human could only find 0.5 A parts; AI showed a USB 2.0 port supplies 0.5 A |
+| 30 | Rev 2 | Use the SK12D07VG3 slide switch | `H` |  |
+| 31 | Rev 2 | Custom switch footprint, including the estimated mounting-leg span | `AI` |  |
+| 32 | Rev 2 | Mounting holes drawn as 2.7 mm (M2.5) | `AI` | Read from the adapter's outline drawing |
+| 33 | Rev 2 | Call the result rev 2 | `H` |  |
+| 34 | Publish | Publish free for anyone; audience is ESP-KVM and PiKVM users who want to use or critique it | `H` |  |
+| 35 | Publish | Repository layout (rev1/, rev2/, docs/) and README structure, including an upfront status section | `AI` |  |
+| 36 | Publish | Licence CERN-OHL-P v2 | `H<-AI` | AI offered three licences and recommended this one |
+| 37 | Publish | Push to main; copyright IMUR | `H<-AI` | Picked from options |
+| 38 | Publish | Lead with ESP-KVM; list the author's Waveshare and 52Pi hardware | `H` |  |
+| 39 | Publish | P4-WIFI6-POE-ETH: leave the USB section empty, not a mismatch | `H` | Corrected AI, which had framed it as a limitation |
+| 40 | Publish | Present the PCB as a populate-what-you-need platform, with worked builds | `H` |  |
+| 41 | Publish | First-power-up procedure, design-notes text, PiKVM GPIO table, review-wanted list | `AI` | Human has not reviewed these line by line |
+| 42 | Publish | Parts by MPN with distributor links and search terms; no Amazon; crimping and PicoBlade/JST references | `H<-AI` | AI suggested MPN-first; human set the shape |
+| 43 | Publish | Use real diagrams (Mermaid or pre-rendered), not text art | `H` |  |
+| 44 | Publish | Diagram content and drawing | `AI` |  |
+| 45 | Publish | Flag the USB-C breakout's CC resistors for C-to-C cables | `AI` | Open question, see Review wanted |
+| 46 | Publish | Keep this decision record | `H` |  |
+
+## Open, not yet decided
+
+| Item | Status |
+|---|---|
+| Swap J2's LED pair order to remove the one 90-degree jog | AI proposed; human has not decided |
+| Fit the reset channel by default | AI proposed; human has not decided |
+
+## How this record was made
+
+- Compiled by the AI at the owner's request, from the conversation that produced rev 2 and the publication, and from summary notes of earlier sessions. Rev 1 entries are the least certain; anything unclear is marked `?` rather than guessed.
+- One row per decision that shaped the design or the docs. Mechanical steps (re-running DRC, re-exporting files) are not counted. The weighting is by count, not importance.
+- The owner can correct any row. If you contribute, add your decisions with a new code or your handle.

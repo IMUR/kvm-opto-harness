@@ -8,6 +8,8 @@ It is designed, measured and documented around ESP-KVM on the [hardware below](#
 
 Free to use, change and build. Critique is the point of publishing it: see [Review wanted](#review-wanted).
 
+The design was worked out by a person and an AI assistant together. [docs/human-ai-decisions.md](docs/human-ai-decisions.md) records which decisions came from whom, so you can weigh them accordingly.
+
 | Rev 2 (current) | Rev 1 |
 |---|---|
 | ![rev 2](rev2/docs/atx-opto-board.png) | ![rev 1](rev1/docs/atx-opto-board.png) |
@@ -56,19 +58,35 @@ The pin order keeps every useful subset on adjacent pins, so shorter headers dro
 | Reset | KVM -> target | Same as the power button. Fit it if you want it. |
 | USB (rev 2) | straight through | D+, D-, GND pass through. 5 V goes through a slide switch that ships OFF. **Not isolated.** |
 
-```
-   KVM side (3.3 V logic)        | 5 mm gap |      target side (floating)
-                                 |          |
- PWR --+--[390]-->|--+           |          |      +-- PWR_SW +  (idles high)
-       |         U1  |           |    U1    |    |/
-     [10k]           |           |          |    |\
-       |             |           |          |      +-- PWR_SW -
- GND --+-------------+--+        |          |
-                        |        |          |
- LED ----------------+  |        |    U2    |  PLED + --[390]-->|--+
-                     |/          |          |                  U2  |
-                     |\          |          |  PLED - -------------+
-                       +- GND    |          |
+![Circuit: the power-button and power-LED channels across the isolation gap](docs/img/circuit.svg)
+
+Full schematics: [rev 2](rev2/docs/atx-opto-schematic.png) ([PDF](rev2/docs/atx-opto-schematic.pdf)), [rev 1](rev1/docs/atx-opto-schematic.png) ([PDF](rev1/docs/atx-opto-schematic.pdf)).
+
+Where it sits in an ESP-KVM build:
+
+```mermaid
+flowchart LR
+    subgraph KVM["ESP-KVM"]
+        P4["ESP32-P4 board"]
+        CAP["HDMI-to-CSI adapter"]
+    end
+    subgraph H["kvm-opto-harness"]
+        OPTO["Optos U1-U3"]
+        USB["USB pass-through (rev 2)"]
+    end
+    subgraph T["Target PC"]
+        FP["Front-panel header"]
+        CASE["Case button and LED"]
+        HDMI["HDMI out"]
+        PORT["USB port"]
+    end
+    P4 -- "J1: PWR, GND, LED, RST" --> OPTO
+    OPTO -- "J2: PWR_SW, PLED, RESET_SW" --> FP
+    CASE -. "case plugs move to the cable's second legs" .-> FP
+    P4 -- "J3: 4-pin USB header" --> USB
+    USB -- "J4: USB-C breakout" --> PORT
+    HDMI --> CAP
+    CAP -- "CSI ribbon" --> P4
 ```
 
 Why optos and not a transistor or a direct wire: the KVM and the target usually run from different supplies. A shared ground through the front-panel header invites ground loops and back-feeding through pins you did not plan for. With optos, the only things crossing the board are light and (on rev 2) the USB cable you would have plugged in anyway.
@@ -88,7 +106,7 @@ Pick rev 1 if you only want power control and the least to go wrong. Pick rev 2 
 ## Using it
 
 1. Order the board: upload the Gerber zip in the revision folder to any PCB fab (2 layers, 1.6 mm).
-2. Decide which channels you need ([docs/build-variants.md](docs/build-variants.md)) and buy those parts from the revision's `docs/bom.csv`. Everything is through-hole.
+2. Decide which channels you need ([docs/build-variants.md](docs/build-variants.md)) and buy those parts: part numbers, distributor links and search terms are in [docs/sourcing.md](docs/sourcing.md). Everything is through-hole.
 3. Make the cable: [docs/wiring.md](docs/wiring.md).
 4. Do the meter checks before connecting both machines: [docs/first-power-up.md](docs/first-power-up.md).
 
@@ -103,6 +121,7 @@ Things I would most like a second pair of eyes on:
 - **Motherboards that drive PLED at 3.3 V or with a large series resistor.** 390 ohm may leave too little current.
 - **USB pass-through at high speed** through a 2.54 mm header and a hand-soldered breakout (rev 2). Fine on paper for keyboard and mouse, untested.
 - **52Pi EP-0214 fit.** Whether its outline and holes match rev 2, which was drawn from the Waveshare adapter.
+- **USB-C breakout CC resistors.** Whether to require 5.1 kΩ CC pull-downs on the breakout, or put them on the harness, for C-to-C cables.
 - **Footprints** for the slide switch and the PicoBlade right-angle headers (rev 2).
 - Anything in [docs/design-notes.md](docs/design-notes.md) you think is wrong.
 
@@ -114,6 +133,8 @@ Open an issue for any of it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 |---|---|
 | `rev1/`, `rev2/` | One self-contained KiCad 7 project per revision (opens in KiCad 8 and 9), with `fab/` Gerbers and drills, a ready-to-upload Gerber zip, `docs/` (schematic PDF, render, BOM, DRC report) and `tools/` |
 | `docs/build-variants.md` | Which parts to fit for which setup |
+| `docs/sourcing.md` | Part numbers, where to buy, PicoBlade naming, crimping |
+| `docs/human-ai-decisions.md` | Who decided what: the human/AI decision record for this design |
 | `docs/wiring.md` | Cable, front-panel header, KVM pin mapping |
 | `docs/first-power-up.md` | Meter checks before first use |
 | `docs/design-notes.md` | Why the circuit and layout are the way they are |

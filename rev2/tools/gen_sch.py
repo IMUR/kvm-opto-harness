@@ -285,14 +285,14 @@ symbol("Connector_Generic:Conn_01x04", "J3", "KVM USB", J3X, J3Y, 0, mirror="y",
 for k, nm in enumerate(("USB_V_KVM", "USB_D-", "USB_D+", "USB_GND")):
     stub(J3X + 5.08, J3Y - 2.54 + 2.54 * k, J3X + 10.16, nm)
 
-SWX, SWY = 160.02, 168.91
+SWX, SWY = 172.72, 168.91
 symbol("Switch:SW_SPDT", "SW1", "V SWITCH", SWX, SWY, 0, pins=("1", "2", "3"), fp=FP["SW"],
        refpos=(SWX, SWY - 6.35, 0, None), valpos=(SWX, SWY + 6.35, 0, None))
 stub(SWX - 5.08, SWY, SWX - 10.16, "USB_V_KVM")
 stub(SWX + 5.08, SWY - 2.54, SWX + 10.16, "USB_V_TGT")
 text("pin 3 left open = V OFF (default)", SWX - 3.0, SWY + 12.0, size=1.27)
 
-J4X, J4Y = 203.2, 170.18
+J4X, J4Y = 220.98, 170.18
 symbol("Connector_Generic:Conn_01x04", "J4", "USB-C BREAKOUT", J4X, J4Y, 0,
        pins=("1", "2", "3", "4"), fp=FP["J4"],
        refpos=(J4X, J4Y - 7.62, 0, None), valpos=(J4X, J4Y + 10.16, 0, None))
@@ -304,9 +304,9 @@ text("USB PASS-THROUGH  (not isolated: D+, D- and G go straight through; USB_GND
      96.52, 156.0, size=1.27)
 
 # mounting holes
-for i, hx in enumerate((231.14, 241.3, 251.46, 261.62)):
-    symbol("Mechanical:MountingHole", f"H{i+1}", "M3", hx, 157.48, 0, fp=FP["H"],
-           refpos=(hx, 153.67, 0, None), valpos=(hx, 161.29, 0, None), in_bom=False)
+for i, hx in enumerate((248.92, 259.08, 269.24)):
+    symbol("Mechanical:MountingHole", f"H{i+1}", "M2.5", hx, 170.18, 0, fp=FP["H"],
+           refpos=(hx, 166.37, 0, None), valpos=(hx, 173.99, 0, None), in_bom=False)
 
 # isolation barrier, drawn only between the opto bodies
 for a, b in ((30.48, 41.91), (58.42, 80.01), (96.52, 118.11), (134.62, 147.32)):
@@ -321,12 +321,14 @@ text("POWER BUTTON   P4 -> target\nGPIO high = press. R2 holds it off during P4 
      78.74, 43.18, size=1.27)
 text("POWER-LED SENSE   target -> P4\nTarget on = LED_SENSE low. Internal pull-up only.",
      78.74, 81.28, size=1.27)
-text("RESET   P4 -> target   (U3, R4, R5 NOT FITTED)\nJ2 pins 5/6 alone still pass the chassis switch through (via the lead).",
+text("RESET   P4 -> target   (optional: U3, R4, R5 not fitted by default)\nJ2 pins 5/6 alone still pass the chassis switch through (via the lead).",
      78.74, 119.38, size=1.27)
 
-text("J2: one right-angle PicoBlade 1.25 mm 1x6 to the motherboard side. Pins: 1 RST-, 2 RST+, 3 LED-, 4 LED+, 5 PWR-, 6 PWR+ (pin 1 is the bottom pin on the board's right edge).\n"
-     "Break out to three 2-pin pairs with dual 2.54 mm legs: one to the motherboard header, one to take the chassis plug.",
-     177.8, 152.4, size=1.27)
+text("J2: right-angle PicoBlade 1x6. Pin 1 is the bottom pin on the board edge.\n"
+     "1 RST-   2 RST+   3 LED-   4 LED+   5 PWR-   6 PWR+\n"
+     "Cable: three 2-wire pairs, each ending in two 2.54 mm legs:\n"
+     "one to the motherboard header, one to take the chassis plug.",
+     205.74, 111.76, size=1.27)
 
 text(
     "NOTES\n"

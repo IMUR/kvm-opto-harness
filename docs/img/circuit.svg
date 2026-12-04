@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>kvm-opto-harness circuit: power-button and power-LED sense channels</title>
+  <rect x="1" y="1" width="758" height="398" rx="8" fill="#ffffff" stroke="#c8c8c8"/>
+
+  <!-- side tints -->
+  <rect x="14" y="46" width="352" height="296" rx="6" fill="#eef4fb"/>
+  <rect x="394" y="46" width="352" height="296" rx="6" fill="#fbf1ea"/>
+  <text x="190" y="32" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">KVM side (3.3 V logic)</text>
+  <text x="570" y="32" text-anchor="middle" font-size="15" font-weight="bold" fill="#8a3b12">Target side (floating)</text>
+
+  <!-- isolation gap -->
+  <line x1="380" y1="14" x2="380" y2="352" stroke="#666" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="380" y="368" text-anchor="middle" fill="#444">isolation gap: only light crosses (5 mm clear on the PCB)</text>
+
+  <!-- opto bodies -->
+  <rect x="290" y="70" width="180" height="100" rx="5" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
+  <text x="380" y="88" text-anchor="middle" font-weight="bold" fill="#222">U1 PC817</text>
+  <rect x="290" y="220" width="180" height="100" rx="5" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
+  <text x="380" y="238" text-anchor="middle" font-weight="bold" fill="#222">U2 PC817</text>
+
+  <g fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- POWER BUTTON, KVM side -->
+    <path d="M100 90 H180"/>                 <!-- PWR to R1 -->
+    <rect x="180" y="82" width="50" height="16" fill="#ffffff"/>
+    <path d="M230 90 H320 V108"/>            <!-- R1 to LED anode -->
+    <path d="M308 108 H332 L320 128 Z" fill="#1f4e79"/>  <!-- LED -->
+    <path d="M308 128 H332"/>
+    <path d="M320 128 V150 H140"/>           <!-- cathode to GND rail -->
+    <path d="M140 90 V104"/>                 <!-- R2 -->
+    <rect x="132" y="104" width="16" height="32" fill="#ffffff"/>
+    <path d="M140 136 V150"/>
+    <!-- GND trunk and J1 GND -->
+    <path d="M260 150 V300"/>
+    <path d="M100 195 H260"/>
+    <!-- LED SENSE, KVM side -->
+    <path d="M100 240 H252 A8 8 0 0 1 268 240 H340 V252 L356 262"/>  <!-- LED pin to collector, hop over GND trunk -->
+    <path d="M356 256 V284" stroke-width="3"/>                        <!-- base bar -->
+    <path d="M356 278 L340 288 V300 H260"/>                           <!-- emitter to GND -->
+    <path d="M340 288 L351 286 M340 288 L346 279"/>                   <!-- emitter arrow -->
+  </g>
+  <g fill="#1f4e79">
+    <circle cx="140" cy="90" r="3.5"/><circle cx="140" cy="150" r="3.5"/>
+    <circle cx="260" cy="150" r="3.5"/><circle cx="260" cy="195" r="3.5"/><circle cx="260" cy="300" r="3.5"/>
+  </g>
+
+  <g fill="none" stroke="#8a3b12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- POWER BUTTON, target side -->
+    <path d="M404 106 V134" stroke-width="3"/>                        <!-- base bar -->
+    <path d="M404 112 L420 102 V90 H660"/>                            <!-- collector out -->
+    <path d="M404 128 L420 138 V150 H660"/>                           <!-- emitter out -->
+    <path d="M420 138 L409 136 M420 138 L414 129"/>                   <!-- emitter arrow -->
+    <!-- LED SENSE, target side -->
+    <path d="M660 240 H560"/>
+    <rect x="510" y="232" width="50" height="16" fill="#ffffff"/>
+    <path d="M510 240 H440 V258"/>
+    <path d="M428 258 H452 L440 278 Z" fill="#8a3b12"/>
+    <path d="M428 278 H452"/>
+    <path d="M440 278 V300 H660"/>
+  </g>
+
+  <!-- light arrows -->
+  <g fill="none" stroke="#c98a00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M340 112 H392 M392 112 l-7 -4 M392 112 l-7 4"/>
+    <path d="M340 124 H392 M392 124 l-7 -4 M392 124 l-7 4"/>
+    <path d="M420 262 H368 M368 262 l7 -4 M368 262 l7 4"/>
+    <path d="M420 274 H368 M368 274 l7 -4 M368 274 l7 4"/>
+  </g>
+
+  <!-- KVM labels -->
+  <g fill="#1f4e79" text-anchor="end">
+    <text x="94" y="86" font-weight="bold">PWR</text><text x="94" y="101" font-size="11">GPIO out</text>
+    <text x="94" y="199" font-weight="bold">GND</text>
+    <text x="94" y="236" font-weight="bold">LED</text><text x="94" y="251" font-size="11">GPIO in, pull-up</text>
+  </g>
+  <g fill="#222" font-size="12">
+    <text x="205" y="76" text-anchor="middle">R1 390 Ω</text>
+    <text x="154" y="124">R2 10 kΩ</text>
+    <text x="535" y="226" text-anchor="middle">R3 390 Ω</text>
+    <text x="30" y="64" fill="#1f4e79" font-size="12">J1</text>
+    <text x="712" y="64" fill="#8a3b12" font-size="12">J2</text>
+  </g>
+  <!-- target labels -->
+  <g fill="#8a3b12">
+    <text x="668" y="94" font-weight="bold">PWR_SW +</text><text x="668" y="109" font-size="11">idles high</text>
+    <text x="668" y="154" font-weight="bold">PWR_SW −</text>
+    <text x="668" y="244" font-weight="bold">PLED +</text>
+    <text x="668" y="304" font-weight="bold">PLED −</text>
+  </g>
+  <text x="380" y="388" text-anchor="middle" fill="#444" font-size="12">Optional reset channel (U3, R4, R5) repeats the power-button circuit on J1 RST and J2 RST_SW ±.</text>
+</svg>

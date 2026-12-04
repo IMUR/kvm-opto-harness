@@ -22,6 +22,21 @@ The harness sits **in parallel** with the case's own button and LED, so they kee
 
 There is no pass-through on the board itself; the Y is in the cable.
 
+```mermaid
+flowchart LR
+    J2["J2 plug<br/>PicoBlade 1x6"] --> P1["PWR_SW pair"]
+    J2 --> P2["PLED pair"]
+    J2 --> P3["RESET_SW pair (if fitted)"]
+    P1 --> L1a["leg A: onto motherboard header"]
+    P1 --> L1b["leg B: case power-button plug"]
+    P2 --> L2a["leg A: onto motherboard header"]
+    P2 --> L2b["leg B: case power-LED plug"]
+    P3 --> L3a["leg A: onto motherboard header"]
+    P3 --> L3b["leg B: case reset plug"]
+```
+
+Each leg A and leg B in a pair are wired pin for pin, so the case button and the harness are in parallel.
+
 Examples (check your own manual):
 
 | Pair | ASUS-style 20-pin header | Supermicro JF1 |

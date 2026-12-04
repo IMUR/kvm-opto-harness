@@ -4,6 +4,23 @@ The PCB is a platform, not a fixed product. Every channel is independent, so you
 
 ## Pick your channels
 
+```mermaid
+flowchart TD
+    A["Need to press the target's power button?"] -->|yes| B["Fit U1, R1, R2"]
+    B --> C{"Want to know if the target is on?"}
+    C -->|yes| D["Add U2, R3"]
+    C -->|no| E{"Want remote reset?"}
+    D --> E
+    E -->|yes| F["Add U3, R4, R5"]
+    E -->|no| G{"Rev 2, and your P4 board has the 4-pin USB header?"}
+    F --> G
+    G -->|"yes, and you want USB through the stack"| H["Add J3, J4 + USB-C breakout, SW1"]
+    G -->|"no (e.g. P4-WIFI6-POE-ETH uses its own USB-A)"| I["Leave the USB section empty"]
+    H --> J["Fit the shortest J1 / J2 headers that cover your channels"]
+    I --> J
+```
+
+
 | You want | Optos | Resistors | KVM side (J1) | Target side (J2) |
 |---|---|---|---|---|
 | Power button only | U1 | R1, R2 | 2 pins: PWR, GND | 2 pins: PWR pair |
