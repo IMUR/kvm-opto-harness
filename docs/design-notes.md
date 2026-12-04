@@ -30,7 +30,7 @@ Reasons behind the choices, so they can be argued with.
 ## Layout
 
 - All signal tracks are on the front, 0.4 mm (rev 2) or 0.5 mm (rev 1). Nothing needs impedance control at these lengths for low/full-speed HID; high-speed USB is the untested case.
-- Rev 2 copies the 45 x 30 mm outline and 30 x 23 mm hole pattern of the Waveshare HC100F (TC358743) HDMI-to-CSI board so the two stack on standoffs. The fourth hole is left out to make room for the USB-C breakout.
+- Rev 2 copies the 45 x 30 mm outline and 30 x 23 mm hole pattern of the Waveshare HDMI to CSI Adapter (TC358743, outline drawing HC100F) so the two stack on standoffs. The fourth hole is left out to make room for the USB-C breakout.
 - Right-angle connectors on rev 2 keep the stack low; cables leave sideways.
 
 ## Generated, not drawn

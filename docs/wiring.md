@@ -34,7 +34,7 @@ J2 pin order is **different on rev 1 and rev 2** (rev 2 numbers from the bottom)
 
 ## KVM side
 
-J1 is a PicoBlade 1x4: PWR, GND, LED, RST.
+J1 is a PicoBlade 1x4: PWR, GND, LED, RST. The board is built for ESP-KVM; the PiKVM column is there for people who want to try it, and is untested.
 
 | J1 | Meaning | ESP-KVM (author's build) | PiKVM default GPIO |
 |---|---|---|---|
@@ -49,7 +49,8 @@ J1 is a PicoBlade 1x4: PWR, GND, LED, RST.
 
 ## USB pass-through (rev 2 only)
 
-- J3 takes a 4-wire cable from the KVM's USB header. Pin 1 at the top: V, D-, D+, G. This matches the 4-pin MX1.25 USB header on the Waveshare ESP32-P4 boards as measured by the author with the connector clips facing down. Confirm on yours before plugging in.
+- J3 takes a 4-wire cable from the KVM's USB header. Pin 1 at the top: V, D-, D+, G. This matches the 4-pin MX1.25 USB header on the Waveshare ESP32-P4-WIFI6 and ESP32-P4-ETH as measured by the author with the connector clips facing down. Confirm on yours before plugging in.
+- The ESP32-P4-WIFI6-POE-ETH has a Type-A USB OTG socket and no 4-pin header, per Waveshare's documentation. On that board, skip the pass-through or make your own Type-A to PicoBlade lead.
 - J4 carries a small USB-C breakout (12 x 15 mm, pads marked V D- D+ G) soldered flat onto a straight header. A USB cable goes from there to the target.
 - **SW1 switches only the 5 V wire and ships OFF.** On the Waveshare boards the header's V pin is the board's main 5 V rail. With SW1 ON, the target's USB port powers the KVM. Turn it ON only if that is the KVM's sole power source. Never ON while the KVM has its own supply (PoE, USB-C, barrel).
 - USB is **not** isolated. D+, D-, and USB ground run straight through. USB ground is kept separate from the opto-side KVM ground on this board, but the two meet inside the KVM itself.

@@ -1,8 +1,12 @@
 # kvm-opto-harness
 
-An opto-isolated ATX front-panel interface for DIY IP-KVMs: it lets the KVM press the target PC's power button and read its power LED without any electrical connection between the two machines. Rev 2 also carries a switched USB pass-through and stacks under an HDMI-to-CSI capture board.
+**An ATX power-control board for [ESP-KVM](https://github.com/espkvm/espkvm).**
 
-Built for [ESP-KVM](https://github.com/espkvm/espkvm) on an ESP32-P4, and it should suit any 3.3 V KVM with spare GPIO, including a DIY [PiKVM](https://docs.pikvm.org/). Free to use, change and build. Critique is the point of publishing it: see [Review wanted](#review-wanted).
+ESP-KVM turns an ESP32-P4 and an HDMI-to-CSI adapter into a browser IP-KVM. Its power and reset control needs an optocoupler or relay between the P4 and the target PC's front-panel header. This board is that stage as a proper PCB, with power-LED sensing added: the P4 can press the target's power button and read its power LED with no electrical connection between the two machines. Rev 2 also carries a switched USB pass-through and stacks under the HDMI-to-CSI adapter.
+
+It is designed, measured and documented around ESP-KVM on the [hardware below](#reference-hardware). Nothing in the circuit is ESP-specific, so it should serve any 3.3 V controller that needs isolated ATX control, a DIY [PiKVM](https://docs.pikvm.org/) included, but those uses are untested.
+
+Free to use, change and build. Critique is the point of publishing it: see [Review wanted](#review-wanted).
 
 | Rev 2 (current) | Rev 1 |
 |---|---|
@@ -16,6 +20,20 @@ Built for [ESP-KVM](https://github.com/espkvm/espkvm) on an ESP32-P4, and it sho
 - Rev 2 has three dimensions that were estimated and need a caliper check before you order. They are listed in [rev2/README.md](rev2/README.md#open-items).
 
 If you build one, please open an issue with what you found. A photo and a line saying "works on board X" is useful.
+
+## Reference hardware
+
+What the author builds with. All three P4 boards are on ESP-KVM's tested-boards list.
+
+| Part | Role | Notes for this harness |
+|---|---|---|
+| [Waveshare ESP32-P4-WIFI6](https://docs.waveshare.com/ESP32-P4-WIFI6) | KVM | Has the 4-pin MX1.25 USB header that rev 2's J3 cable plugs into |
+| [Waveshare ESP32-P4-ETH](https://docs.waveshare.com/ESP32-P4-ETH) | KVM | Same 4-pin MX1.25 USB header. ESP-KVM's default board |
+| [Waveshare ESP32-P4-WIFI6-POE-ETH](https://docs.waveshare.com/ESP32-P4-WIFI6-POE-ETH) | KVM | USB OTG is a Type-A socket, **not** the 4-pin header: use the ATX channels as normal and run USB to the target with a cable, or adapt it to J3 yourself |
+| [Waveshare HDMI to CSI Adapter](https://www.waveshare.com/wiki/HDMI_to_CSI_Adapter) (TC358743XBG) | Video capture | Rev 2's 45 x 30 mm outline and hole pattern were taken from this adapter's outline drawing (HC100F) |
+| [52Pi EP-0214](https://wiki.52pi.com/index.php?title=EP-0214) (TC358743XBG) | Video capture | Same chip. Its outline and hole positions are **not verified** against rev 2: measure before relying on the stack |
+
+ATX control uses three GPIOs and one ground on any of the P4 boards. Only the USB pass-through and the stacking depend on which boards you have.
 
 ## What it does
 
@@ -47,7 +65,7 @@ Why optos and not a transistor or a direct wire: the KVM and the target usually 
 
 | | Rev 1 | Rev 2 |
 |---|---|---|
-| Size | 57.15 x 40.64 mm, four M3 holes | 45 x 30 mm, three M2.5 holes on the Waveshare HC100F HDMI-to-CSI board's pattern |
+| Size | 57.15 x 40.64 mm, four M3 holes | 45 x 30 mm, three M2.5 holes on the Waveshare HDMI to CSI Adapter's pattern |
 | KVM connector | PicoBlade 1x4, vertical | PicoBlade 1x4, right-angle |
 | Target connector | PicoBlade 1x6, vertical | PicoBlade 1x6, right-angle (pin numbering reversed, see its README) |
 | USB pass-through | no | yes: PicoBlade in, USB-C breakout out, 5 V switch |
@@ -62,16 +80,17 @@ Pick rev 1 if you only want power control and the least to go wrong. Pick rev 2 
 3. Make the cable: [docs/wiring.md](docs/wiring.md).
 4. Do the meter checks before connecting both machines: [docs/first-power-up.md](docs/first-power-up.md).
 
-Firmware side: [docs/wiring.md](docs/wiring.md#kvm-side) has the pin mapping for ESP-KVM and the default PiKVM GPIOs.
+Firmware side: [docs/wiring.md](docs/wiring.md#kvm-side) has the pin mapping for ESP-KVM, plus PiKVM's default GPIOs for anyone trying it there.
 
 ## Review wanted
 
 Things I would most like a second pair of eyes on:
 
-- **PiKVM use.** Designed and measured with an ESP32-P4. The mapping to PiKVM's ATX GPIOs is on paper only. In particular the sense output is active low and needs a pull-up.
+- **Use outside ESP-KVM, PiKVM in particular.** Designed and measured with ESP-KVM on an ESP32-P4. The mapping to PiKVM's ATX GPIOs is on paper only. In particular the sense output is active low and needs a pull-up.
 - **Chassis LED in parallel with the sense opto.** With the case LED still connected, it shares current with the opto. Estimated to leave about 2 mA for the opto, not measured.
 - **Motherboards that drive PLED at 3.3 V or with a large series resistor.** 390 ohm may leave too little current.
 - **USB pass-through at high speed** through a 2.54 mm header and a hand-soldered breakout (rev 2). Fine on paper for keyboard and mouse, untested.
+- **52Pi EP-0214 fit.** Whether its outline and holes match rev 2, which was drawn from the Waveshare adapter.
 - **Footprints** for the slide switch and the PicoBlade right-angle headers (rev 2).
 - Anything in [docs/design-notes.md](docs/design-notes.md) you think is wrong.
 
