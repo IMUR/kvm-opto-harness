@@ -79,7 +79,7 @@ The Pi 5 keeps its 3.3 V rail up after shutdown unless `POWER_OFF_ON_HALT=1` is 
 ## Building it
 
 - Fab: upload `atx-opto-rev1-gerbers.zip` (the contents of `fab/`). 2 layers, 1.6 mm, any finish. Minimum track 0.5 mm, minimum clearance 0.3 mm.
-- Parts: `docs/bom.csv`. Fit U1, U2, R1, R2, R3, J1, J2. Leave U3, R4, R5 empty.
+- Parts: `docs/bom.csv`. Fit only what you need: see [docs/build-variants.md](../docs/build-variants.md). The usual build is U1, U2, R1, R2, R3, J1, J2, with U3, R4, R5 added for reset.
 - PicoBlade through-hole pads are 0.8 x 1.3 mm with 0.5 mm drills (0.15 mm annular ring on the narrow axis). Check your fab accepts that.
 - Mating plugs are PicoBlade 51021 receptacle housings (-0400 for J1, -0600 for J2) with crimp terminals. Confirm the part numbers when you order.
 - Do the meter checks in [docs/first-power-up.md](../docs/first-power-up.md) before first use.

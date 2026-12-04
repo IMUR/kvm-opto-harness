@@ -29,11 +29,23 @@ What the author builds with. All three P4 boards are on ESP-KVM's tested-boards 
 |---|---|---|
 | [Waveshare ESP32-P4-WIFI6](https://docs.waveshare.com/ESP32-P4-WIFI6) | KVM | Has the 4-pin MX1.25 USB header that rev 2's J3 cable plugs into |
 | [Waveshare ESP32-P4-ETH](https://docs.waveshare.com/ESP32-P4-ETH) | KVM | Same 4-pin MX1.25 USB header. ESP-KVM's default board |
-| [Waveshare ESP32-P4-WIFI6-POE-ETH](https://docs.waveshare.com/ESP32-P4-WIFI6-POE-ETH) | KVM | USB OTG is a Type-A socket, **not** the 4-pin header: use the ATX channels as normal and run USB to the target with a cable, or adapt it to J3 yourself |
+| [Waveshare ESP32-P4-WIFI6-POE-ETH](https://docs.waveshare.com/ESP32-P4-WIFI6-POE-ETH) | KVM | Has its own USB-A port for a direct cable to the target, so the harness's USB section is left unpopulated |
 | [Waveshare HDMI to CSI Adapter](https://www.waveshare.com/wiki/HDMI_to_CSI_Adapter) (TC358743XBG) | Video capture | Rev 2's 45 x 30 mm outline and hole pattern were taken from this adapter's outline drawing (HC100F) |
 | [52Pi EP-0214](https://wiki.52pi.com/index.php?title=EP-0214) (TC358743XBG) | Video capture | Same chip. Its outline and hole positions are **not verified** against rev 2: measure before relying on the stack |
 
-ATX control uses three GPIOs and one ground on any of the P4 boards. Only the USB pass-through and the stacking depend on which boards you have.
+ATX control uses up to three GPIOs and one ground on any of the P4 boards. Only the USB pass-through and the stacking depend on which boards you have.
+
+## Populate what you need
+
+The PCB is a platform: every channel is independent, and you solder only what your setup uses.
+
+| Example | What gets soldered |
+|---|---|
+| P4-WIFI6-POE-ETH managing a Raspberry Pi (the author's) | Two optos, three resistors, a 3-pin header on the P4 side, a 4-pin header on the Pi side. No USB, no switch, no reset |
+| P4-ETH or P4-WIFI6 managing an ATX PC | Everything: both optos (reset optional), all four connectors, the USB-C breakout and the 5 V switch |
+| Just a remote power button | One opto, two resistors, two 2-pin headers |
+
+The pin order keeps every useful subset on adjacent pins, so shorter headers drop into the same footprints. Details and part lists: [docs/build-variants.md](docs/build-variants.md).
 
 ## What it does
 
@@ -41,7 +53,7 @@ ATX control uses three GPIOs and one ground on any of the P4 boards. Only the US
 |---|---|---|
 | Power button | KVM -> target | GPIO -> 390 ohm -> PC817. The opto's transistor shorts the PWR_SW pair, like a finger on the button. A 10 k pull-down keeps it released while the KVM boots. |
 | Power-LED sense | target -> KVM | The motherboard's PLED pair drives a second PC817 through 390 ohm. Its transistor pulls a KVM GPIO low when the target is on. |
-| Reset | KVM -> target | Same as the power button. Footprints are on the board, parts are not fitted by default. |
+| Reset | KVM -> target | Same as the power button. Fit it if you want it. |
 | USB (rev 2) | straight through | D+, D-, GND pass through. 5 V goes through a slide switch that ships OFF. **Not isolated.** |
 
 ```
@@ -76,7 +88,7 @@ Pick rev 1 if you only want power control and the least to go wrong. Pick rev 2 
 ## Using it
 
 1. Order the board: upload the Gerber zip in the revision folder to any PCB fab (2 layers, 1.6 mm).
-2. Buy the parts in that revision's `docs/bom.csv`. Everything is through-hole.
+2. Decide which channels you need ([docs/build-variants.md](docs/build-variants.md)) and buy those parts from the revision's `docs/bom.csv`. Everything is through-hole.
 3. Make the cable: [docs/wiring.md](docs/wiring.md).
 4. Do the meter checks before connecting both machines: [docs/first-power-up.md](docs/first-power-up.md).
 
@@ -101,6 +113,7 @@ Open an issue for any of it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 | Path | What |
 |---|---|
 | `rev1/`, `rev2/` | One self-contained KiCad 7 project per revision (opens in KiCad 8 and 9), with `fab/` Gerbers and drills, a ready-to-upload Gerber zip, `docs/` (schematic PDF, render, BOM, DRC report) and `tools/` |
+| `docs/build-variants.md` | Which parts to fit for which setup |
 | `docs/wiring.md` | Cable, front-panel header, KVM pin mapping |
 | `docs/first-power-up.md` | Meter checks before first use |
 | `docs/design-notes.md` | Why the circuit and layout are the way they are |

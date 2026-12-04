@@ -66,7 +66,7 @@ Cable: PicoBlade 1x6 plug breaking out into three 2-pin pairs, each pair ending 
 ## Building it
 
 - Fab: upload `atx-opto-rev2-gerbers.zip` (the contents of `fab/`). 2 layers, 1.6 mm, any finish. Min track 0.4 mm, min clearance 0.25 mm.
-- Parts: `docs/bom.csv`. Fit U1, U2, R1, R2, R3, J1-J4, SW1. Leave U3, R4, R5 empty. 5% carbon-film resistors are fine.
+- Parts: `docs/bom.csv` lists the full build. Fit only what you need: see [docs/build-variants.md](../docs/build-variants.md). The usual full build is U1, U2, R1, R2, R3, J1-J4, SW1, with U3, R4, R5 added for reset. 5% carbon-film resistors are fine.
 - Drills: 14 x 0.5 (PicoBlade), 10 x 0.7 (resistors), 15 x 0.8 (optos 12, switch pins 3), 4 x 1.0 (J4), 2 x 1.25 (switch legs); 3 x 2.7 unplated.
 - PicoBlade pads are 0.8 x 1.3 mm with 0.5 mm drills; check your fab accepts that.
 - Mating plugs: PicoBlade 51021 housings with crimp terminals; confirm the part numbers when ordering.
@@ -89,7 +89,6 @@ Not checked: nothing is built or powered; high-speed USB signal integrity is unt
 - **SW1 footprint:** pins (2 mm pitch, 0.8 mm holes) are from the listing; the mounting-leg span (8.2 mm) and 1.25 mm holes are from a partly legible C&K drawing, and the knob direction is unknown. Caliper the real part before ordering boards.
 - **J4 position** is estimated from a photo; measure the breakout's pad-to-edge distance (target 2.1 mm).
 - **Mounting holes** are drawn at 2.7 mm from the Waveshare adapter's HC100F outline drawing; verify. The 52Pi EP-0214 has not been checked against this pattern.
-- **ESP32-P4-WIFI6-POE-ETH** has a Type-A USB socket instead of the 4-pin header J3 expects.
 - **PicoBlade mating part numbers** and the J3 cable pin order are unverified.
 - **Chassis LED in parallel with the sense opto:** a low-voltage chassis LED clamps the pair and by estimate leaves about 2 mA for the opto; re-run the sense gate with it connected.
 - **Cable wiring:** check pair order with a meter before first use.

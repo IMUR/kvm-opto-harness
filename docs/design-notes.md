@@ -10,7 +10,8 @@ Reasons behind the choices, so they can be argued with.
 - **10 k pull-down (R2, R5).** Holds the drive line low while the microcontroller's pin floats during boot or flashing, so the PC is not power-cycled by a reboot of the KVM.
 - **No pull-up on the sense line.** The controller's internal pull-up is enough for an open collector a few centimetres away, and it keeps 3.3 V off the board entirely.
 - **No LEDs.** Fewer parts, and nothing that draws from the motherboard's LED pin.
-- **Reset is footprint-only.** Most people want power control; reset is three parts away if you want it.
+- **Populate what you need.** Each channel is its own opto and resistors with no shared parts, so any of them can be left off. Sense sits between power and reset in the pin order, which keeps power-only, power + sense and all-three each on adjacent pins for shorter headers.
+- **Reset is optional.** Most people want power control; reset is three parts away if you want it.
 - **Polarity lives in firmware.** The board has no jumpers. Which pin is which, and which level means "pressed", are settings.
 
 ## Isolation
