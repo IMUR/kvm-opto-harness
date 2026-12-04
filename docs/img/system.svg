@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 530" width="1060" height="530" font-family="Helvetica, Arial, sans-serif">
+  <title>Where the harness sits in an ESP-KVM build</title>
+  <rect x="0" y="0" width="1060" height="530" fill="#ffffff"/>
+  <rect x="200.0" y="50.0" width="420.0" height="390.0" rx="8" fill="#eef4fb" stroke="none" stroke-width="1.5"/>
+  <text x="410.0" y="78.0" font-size="16" fill="#1f4e79" text-anchor="middle" font-weight="bold">ESP-KVM stack</text>
+  <rect x="760.0" y="50.0" width="280.0" height="390.0" rx="8" fill="#fbf1ea" stroke="none" stroke-width="1.5"/>
+  <text x="900.0" y="78.0" font-size="16" fill="#8a3b12" text-anchor="middle" font-weight="bold">Target PC</text>
+  <rect x="20.0" y="200.0" width="130.0" height="80.0" rx="6" fill="#ffffff" stroke="#555555" stroke-width="1.8"/>
+  <text x="85.0" y="240.0" font-size="14" fill="#555555" text-anchor="middle" font-weight="bold">Browser</text>
+  <text x="85.0" y="257.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">on your network</text>
+  <rect x="230.0" y="150.0" width="160.0" height="220.0" rx="6" fill="#ffffff" stroke="#1f4e79" stroke-width="1.8"/>
+  <text x="310.0" y="260.0" font-size="14" fill="#1f4e79" text-anchor="middle" font-weight="bold">ESP32-P4 board</text>
+  <text x="310.0" y="277.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">Waveshare P4-ETH,</text>
+  <text x="310.0" y="292.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">P4-WIFI6 or</text>
+  <text x="310.0" y="307.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">P4-WIFI6-POE-ETH</text>
+  <rect x="440.0" y="105.0" width="150.0" height="80.0" rx="6" fill="#ffffff" stroke="#1f4e79" stroke-width="1.8"/>
+  <text x="515.0" y="145.0" font-size="14" fill="#1f4e79" text-anchor="middle" font-weight="bold">HDMI-to-CSI</text>
+  <text x="515.0" y="162.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">TC358743 adapter</text>
+  <rect x="440.0" y="230.0" width="150.0" height="180.0" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2.2"/>
+  <text x="515.0" y="262.0" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">kvm-opto-harness</text>
+  <text x="515.0" y="279.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">stacks under the</text>
+  <text x="515.0" y="293.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">adapter (rev 2)</text>
+  <polyline points="515.0,305.0 515.0,395.0" fill="none" stroke="#555555" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <text x="515.0" y="404.0" font-size="10" fill="#555555" text-anchor="middle" font-weight="normal">isolation gap</text>
+  <text x="452.0" y="334.0" font-size="12" fill="#1f4e79" text-anchor="start" font-weight="bold">J1</text>
+  <text x="578.0" y="334.0" font-size="12" fill="#8a3b12" text-anchor="end" font-weight="bold">J2</text>
+  <text x="452.0" y="379.0" font-size="12" fill="#5b3f8c" text-anchor="start" font-weight="bold">J3</text>
+  <text x="578.0" y="379.0" font-size="12" fill="#5b3f8c" text-anchor="end" font-weight="bold">J4</text>
+  <rect x="790.0" y="105.0" width="220.0" height="60.0" rx="6" fill="#ffffff" stroke="#8a3b12" stroke-width="1.8"/>
+  <text x="900.0" y="140.0" font-size="14" fill="#8a3b12" text-anchor="middle" font-weight="bold">HDMI out</text>
+  <rect x="790.0" y="215.0" width="220.0" height="90.0" rx="6" fill="#ffffff" stroke="#8a3b12" stroke-width="1.8"/>
+  <text x="900.0" y="260.0" font-size="14" fill="#8a3b12" text-anchor="middle" font-weight="bold">Front-panel header</text>
+  <text x="900.0" y="277.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">PWR_SW, PLED, RESET_SW</text>
+  <rect x="790.0" y="350.0" width="220.0" height="60.0" rx="6" fill="#ffffff" stroke="#8a3b12" stroke-width="1.8"/>
+  <text x="900.0" y="385.0" font-size="14" fill="#8a3b12" text-anchor="middle" font-weight="bold">USB port</text>
+  <polyline points="150.0,240.0 230.0,240.0" fill="none" stroke="#555555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="138.8" y="216.0" width="102.4" height="17.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text x="190.0" y="229.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">Ethernet / Wi-Fi</text>
+  <polyline points="790.0,135.0 590.0,135.0" fill="none" stroke="#8a3b12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="656.5" y="115.0" width="67.0" height="17.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text x="690.0" y="128.0" font-size="11" fill="#8a3b12" text-anchor="middle" font-weight="normal">HDMI cable</text>
+  <polyline points="440.0,160.0 390.0,160.0" fill="none" stroke="#1f4e79" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="403.0" y="138.0" width="24.1" height="17.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text x="415.0" y="151.0" font-size="10" fill="#1f4e79" text-anchor="middle" font-weight="normal">CSI</text>
+  <polyline points="390.0,330.0 440.0,330.0" fill="none" stroke="#1f4e79" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="403.0" y="308.0" width="24.1" height="17.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text x="415.0" y="321.0" font-size="10" fill="#1f4e79" text-anchor="middle" font-weight="normal">ATX</text>
+  <polyline points="390.0,360.0 415.0,360.0 415.0,375.0 440.0,375.0" fill="none" stroke="#5b3f8c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="400.0" y="340.0" width="24.1" height="17.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text x="412.0" y="353.0" font-size="10" fill="#5b3f8c" text-anchor="middle" font-weight="normal">USB</text>
+  <polyline points="590.0,330.0 700.0,330.0 700.0,260.0 790.0,260.0" fill="none" stroke="#8a3b12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="675.4" y="288.0" width="49.3" height="17.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text x="700.0" y="301.0" font-size="11" fill="#8a3b12" text-anchor="middle" font-weight="normal">Y-cable</text>
+  <polyline points="590.0,375.0 790.0,375.0" fill="none" stroke="#5b3f8c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="659.5" y="356.0" width="61.1" height="17.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text x="690.0" y="369.0" font-size="11" fill="#5b3f8c" text-anchor="middle" font-weight="normal">USB cable</text>
+  <polyline points="310.0,370.0 310.0,465.0 900.0,465.0 900.0,410.0" fill="none" stroke="#5b3f8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <text x="605.0" y="486.0" font-size="11" fill="#5b3f8c" text-anchor="middle" font-weight="normal">or: the P4-WIFI6-POE-ETH's own USB-A port straight to the target, harness USB section left empty</text>
+  <text x="530.0" y="510.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">J1 to J2 is the only path that matters for power control; the USB section is optional.</text>
+</svg>

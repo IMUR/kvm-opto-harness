@@ -1,90 +1,182 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="Helvetica, Arial, sans-serif" font-size="13">
-  <title>kvm-opto-harness circuit: power-button and power-LED sense channels</title>
-  <rect x="1" y="1" width="758" height="398" rx="8" fill="#ffffff" stroke="#c8c8c8"/>
-
-  <!-- side tints -->
-  <rect x="14" y="46" width="352" height="296" rx="6" fill="#eef4fb"/>
-  <rect x="394" y="46" width="352" height="296" rx="6" fill="#fbf1ea"/>
-  <text x="190" y="32" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">KVM side (3.3 V logic)</text>
-  <text x="570" y="32" text-anchor="middle" font-size="15" font-weight="bold" fill="#8a3b12">Target side (floating)</text>
-
-  <!-- isolation gap -->
-  <line x1="380" y1="14" x2="380" y2="352" stroke="#666" stroke-width="1.5" stroke-dasharray="7 5"/>
-  <text x="380" y="368" text-anchor="middle" fill="#444">isolation gap: only light crosses (5 mm clear on the PCB)</text>
-
-  <!-- opto bodies -->
-  <rect x="290" y="70" width="180" height="100" rx="5" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
-  <text x="380" y="88" text-anchor="middle" font-weight="bold" fill="#222">U1 PC817</text>
-  <rect x="290" y="220" width="180" height="100" rx="5" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
-  <text x="380" y="238" text-anchor="middle" font-weight="bold" fill="#222">U2 PC817</text>
-
-  <g fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <!-- POWER BUTTON, KVM side -->
-    <path d="M100 90 H180"/>                 <!-- PWR to R1 -->
-    <rect x="180" y="82" width="50" height="16" fill="#ffffff"/>
-    <path d="M230 90 H320 V108"/>            <!-- R1 to LED anode -->
-    <path d="M308 108 H332 L320 128 Z" fill="#1f4e79"/>  <!-- LED -->
-    <path d="M308 128 H332"/>
-    <path d="M320 128 V150 H140"/>           <!-- cathode to GND rail -->
-    <path d="M140 90 V104"/>                 <!-- R2 -->
-    <rect x="132" y="104" width="16" height="32" fill="#ffffff"/>
-    <path d="M140 136 V150"/>
-    <!-- GND trunk and J1 GND -->
-    <path d="M260 150 V300"/>
-    <path d="M100 195 H260"/>
-    <!-- LED SENSE, KVM side -->
-    <path d="M100 240 H252 A8 8 0 0 1 268 240 H340 V252 L356 262"/>  <!-- LED pin to collector, hop over GND trunk -->
-    <path d="M356 256 V284" stroke-width="3"/>                        <!-- base bar -->
-    <path d="M356 278 L340 288 V300 H260"/>                           <!-- emitter to GND -->
-    <path d="M340 288 L351 286 M340 288 L346 279"/>                   <!-- emitter arrow -->
-  </g>
-  <g fill="#1f4e79">
-    <circle cx="140" cy="90" r="3.5"/><circle cx="140" cy="150" r="3.5"/>
-    <circle cx="260" cy="150" r="3.5"/><circle cx="260" cy="195" r="3.5"/><circle cx="260" cy="300" r="3.5"/>
-  </g>
-
-  <g fill="none" stroke="#8a3b12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <!-- POWER BUTTON, target side -->
-    <path d="M404 106 V134" stroke-width="3"/>                        <!-- base bar -->
-    <path d="M404 112 L420 102 V90 H660"/>                            <!-- collector out -->
-    <path d="M404 128 L420 138 V150 H660"/>                           <!-- emitter out -->
-    <path d="M420 138 L409 136 M420 138 L414 129"/>                   <!-- emitter arrow -->
-    <!-- LED SENSE, target side -->
-    <path d="M660 240 H560"/>
-    <rect x="510" y="232" width="50" height="16" fill="#ffffff"/>
-    <path d="M510 240 H440 V258"/>
-    <path d="M428 258 H452 L440 278 Z" fill="#8a3b12"/>
-    <path d="M428 278 H452"/>
-    <path d="M440 278 V300 H660"/>
-  </g>
-
-  <!-- light arrows -->
-  <g fill="none" stroke="#c98a00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M340 112 H392 M392 112 l-7 -4 M392 112 l-7 4"/>
-    <path d="M340 124 H392 M392 124 l-7 -4 M392 124 l-7 4"/>
-    <path d="M420 262 H368 M368 262 l7 -4 M368 262 l7 4"/>
-    <path d="M420 274 H368 M368 274 l7 -4 M368 274 l7 4"/>
-  </g>
-
-  <!-- KVM labels -->
-  <g fill="#1f4e79" text-anchor="end">
-    <text x="94" y="86" font-weight="bold">PWR</text><text x="94" y="101" font-size="11">GPIO out</text>
-    <text x="94" y="199" font-weight="bold">GND</text>
-    <text x="94" y="236" font-weight="bold">LED</text><text x="94" y="251" font-size="11">GPIO in, pull-up</text>
-  </g>
-  <g fill="#222" font-size="12">
-    <text x="205" y="76" text-anchor="middle">R1 390 Ω</text>
-    <text x="154" y="124">R2 10 kΩ</text>
-    <text x="535" y="226" text-anchor="middle">R3 390 Ω</text>
-    <text x="30" y="64" fill="#1f4e79" font-size="12">J1</text>
-    <text x="712" y="64" fill="#8a3b12" font-size="12">J2</text>
-  </g>
-  <!-- target labels -->
-  <g fill="#8a3b12">
-    <text x="668" y="94" font-weight="bold">PWR_SW +</text><text x="668" y="109" font-size="11">idles high</text>
-    <text x="668" y="154" font-weight="bold">PWR_SW −</text>
-    <text x="668" y="244" font-weight="bold">PLED +</text>
-    <text x="668" y="304" font-weight="bold">PLED −</text>
-  </g>
-  <text x="380" y="388" text-anchor="middle" fill="#444" font-size="12">Optional reset channel (U3, R4, R5) repeats the power-button circuit on J1 RST and J2 RST_SW ±.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 905" width="1000" height="905" font-family="Helvetica, Arial, sans-serif">
+  <title>kvm-opto-harness circuit: all channels</title>
+  <rect x="0" y="0" width="1000" height="905" fill="#ffffff"/>
+  <rect x="20.0" y="70.0" width="470.0" height="570.0" rx="6" fill="#eef4fb" stroke="none" stroke-width="1.5"/>
+  <rect x="510.0" y="70.0" width="470.0" height="570.0" rx="6" fill="#fbf1ea" stroke="none" stroke-width="1.5"/>
+  <text x="255.0" y="38.0" font-size="17" fill="#1f4e79" text-anchor="middle" font-weight="bold">KVM side</text>
+  <text x="255.0" y="58.0" font-size="12" fill="#1f4e79" text-anchor="middle" font-weight="normal">ESP32-P4, 3.3 V logic</text>
+  <text x="745.0" y="38.0" font-size="17" fill="#8a3b12" text-anchor="middle" font-weight="bold">Target side</text>
+  <text x="745.0" y="58.0" font-size="12" fill="#8a3b12" text-anchor="middle" font-weight="normal">front-panel header, floating</text>
+  <polyline points="500.0,72.0 500.0,638.0" fill="none" stroke="#555555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <text x="500.0" y="654.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">isolation gap: only light crosses (5 mm clear on the PCB)</text>
+  <rect x="40.0" y="125.0" width="80.0" height="420.0" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="80.0" y="105.0" font-size="14" fill="#1f4e79" text-anchor="middle" font-weight="bold">J1</text>
+  <text x="80.0" y="119.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">to the P4</text>
+  <text x="112.0" y="154.0" font-size="12" fill="#1f4e79" text-anchor="end" font-weight="bold">PWR</text>
+  <circle cx="120.0" cy="150.0" r="3.5" fill="#1f4e79" stroke="none" stroke-width="1.5"/>
+  <text x="112.0" y="266.5" font-size="12" fill="#1f4e79" text-anchor="end" font-weight="bold">GND</text>
+  <circle cx="120.0" cy="262.5" r="3.5" fill="#1f4e79" stroke="none" stroke-width="1.5"/>
+  <text x="112.0" y="339.0" font-size="12" fill="#1f4e79" text-anchor="end" font-weight="bold">LED</text>
+  <circle cx="120.0" cy="335.0" r="3.5" fill="#1f4e79" stroke="none" stroke-width="1.5"/>
+  <text x="112.0" y="524.0" font-size="12" fill="#9a9a9a" text-anchor="end" font-weight="bold">RST</text>
+  <circle cx="120.0" cy="520.0" r="3.5" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+  <rect x="880.0" y="125.0" width="80.0" height="480.0" rx="4" fill="#ffffff" stroke="#8a3b12" stroke-width="1.5"/>
+  <text x="920.0" y="105.0" font-size="14" fill="#8a3b12" text-anchor="middle" font-weight="bold">J2</text>
+  <text x="920.0" y="119.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">to the target</text>
+  <text x="888.0" y="154.0" font-size="12" fill="#8a3b12" text-anchor="start" font-weight="bold">PWR_SW+</text>
+  <circle cx="880.0" cy="150.0" r="3.5" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <text x="888.0" y="214.0" font-size="12" fill="#8a3b12" text-anchor="start" font-weight="bold">PWR_SW−</text>
+  <circle cx="880.0" cy="210.0" r="3.5" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <text x="888.0" y="339.0" font-size="12" fill="#8a3b12" text-anchor="start" font-weight="bold">PLED+</text>
+  <circle cx="880.0" cy="335.0" r="3.5" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <text x="888.0" y="399.0" font-size="12" fill="#8a3b12" text-anchor="start" font-weight="bold">PLED−</text>
+  <circle cx="880.0" cy="395.0" r="3.5" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <text x="888.0" y="524.0" font-size="12" fill="#9a9a9a" text-anchor="start" font-weight="bold">RST_SW+</text>
+  <circle cx="880.0" cy="520.0" r="3.5" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+  <text x="888.0" y="584.0" font-size="12" fill="#9a9a9a" text-anchor="start" font-weight="bold">RST_SW−</text>
+  <circle cx="880.0" cy="580.0" r="3.5" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+  <polyline points="120.0,262.5 140.0,262.5 140.0,272.5" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="140.0,272.5 140.0,280.5" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="130.0,280.5 150.0,280.5" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="134.0,284.5 146.0,284.5" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="138.0,288.5 142.0,288.5" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="165.0" y="110.0" font-size="14" fill="#1f4e79" text-anchor="start" font-weight="bold">Power button  ·  P4 → target</text>
+  <polyline points="120.0,150.0 180.0,150.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="180.0" cy="150.0" r="3.5" fill="#1f4e79" stroke="none" stroke-width="1.5"/>
+  <polyline points="180.0,150.0 235.0,150.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="235.0" y="142.0" width="50.0" height="16.0" rx="0" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+  <text x="260.0" y="136.0" font-size="12" fill="#222222" text-anchor="middle" font-weight="normal">R1  390 Ω</text>
+  <polyline points="285.0,150.0 450.0,150.0 450.0,166.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="180.0,150.0 180.0,170.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="172.0" y="170.0" width="16.0" height="40.0" rx="0" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+  <text x="194.0" y="195.0" font-size="12" fill="#222222" text-anchor="start" font-weight="normal">R2  10 kΩ</text>
+  <polyline points="180.0,210.0 180.0,238.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="180.0,238.0 180.0,246.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="170.0,246.0 190.0,246.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="174.0,250.0 186.0,250.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="178.0,254.0 182.0,254.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="410.0" y="130.0" width="180.0" height="100.0" rx="5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+  <text x="500.0" y="146.0" font-size="13" fill="#222222" text-anchor="middle" font-weight="bold">U1  PC817</text>
+  <polygon points="438.0,166.0 462.0,166.0 450.0,184.0" fill="#1f4e79"/>
+  <polyline points="438.0,184.0 462.0,184.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="450.0,184.0 450.0,238.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="450.0,238.0 450.0,246.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="440.0,246.0 460.0,246.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="444.0,250.0 456.0,250.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="448.0,254.0 452.0,254.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="468.0,170.0 530.0,170.0" fill="none" stroke="#c98a00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="530.0,170.0 523.7,173.0 523.7,167.0" fill="#c98a00"/>
+  <polyline points="468.0,182.0 530.0,182.0" fill="none" stroke="#c98a00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="530.0,182.0 523.7,185.0 523.7,179.0" fill="#c98a00"/>
+  <polyline points="545.0,164.0 545.0,196.0" fill="none" stroke="#8a3b12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="545.0,172.0 560.0,162.0 560.0,150.0" fill="none" stroke="#8a3b12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="545.0,188.0 560.0,198.0" fill="none" stroke="#8a3b12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="560.0,198.0 552.0,197.3 556.3,190.9" fill="#8a3b12"/>
+  <polyline points="560.0,150.0 880.0,150.0" fill="none" stroke="#8a3b12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="560.0,198.0 560.0,210.0 880.0,210.0" fill="none" stroke="#8a3b12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300.0" y="174.0" font-size="11" fill="#1f4e79" text-anchor="start" font-weight="normal">GPIO high = press</text>
+  <text x="205.0" y="232.0" font-size="10" fill="#555555" text-anchor="start" font-weight="normal">R2 holds it released</text>
+  <text x="205.0" y="244.0" font-size="10" fill="#555555" text-anchor="start" font-weight="normal">while the P4 boots</text>
+  <text x="605.0" y="142.0" font-size="11" fill="#8a3b12" text-anchor="start" font-weight="normal">collector → the pin that idles high</text>
+  <text x="165.0" y="295.0" font-size="14" fill="#1f4e79" text-anchor="start" font-weight="bold">Power-LED sense  ·  target → P4</text>
+  <rect x="410.0" y="315.0" width="180.0" height="100.0" rx="5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+  <text x="500.0" y="331.0" font-size="13" fill="#222222" text-anchor="middle" font-weight="bold">U2  PC817</text>
+  <polyline points="455.0,349.0 455.0,381.0" fill="none" stroke="#1f4e79" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="455.0,357.0 440.0,347.0 440.0,335.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="455.0,373.0 440.0,383.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="440.0,383.0 443.7,375.9 448.0,382.3" fill="#1f4e79"/>
+  <polyline points="440.0,335.0 120.0,335.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="440.0,383.0 440.0,423.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="440.0,423.0 440.0,431.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="430.0,431.0 450.0,431.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="434.0,435.0 446.0,435.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="438.0,439.0 442.0,439.0" fill="none" stroke="#1f4e79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="160.0" y="327.0" font-size="11" fill="#1f4e79" text-anchor="start" font-weight="normal">reads low when the target is on</text>
+  <text x="160.0" y="351.0" font-size="10" fill="#555555" text-anchor="start" font-weight="normal">(P4 internal pull-up, nothing on the board)</text>
+  <polyline points="880.0,335.0 775.0,335.0" fill="none" stroke="#8a3b12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="725.0" y="327.0" width="50.0" height="16.0" rx="0" fill="#ffffff" stroke="#8a3b12" stroke-width="2"/>
+  <text x="750.0" y="321.0" font-size="12" fill="#222222" text-anchor="middle" font-weight="normal">R3  390 Ω</text>
+  <polyline points="725.0,335.0 555.0,335.0 555.0,351.0" fill="none" stroke="#8a3b12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="543.0,351.0 567.0,351.0 555.0,369.0" fill="#8a3b12"/>
+  <polyline points="543.0,369.0 567.0,369.0" fill="none" stroke="#8a3b12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="555.0,369.0 555.0,395.0 880.0,395.0" fill="none" stroke="#8a3b12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="535.0,355.0 473.0,355.0" fill="none" stroke="#c98a00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="473.0,355.0 479.3,352.0 479.3,358.0" fill="#c98a00"/>
+  <polyline points="535.0,367.0 473.0,367.0" fill="none" stroke="#c98a00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="473.0,367.0 479.3,364.0 479.3,370.0" fill="#c98a00"/>
+  <text x="605.0" y="327.0" font-size="11" fill="#8a3b12" text-anchor="start" font-weight="normal">anode → rail side</text>
+  <text x="165.0" y="480.0" font-size="14" fill="#9a9a9a" text-anchor="start" font-weight="bold">Reset  ·  optional, not fitted by default</text>
+  <polyline points="120.0,520.0 180.0,520.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <circle cx="180.0" cy="520.0" r="3.5" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+  <polyline points="180.0,520.0 235.0,520.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <rect x="235.0" y="512.0" width="50.0" height="16.0" rx="0" fill="#ffffff" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="260.0" y="506.0" font-size="12" fill="#9a9a9a" text-anchor="middle" font-weight="normal">R4  390 Ω</text>
+  <polyline points="285.0,520.0 450.0,520.0 450.0,536.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <polyline points="180.0,520.0 180.0,540.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <rect x="172.0" y="540.0" width="16.0" height="40.0" rx="0" fill="#ffffff" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="194.0" y="565.0" font-size="12" fill="#9a9a9a" text-anchor="start" font-weight="normal">R5  10 kΩ</text>
+  <polyline points="180.0,580.0 180.0,608.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <polyline points="180.0,608.0 180.0,616.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="170.0,616.0 190.0,616.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="174.0,620.0 186.0,620.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="178.0,624.0 182.0,624.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="410.0" y="500.0" width="180.0" height="100.0" rx="5" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="500.0" y="516.0" font-size="13" fill="#9a9a9a" text-anchor="middle" font-weight="bold">U3  PC817</text>
+  <polygon points="438.0,536.0 462.0,536.0 450.0,554.0" fill="#9a9a9a"/>
+  <polyline points="438.0,554.0 462.0,554.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="450.0,554.0 450.0,608.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <polyline points="450.0,608.0 450.0,616.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="440.0,616.0 460.0,616.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="444.0,620.0 456.0,620.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="448.0,624.0 452.0,624.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="468.0,540.0 530.0,540.0" fill="none" stroke="#c98a00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="530.0,540.0 523.7,543.0 523.7,537.0" fill="#c98a00"/>
+  <polyline points="468.0,552.0 530.0,552.0" fill="none" stroke="#c98a00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="530.0,552.0 523.7,555.0 523.7,549.0" fill="#c98a00"/>
+  <polyline points="545.0,534.0 545.0,566.0" fill="none" stroke="#9a9a9a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="545.0,542.0 560.0,532.0 560.0,520.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="545.0,558.0 560.0,568.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="560.0,568.0 552.0,567.3 556.3,560.9" fill="#9a9a9a"/>
+  <polyline points="560.0,520.0 880.0,520.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <polyline points="560.0,568.0 560.0,580.0 880.0,580.0" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <rect x="20.0" y="660.0" width="960.0" height="195.0" rx="6" fill="#f3effa" stroke="none" stroke-width="1.5"/>
+  <text x="40.0" y="685.0" font-size="14" fill="#5b3f8c" text-anchor="start" font-weight="bold">USB pass-through  ·  rev 2 only</text>
+  <text x="40.0" y="703.0" font-size="11" fill="#5b3f8c" text-anchor="start" font-weight="normal">Not isolated: D−, D+ and G run straight through. G is not joined to the KVM ground on this board.</text>
+  <rect x="40.0" y="740.0" width="80.0" height="107.0" rx="4" fill="#ffffff" stroke="#5b3f8c" stroke-width="1.5"/>
+  <text x="80.0" y="720.0" font-size="14" fill="#5b3f8c" text-anchor="middle" font-weight="bold"></text>
+  <text x="80.0" y="734.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal"></text>
+  <text x="112.0" y="759.0" font-size="12" fill="#5b3f8c" text-anchor="end" font-weight="bold">V</text>
+  <circle cx="120.0" cy="755.0" r="3.5" fill="#5b3f8c" stroke="none" stroke-width="1.5"/>
+  <text x="112.0" y="789.0" font-size="12" fill="#5b3f8c" text-anchor="end" font-weight="bold">D−</text>
+  <circle cx="120.0" cy="785.0" r="3.5" fill="#5b3f8c" stroke="none" stroke-width="1.5"/>
+  <text x="112.0" y="814.0" font-size="12" fill="#5b3f8c" text-anchor="end" font-weight="bold">D+</text>
+  <circle cx="120.0" cy="810.0" r="3.5" fill="#5b3f8c" stroke="none" stroke-width="1.5"/>
+  <text x="112.0" y="839.0" font-size="12" fill="#5b3f8c" text-anchor="end" font-weight="bold">G</text>
+  <circle cx="120.0" cy="835.0" r="3.5" fill="#5b3f8c" stroke="none" stroke-width="1.5"/>
+  <rect x="880.0" y="740.0" width="80.0" height="107.0" rx="4" fill="#ffffff" stroke="#5b3f8c" stroke-width="1.5"/>
+  <text x="920.0" y="720.0" font-size="14" fill="#5b3f8c" text-anchor="middle" font-weight="bold"></text>
+  <text x="920.0" y="734.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal"></text>
+  <text x="888.0" y="759.0" font-size="12" fill="#5b3f8c" text-anchor="start" font-weight="bold">V</text>
+  <circle cx="880.0" cy="755.0" r="3.5" fill="#5b3f8c" stroke="none" stroke-width="1.5"/>
+  <text x="888.0" y="789.0" font-size="12" fill="#5b3f8c" text-anchor="start" font-weight="bold">D−</text>
+  <circle cx="880.0" cy="785.0" r="3.5" fill="#5b3f8c" stroke="none" stroke-width="1.5"/>
+  <text x="888.0" y="814.0" font-size="12" fill="#5b3f8c" text-anchor="start" font-weight="bold">D+</text>
+  <circle cx="880.0" cy="810.0" r="3.5" fill="#5b3f8c" stroke="none" stroke-width="1.5"/>
+  <text x="888.0" y="839.0" font-size="12" fill="#5b3f8c" text-anchor="start" font-weight="bold">G</text>
+  <circle cx="880.0" cy="835.0" r="3.5" fill="#5b3f8c" stroke="none" stroke-width="1.5"/>
+  <text x="40.0" y="731.0" font-size="12" fill="#5b3f8c" text-anchor="start" font-weight="bold">J3  from the P4's 4-pin USB header</text>
+  <text x="960.0" y="731.0" font-size="12" fill="#5b3f8c" text-anchor="end" font-weight="bold">J4  USB-C breakout to the target</text>
+  <polyline points="120.0,785.0 880.0,785.0" fill="none" stroke="#5b3f8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="120.0,810.0 880.0,810.0" fill="none" stroke="#5b3f8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="120.0,835.0 880.0,835.0" fill="none" stroke="#5b3f8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="120.0,755.0 470.0,755.0" fill="none" stroke="#5b3f8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="470.0" cy="755.0" r="4" fill="#ffffff" stroke="#5b3f8c" stroke-width="2"/>
+  <circle cx="530.0" cy="741.0" r="4" fill="#ffffff" stroke="#5b3f8c" stroke-width="2"/>
+  <circle cx="530.0" cy="769.0" r="4" fill="#ffffff" stroke="#5b3f8c" stroke-width="2"/>
+  <polyline points="473.0,756.0 526.0,767.0" fill="none" stroke="#5b3f8c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="534.0,741.0 560.0,741.0 560.0,755.0 880.0,755.0" fill="none" stroke="#5b3f8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="540.0" y="733.0" font-size="10" fill="#5b3f8c" text-anchor="start" font-weight="normal">ON: target powers the KVM</text>
+  <text x="540.0" y="773.0" font-size="10" fill="#5b3f8c" text-anchor="start" font-weight="normal">OFF (as shipped)</text>
+  <text x="460.0" y="745.0" font-size="12" fill="#5b3f8c" text-anchor="end" font-weight="bold">SW1</text>
+  <text x="500.0" y="885.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">Grey dashed = optional parts.   ⏚ = KVM ground (J1 GND).   J2 pin numbers differ between rev 1 and rev 2: see each revision's README.</text>
 </svg>

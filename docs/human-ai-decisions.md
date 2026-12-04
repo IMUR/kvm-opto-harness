@@ -2,6 +2,14 @@
 
 This board was designed by a person (the repository owner) working with an AI assistant (Anthropic's Claude) over several sessions. This page records which decisions came from whom, so a reviewer can tell a requirement the owner set from a detail the AI chose, and push hardest on the second kind.
 
+![Who made each design decision, overall and by phase](img/decisions-by-phase.svg)
+
+![Decisions in order, coloured by who made them](img/decisions-timeline.svg)
+
+Of the 45 decisions whose origin is recorded, the human made 30 (67 %, including 6 chosen from options the AI laid out), 1 came from the AI and was explicitly accepted, and the AI made 14 (31 %) without explicit review. 4 early decisions are not attributable.
+
+Reading the chart: **scope and publication were set by the human; the AI's share is concentrated in rev 2, where it did the layout.** The orange segments are where independent review is most useful.
+
 ## Categories
 
 | Code | Meaning |
@@ -9,23 +17,8 @@ This board was designed by a person (the repository owner) working with an AI as
 | `H` | The human set it: a requirement, a choice, or a correction |
 | `H<-AI` | The human chose, from options or facts the AI supplied |
 | `AI->H` | The AI proposed it and the human explicitly agreed |
-| `AI` | The AI decided while implementing, and the human did not explicitly review it. Most layout and documentation detail is here |
+| `AI` | The AI decided while implementing, and the human did not explicitly review it |
 | `?` | Made in an earlier session whose notes do not say who proposed it |
-
-## Summary
-
-| Category | Count | Share of all |
-|---|---|---|
-| Human decided (`H`) | 22 | 48 % |
-| Human decided, from options or facts the AI supplied (`H<-AI`) | 6 | 13 % |
-| AI proposed, human accepted (`AI->H`) | 1 | 2 % |
-| AI decided, not explicitly reviewed (`AI`) | 13 | 28 % |
-| Unknown (earlier sessions, not recorded) (`?`) | 4 | 9 % |
-| **Total** | **46** | |
-
-Of the 42 decisions whose origin is recorded, the human made 28 (67 %), 1 came from the AI and was explicitly accepted, and the AI made 13 (31 %) without explicit review.
-
-Rough reading: **what the board is for and how it should behave came from the human; how it is laid out, checked and written up mostly came from the AI.** The `AI` rows are where independent review is most useful.
 
 ## Decisions
 
@@ -77,6 +70,9 @@ Rough reading: **what the board is for and how it should behave came from the hu
 | 44 | Publish | Diagram content and drawing | `AI` |  |
 | 45 | Publish | Flag the USB-C breakout's CC resistors for C-to-C cables | `AI` | Open question, see Review wanted |
 | 46 | Publish | Keep this decision record | `H` |  |
+| 47 | Publish | Redo the diagrams from scratch: show every channel, clearer layout | `H` | First version showed only two channels; Mermaid layout was messy |
+| 48 | Publish | Diagram set (circuit, system, board maps, cable), drop Mermaid, generate board maps from the KiCad files | `AI` |  |
+| 49 | Publish | Add charts to the decision record | `H` |  |
 
 ## Open, not yet decided
 
@@ -89,4 +85,5 @@ Rough reading: **what the board is for and how it should behave came from the hu
 
 - Compiled by the AI at the owner's request, from the conversation that produced rev 2 and the publication, and from summary notes of earlier sessions. Rev 1 entries are the least certain; anything unclear is marked `?` rather than guessed.
 - One row per decision that shaped the design or the docs. Mechanical steps (re-running DRC, re-exporting files) are not counted. The weighting is by count, not importance.
-- The owner can correct any row. If you contribute, add your decisions with a new code or your handle.
+- The data lives in `human-ai-decisions.csv`; this page and the chart are generated from it by `img/make_diagrams.py`. Edit the CSV, then re-run the script.
+- The owner can correct any row. If you contribute, add your decisions with your handle in the `who` column.

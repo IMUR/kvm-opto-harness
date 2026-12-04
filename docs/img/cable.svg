@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="Helvetica, Arial, sans-serif">
+  <title>J2 Y-cable to the front-panel header</title>
+  <rect x="0" y="0" width="980" height="560" fill="#ffffff"/>
+  <text x="40.0" y="34.0" font-size="16" fill="#222222" text-anchor="start" font-weight="bold">The J2 lead</text>
+  <text x="40.0" y="54.0" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">One PicoBlade plug, three 2-wire pairs, and each pair splits into two 2.54 mm legs.</text>
+  <rect x="40.0" y="95.0" width="90.0" height="390.0" rx="4" fill="#ffffff" stroke="#8a3b12" stroke-width="1.8"/>
+  <text x="85.0" y="88.0" font-size="13" fill="#8a3b12" text-anchor="middle" font-weight="bold">J2 plug</text>
+  <text x="85.0" y="503.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">PicoBlade 1×6</text>
+  <text x="120.0" y="137.0" font-size="10" fill="#8a3b12" text-anchor="end" font-weight="bold">PWR_SW+</text>
+  <text x="120.0" y="151.0" font-size="10" fill="#8a3b12" text-anchor="end" font-weight="bold">PWR_SW−</text>
+  <circle cx="130.0" cy="140.0" r="4" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <polyline points="134.0,140.0 430.0,140.0" fill="none" stroke="#8a3b12" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="134.0,140.0 430.0,140.0" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="430.0,140.0 500.0,95.0 640.0,95.0" fill="none" stroke="#8a3b12" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="430.0,140.0 500.0,95.0 640.0,95.0" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="430.0,140.0 500.0,185.0 640.0,185.0" fill="none" stroke="#8a3b12" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="430.0,140.0 500.0,185.0 640.0,185.0" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="430.0" cy="140.0" r="6" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <text x="280.0" y="128.0" font-size="12" fill="#8a3b12" text-anchor="middle" font-weight="bold">PWR_SW</text>
+  <rect x="640.0" y="80.0" width="34.0" height="30.0" rx="3" fill="#ffffff" stroke="#8a3b12" stroke-width="1.8"/>
+  <circle cx="652.0" cy="89.0" r="2.4" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <circle cx="652.0" cy="101.0" r="2.4" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <text x="662.0" y="93.0" font-size="10" fill="#8a3b12" text-anchor="start" font-weight="normal">+</text>
+  <text x="662.0" y="105.0" font-size="10" fill="#8a3b12" text-anchor="start" font-weight="normal">−</text>
+  <rect x="640.0" y="170.0" width="34.0" height="30.0" rx="3" fill="#ffffff" stroke="#8a3b12" stroke-width="1.8"/>
+  <circle cx="652.0" cy="179.0" r="2.4" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <circle cx="652.0" cy="191.0" r="2.4" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <text x="662.0" y="183.0" font-size="10" fill="#8a3b12" text-anchor="start" font-weight="normal">+</text>
+  <text x="662.0" y="195.0" font-size="10" fill="#8a3b12" text-anchor="start" font-weight="normal">−</text>
+  <text x="690.0" y="99.0" font-size="12" fill="#8a3b12" text-anchor="start" font-weight="bold">leg A  →  motherboard front-panel header</text>
+  <text x="690.0" y="189.0" font-size="12" fill="#8a3b12" text-anchor="start" font-weight="bold">leg B  ←  case power-button plug</text>
+  <text x="120.0" y="287.0" font-size="10" fill="#8a3b12" text-anchor="end" font-weight="bold">PLED+</text>
+  <text x="120.0" y="301.0" font-size="10" fill="#8a3b12" text-anchor="end" font-weight="bold">PLED−</text>
+  <circle cx="130.0" cy="290.0" r="4" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <polyline points="134.0,290.0 430.0,290.0" fill="none" stroke="#8a3b12" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="134.0,290.0 430.0,290.0" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="430.0,290.0 500.0,245.0 640.0,245.0" fill="none" stroke="#8a3b12" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="430.0,290.0 500.0,245.0 640.0,245.0" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="430.0,290.0 500.0,335.0 640.0,335.0" fill="none" stroke="#8a3b12" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="430.0,290.0 500.0,335.0 640.0,335.0" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="430.0" cy="290.0" r="6" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <text x="280.0" y="278.0" font-size="12" fill="#8a3b12" text-anchor="middle" font-weight="bold">PLED</text>
+  <rect x="640.0" y="230.0" width="34.0" height="30.0" rx="3" fill="#ffffff" stroke="#8a3b12" stroke-width="1.8"/>
+  <circle cx="652.0" cy="239.0" r="2.4" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <circle cx="652.0" cy="251.0" r="2.4" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <text x="662.0" y="243.0" font-size="10" fill="#8a3b12" text-anchor="start" font-weight="normal">+</text>
+  <text x="662.0" y="255.0" font-size="10" fill="#8a3b12" text-anchor="start" font-weight="normal">−</text>
+  <rect x="640.0" y="320.0" width="34.0" height="30.0" rx="3" fill="#ffffff" stroke="#8a3b12" stroke-width="1.8"/>
+  <circle cx="652.0" cy="329.0" r="2.4" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <circle cx="652.0" cy="341.0" r="2.4" fill="#8a3b12" stroke="none" stroke-width="1.5"/>
+  <text x="662.0" y="333.0" font-size="10" fill="#8a3b12" text-anchor="start" font-weight="normal">+</text>
+  <text x="662.0" y="345.0" font-size="10" fill="#8a3b12" text-anchor="start" font-weight="normal">−</text>
+  <text x="690.0" y="249.0" font-size="12" fill="#8a3b12" text-anchor="start" font-weight="bold">leg A  →  motherboard front-panel header</text>
+  <text x="690.0" y="339.0" font-size="12" fill="#8a3b12" text-anchor="start" font-weight="bold">leg B  ←  case power-LED plug</text>
+  <text x="120.0" y="437.0" font-size="10" fill="#9a9a9a" text-anchor="end" font-weight="bold">RESET_SW+</text>
+  <text x="120.0" y="451.0" font-size="10" fill="#9a9a9a" text-anchor="end" font-weight="bold">RESET_SW−</text>
+  <circle cx="130.0" cy="440.0" r="4" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+  <polyline points="134.0,440.0 430.0,440.0" fill="none" stroke="#9a9a9a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <polyline points="134.0,440.0 430.0,440.0" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <polyline points="430.0,440.0 500.0,395.0 640.0,395.0" fill="none" stroke="#9a9a9a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <polyline points="430.0,440.0 500.0,395.0 640.0,395.0" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <polyline points="430.0,440.0 500.0,485.0 640.0,485.0" fill="none" stroke="#9a9a9a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <polyline points="430.0,440.0 500.0,485.0 640.0,485.0" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <circle cx="430.0" cy="440.0" r="6" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+  <text x="280.0" y="428.0" font-size="12" fill="#9a9a9a" text-anchor="middle" font-weight="bold">RESET_SW  (only if the reset channel is fitted)</text>
+  <rect x="640.0" y="380.0" width="34.0" height="30.0" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <circle cx="652.0" cy="389.0" r="2.4" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+  <circle cx="652.0" cy="401.0" r="2.4" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+  <text x="662.0" y="393.0" font-size="10" fill="#9a9a9a" text-anchor="start" font-weight="normal">+</text>
+  <text x="662.0" y="405.0" font-size="10" fill="#9a9a9a" text-anchor="start" font-weight="normal">−</text>
+  <rect x="640.0" y="470.0" width="34.0" height="30.0" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <circle cx="652.0" cy="479.0" r="2.4" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+  <circle cx="652.0" cy="491.0" r="2.4" fill="#9a9a9a" stroke="none" stroke-width="1.5"/>
+  <text x="662.0" y="483.0" font-size="10" fill="#9a9a9a" text-anchor="start" font-weight="normal">+</text>
+  <text x="662.0" y="495.0" font-size="10" fill="#9a9a9a" text-anchor="start" font-weight="normal">−</text>
+  <text x="690.0" y="399.0" font-size="12" fill="#9a9a9a" text-anchor="start" font-weight="bold">leg A  →  motherboard front-panel header</text>
+  <text x="690.0" y="489.0" font-size="12" fill="#9a9a9a" text-anchor="start" font-weight="bold">leg B  ←  case reset-button plug</text>
+  <text x="40.0" y="535.0" font-size="11" fill="#555555" text-anchor="start" font-weight="normal">Legs A and B are wired pin for pin, so the harness sits in parallel with the case's own button and LED. Keep + and − the same way round on both legs.</text>
+</svg>
