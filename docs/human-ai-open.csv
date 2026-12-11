@@ -1,3 +1,3 @@
 item,status
 Swap J2's LED pair order to remove the one 90-degree jog,AI proposed; human has not decided
-Fit the reset channel by default,AI proposed; human has not decided
+Fit the reset channel by default,Human fits it in practice; rev 3 VB fits it by default

@@ -6,7 +6,7 @@ This board was designed by a person (the repository owner) working with an AI as
 
 ![Decisions in order, coloured by who made them](docs/img/decisions-timeline.svg)
 
-Of the 49 decisions whose origin is recorded, the human made 33 (67 %, including 6 chosen from options the AI laid out), 1 came from the AI and was explicitly accepted, and the AI made 15 (31 %) without explicit review. 4 early decisions are not attributable.
+Of the 62 decisions whose origin is recorded, the human made 43 (69 %, including 9 chosen from options the AI laid out), 2 came from the AI and were explicitly accepted, and the AI made 17 (27 %) without explicit review. 4 early decisions are not attributable.
 
 Reading the chart: **scope and publication were set by the human; the AI's share is concentrated in rev 2, where it did the layout.** The orange segments are where independent review is most useful.
 
@@ -77,13 +77,26 @@ Reading the chart: **scope and publication were set by the human; the AI's share
 | 51 | Publish | Make the README readable at a glance | `H` |  |
 | 52 | Publish | README structure: at-a-glance table, module comparison table, collapsed layout section | `AI` |  |
 | 53 | Publish | Move the decision record to the repository root | `H` |  |
+| 54 | Build | Rev 1 built (5 boards, PCBWay) and verified first time: power, sense and reset | `H` | Assembled the night the boards arrived |
+| 55 | Build | Rev 2 built (20 boards) and verified: power, sense and reset | `H` |  |
+| 56 | Build | Rev 2 mounting holes found mirrored left to right against the HDMI-to-CSI adapter | `H` | Found when stacking |
+| 57 | Build | Rev 2 right-angle PicoBlade fitted reversed by copying rev 1's orientation | `H` | Builder note; check the latch side |
+| 58 | Rev 3 | Split rev 3: VA through-hole kit without LEDs, VB SMD with LEDs assembled by the owner | `H` |  |
+| 59 | Rev 3 | VB indicator LEDs on the V lane, target-on sense, and the power and reset presses | `H` |  |
+| 60 | Rev 3 | Press LEDs show "command sent"; true press confirmation (a detect opto per channel) deferred | `H<-AI` | AI explained a GPIO-side LED cannot see a miswire |
+| 61 | Rev 3 | VB V lane protection: polyfuse plus CH213K ideal diode against back-feed | `H<-AI` | Human asked which fault is most damaging; AI recommended |
+| 62 | Rev 3 | USBLC6-2SC6 ESD clamp on D+ and D- | `AI` |  |
+| 63 | Rev 3 | D2 in series with the sense opto, with solder jumper JP1 to bypass it for 3.3 V sources | `AI` | Needs a bench test |
+| 64 | Rev 3 | Even 5.7 mm opto pitch (RST- takes one 45-degree jog) | `AI->H` |  |
+| 65 | Rev 3 | Turn the layout 180 degrees inside the outline so the holes match the adapter | `H<-AI` | Human chose this over moving the holes |
+| 66 | Rev 3 | Go full SMD on VB: SMD slide switch, on-board 16-pin USB-C, SMD PicoBlades | `H` | In progress |
 
 ## Open, not yet decided
 
 | Item | Status |
 |---|---|
 | Swap J2's LED pair order to remove the one 90-degree jog | AI proposed; human has not decided |
-| Fit the reset channel by default | AI proposed; human has not decided |
+| Fit the reset channel by default | Human fits it in practice; rev 3 VB fits it by default |
 
 ## How this record was made
 
