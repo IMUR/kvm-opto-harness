@@ -15,4 +15,4 @@ JP1,1,"open (bridge with solder, or fit 0R)",0603 pads,top,iron,Bypass D2 for 3.
 J2,1,Molex PicoBlade 53261-0671 (1x6) right-angle SMD,1.25 mm,top,reflow,Same pinout as rev 2
 J4,1,USB-C receptacle 16-pin (HRO TYPE-C-31-M-12 footprint),SMD + 4 shell tabs,top,reflow + iron,Shell tabs are through-hole slots; D+/D- tied for both plug orientations. The 6-pin power-only parts have no D+/D- and will not work
 SW1,1,SPDT right-angle SMD slide switch (seller drawing 8.1 x 2.7 mm),custom SMD,top,reflow,V lane; default OFF. Check current rating
-H1-H4,4,M2.5 mounting hole,2.7 mm NPTH,-,-,Full HC100F pattern
+H1-H3,3,M2.5 mounting hole,2.7 mm NPTH,-,-,HC100F pattern on the target side; the corner under the USB-C is dropped

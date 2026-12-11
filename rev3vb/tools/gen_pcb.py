@@ -25,10 +25,13 @@ OX, OY = 101.6, 76.2
 W, H = 45.0, 30.0
 RC = 3.0
 TRK = 0.4
-HOLES = [(3.5, 3.5), (3.5, 26.5), (33.5, 26.5), (33.5, 3.5)]   # all four HC100F holes
+# HC100F hole pattern mirrored against the circuit (3.5 mm in from the target-side edge).
+# The two holes nearest the KVM edge are dropped: the PicoBlades and the USB-C need those corners.
+HOLES = [(11.5, 3.5), (41.5, 26.5), (11.5, 26.5)]
 XU = 21.63                      # opto centre column (same barrier line as rev 2)
-C1, C2, C3 = 13.0, 18.7, 24.4   # channel centre lines: even 5.7 mm pitch
-DY = 2.2                        # KVM-side parts sit 2.2 mm lower than the first rev 3 VB pass
+C2 = 19.125 - 1.27              # LED sense runs straight from J1 pin 3 to U2
+C1, C3 = C2 - 5.7, C2 + 5.7     # even 5.7 mm pitch
+DY = C1 - 10.8                  # KVM-side parts, relative to the first rev 3 VB pass
 
 
 # Rev 3: the whole layout is turned 180 degrees inside the outline, so the hole pattern lands
@@ -117,12 +120,12 @@ def place(kind, ref, value, x, y, rot=0):
 
 
 # ------------------------------------------------------------------ placement
-# SMD PicoBlades: mating face flush with the board edge
-place("J4P", "J1", "KVM", 2.6, 19.345, 270)            # left edge; pins 1-4 at x 5.0, y 17.47..21.22
-place("J4P", "J3", "KVM USB", 10.7, 2.6, 180)          # top edge; pins at y 5.0: G 8.825, D+ 10.075, D- 11.325, V 12.575
-place("J6P", "J2", "MOBO", 41.8, 21.575, 90)           # right edge (0.6 mm inboard to clear the corner); pin 1 (RST-) at the bottom
-place("USBC", "J4", "USB-C 16P", 41.35, 9.0, 90)       # right edge, opening flush with the edge
-place("SW", "SW1", "V SWITCH", 25.0, 2.26, 180)        # actuator over the top edge; pad 1 x 27.3, pad 2 (common) x 24.23
+# both 4-pin PicoBlades on the KVM edge, mating faces flush with it
+place("J4P", "J3", "KVM USB", 3.6, 6.5, 270)           # 1 mm inboard to clear the corner; pins at x 6.0: V 4.625, D- 5.875, D+ 7.125, G 8.375
+place("J4P", "J1", "KVM", 2.6, 18.5, 270)              # pins at x 5.0: PWR 16.625, GND 17.875, LED 19.125, RST 20.375
+place("USBC", "J4", "USB-C 16P", 41.35, 5.6, 90)       # target edge, top; opening flush with the edge
+place("J6P", "J2", "MOBO", 41.8, 18.17, 90)            # target edge under the USB-C; pins y 15.045 (6) .. 21.295 (1)
+place("SW", "SW1", "V SWITCH", 23.0, 2.26, 180)        # actuator over the top edge; pad 1 x 25.3, pad 2 (common) x 22.23
 for i, (hx, hy) in enumerate(HOLES):
     h = place("H", f"H{i+1}", "M2.5", hx, hy)
     h.Reference().SetVisible(False)
@@ -137,23 +140,23 @@ place("R", "R1", "390", 13.3, 9.53 + DY, 0)
 place("R", "R2", "10k", 12.3875, 12.3 + DY, 270)       # pin 1 at the top
 place("R", "R6", "1k", 10.0, 16.0 + DY, 0)
 place("LED", "D3", "yellow", 13.4, 16.0 + DY, 180)     # anode (pin 2) toward R6
-place("R", "R4", "390", 13.3, 20.93 + DY, 0)
-place("R", "R5", "10k", 12.3875, 23.645 + DY, 270)
-place("R", "R7", "1k", 7.4625, 23.5 + DY, 270)
-place("LED", "D4", "yellow", 9.0, 28.55, 180)
+place("R", "R4", "390", 13.3, C3 - 1.27, 0)
+place("R", "R5", "10k", 9.9, 24.0, 0)                  # hangs under the RST drive line, clear of H3
+place("R", "R7", "1k", 7.2625, 24.855, 270)
+place("LED", "D4", "yellow", 8.2, 28.6, 180)
 
-# target side: R3 / D2 in a row on the PLED+ line, JP1 under D2
-place("R", "R3", "390", 35.9, 20.95, 180)              # pin 1 toward J2
-place("LED", "D2", "green", 32.4, 20.95, 0)            # cathode (pin 1) toward U2
-place("R0603", "JP1", "D2 BYPASS", 32.4, 22.75, 0)     # 0603 pads: bridge with solder (or a 0R) to bypass D2
+# target side: R3 / D2 on the PLED+ line, JP1 under D2
+place("R", "R3", "390", 36.4, 17.545, 180)             # pin 1 toward J2
+place("LED", "D2", "green", 32.9, 17.545, 0)           # cathode (pin 1) toward U2
+place("R0603", "JP1", "D2 BYPASS", 32.9, 19.25, 0)     # 0603 pads: bridge with solder (or a 0R) to bypass D2
 
 # USB lane
-place("SOT23", "U6", "CH213K", 15.8, 8.0, 0)           # 1 GND (left top), 2 VOUT (left bottom), 3 VIN (right)
-place("R", "R8", "2.2k", 19.6, 7.25, 0)
-place("LED", "D1", "red", 19.6, 5.3, 0)                # cathode left
-place("F", "F1", "0.5A PTC", 31.0, 2.6, 270)           # pin 1 (switch side) at the top
-place("R0603", "R9", "5.1k", 34.1, 10.7, 180)          # CC1: pin 1 (CC) right, pin 2 (GND) left
-place("R0603", "R10", "5.1k", 34.4, 7.0, 180)          # CC2
+place("SOT23", "U6", "CH213K", 15.5, 4.6, 0)           # 1 GND (left top), 2 VOUT (left bottom), 3 VIN (right)
+place("R", "R8", "2.2k", 17.81, 7.6, 0)
+place("LED", "D1", "red", 21.2, 7.6, 180)              # anode toward R8
+place("F", "F1", "0.5A PTC", 31.0, 1.6, 0)             # pin 1 (switch side) left
+place("R0603", "R9", "5.1k", 34.2, 7.4, 180)           # CC1: pin 1 (CC) right, pin 2 (GND) left
+place("R0603", "R10", "5.1k", 34.4, 3.6, 180)          # CC2
 
 
 # ------------------------------------------------------------------ copper
@@ -203,77 +206,79 @@ DW = 0.2      # USB data / CC width at the 0.5 mm-pitch connector
 SV = dict(d=0.5, drill=0.25)     # small vias in the USB-C fan-out
 
 # ---- USB-C (J4): grounds to the shell tabs, VBUS, CC, D+/D- tied for either plug orientation
-route(UG, ("J4", "A12"), (37.6, 5.75), (37.6, 4.68), width=0.3)
-route(UG, ("J4", "A1"), (37.6, 12.25), (37.6, 13.32), width=0.3)
-route("/USB_V_TGT", ("F1", 2), (31.0, 5.3), (36.2, 5.3), (36.2, 6.55), ("J4", "A9"), width=0.3)
-route("/USB_V_TGT", ("J4", "A4"), (36.05, 11.45), width=0.3); via("/USB_V_TGT", 36.05, 11.45, 0.6, 0.3)
-route("/USB_V_TGT", (36.05, 11.45), (35.25, 12.25), (32.0, 12.25), (31.5, 11.75), (31.5, 5.3), layer=B)
-via("/USB_V_TGT", 31.5, 5.3, 0.6, 0.3)
+route(UG, ("J4", "A12"), (37.6, 2.35), (37.6, 1.28), width=0.3)
+route(UG, ("J4", "A1"), (37.6, 8.85), (37.6, 9.92), width=0.3)
+route("/USB_V_TGT", ("F1", 2), (36.2, 1.6), (36.2, 3.15), ("J4", "A9"), width=0.3)
+route("/USB_V_TGT", ("J4", "A4"), (36.05, 8.05), width=0.3); via("/USB_V_TGT", 36.05, 8.05, 0.6, 0.3)
+route("/USB_V_TGT", (36.05, 8.05), (35.3, 8.8), (34.6, 8.8), (34.6, 1.6), layer=B, width=0.3)
+via("/USB_V_TGT", 34.6, 1.6, 0.6, 0.3)
 route("/USB_CC2", ("J4", "B5"), ("R10", 1), width=DW)
-route(UG, ("R10", 2), (32.6, 7.0)); via(UG, 32.6, 7.0)
-route("/USB_CC1", ("J4", "A5"), (35.4, 10.25), ("R9", 1), width=DW)
-route(UG, ("R9", 2), (32.4, 10.7)); via(UG, 32.4, 10.7)
+route(UG, ("R10", 2), (32.6, 3.6)); via(UG, 32.6, 3.6)
+route("/USB_CC1", ("J4", "A5"), (35.2, 6.85), ("R9", 1), width=DW)
+route(UG, ("R9", 2), (33.375, 8.45)); via(UG, 33.375, 8.45)
 # D+: B6 and A6 joined by a short loop in front of the pad row (under the receptacle)
-route("/USB_D+", ("J4", "B6"), (38.5, 8.25), (38.5, 9.25), ("J4", "A6"), width=DW)
+route("/USB_D+", ("J4", "B6"), (38.5, 4.85), (38.5, 5.85), ("J4", "A6"), width=DW)
 # D-: B7 drops to the back copper in front of the pads and rejoins A7's line behind them
-route("/USB_D-", ("J4", "B7"), (38.75, 9.75), width=DW); via("/USB_D-", 38.75, 9.75, **SV)
-route("/USB_D-", (38.75, 9.75), (38.0, 9.0), (35.95, 9.0), (35.2, 8.25), layer=B, width=DW)
-via("/USB_D-", 35.2, 8.25, **SV)
-# corridor to J3: D- y 9.6, D+ y 10.2
-route("/USB_D-", ("J4", "A7"), (36.2, 8.75), (35.7, 8.25), (33.0, 8.25), (31.65, 9.6), (11.325, 9.6), ("J3", 2), width=DW)
-route("/USB_D+", ("J4", "A6"), (32.6, 9.25), (31.65, 10.2), (10.075, 10.2), ("J3", 3), width=DW)
+route("/USB_D-", ("J4", "B7"), (38.75, 6.35), width=DW); via("/USB_D-", 38.75, 6.35, **SV)
+route("/USB_D-", (38.75, 6.35), (38.0, 5.6), (35.95, 5.6), (35.2, 4.85), layer=B, width=DW)
+via("/USB_D-", 35.2, 4.85, **SV)
+# corridor to J3: D- y 8.8, D+ y 9.4 (under the switch, U6 and the LEDs)
+route("/USB_D-", ("J4", "A7"), (36.2, 5.35), (35.7, 4.85), (32.3, 4.85), (28.35, 8.8), (10.825, 8.8), (7.9, 5.875), ("J3", 2), width=DW)
+route("/USB_D+", ("J4", "A6"), (32.6, 5.85), (29.05, 9.4), (10.175, 9.4), (7.9, 7.125), ("J3", 3), width=DW)
 
 # ---- V lane: J4 VBUS -> F1 -> SW1 -> U6 ideal diode -> J3 (P4 5 V)
-route("/USB_V_F", ("SW1", 1), (27.3, 3.9), (27.6, 3.6), (27.6, 2.6), (30.2, 2.6), (31.0, 1.8), ("F1", 1))
-route("/USB_V_SW", ("SW1", 2), (24.23, 7.57), (23.2, 8.6), (17.34, 8.6), ("U6", 3))
-route("/USB_V_SW", ("R8", 1), (18.6875, 8.6))
+route("/USB_V_F", ("SW1", 1), (25.5, 3.9), (25.5, 2.4), (28.8, 2.4), ("F1", 1))
+route("/USB_V_SW", ("U6", 3), (16.9, 5.06), (16.9, 6.4), (21.6, 6.4), (22.23, 5.77), ("SW1", 2))
+route("/USB_V_SW", ("R8", 1), (16.9, 6.4))
 route("/USB_V_LED", ("R8", 2), ("D1", 2))
-route(UG, ("D1", 1), (18.2, 4.3)); via(UG, 18.2, 4.3)
-route("/USB_V_KVM", ("J3", 1), (12.575, 8.95), ("U6", 2))
-route(UG, ("U6", 1), (14.86, 6.25)); via(UG, 14.86, 6.25)
-route(UG, ("J3", 4), (8.825, 6.6)); via(UG, 8.825, 6.6)
+route(UG, ("D1", 1), (22.9, 7.9)); via(UG, 22.9, 7.9, 0.6, 0.3)
+route("/USB_V_KVM", ("J3", 1), (6.7, 4.625), (7.375, 5.3), (13.8, 5.3), ("U6", 2))
+route(UG, ("U6", 1), (13.7, 2.9)); via(UG, 13.7, 2.9)
+route(UG, ("J3", 4), (7.4, 8.375)); via(UG, 7.4, 8.375)
 
 # ---- power-button channel (KVM side)
 d = DY
-route("/PWR_DRV", ("J1", 1), (6.6475, 15.27 + d), ("R1", 1))
+y1 = 15.27 + d                                          # J1 pin 1
+route("/PWR_DRV", ("J1", 1), (6.6475, y1), ("R1", 1))
 route("/PWR_DRV", ("R1", 1), ("R2", 1))
-route("/PWR_DRV", ("R6", 1), (9.0875, 15.27 + d - (9.0875 - 6.6475)))
+route("/PWR_DRV", ("R6", 1), (9.0875, y1 - (9.0875 - 6.6475)))
 route("/PWR_A", ("R1", 2), ("U1", 1))
 route("/PWR_LED", ("R6", 2), ("D3", 2))
-route(G, ("U1", 2), (15.0, 12.07 + d)); via(G, 15.0, 12.07 + d)
+route(G, ("U1", 2), (15.0, C1 + 1.27)); via(G, 15.0, C1 + 1.27)
 route(G, ("R2", 2), (10.6, 13.2125 + d)); via(G, 10.6, 13.2125 + d)
 route(G, ("D3", 1), (16.2, 16.0 + d))
-route(G, ("J1", 2), (6.4, 16.52 + d)); via(G, 6.4, 16.52 + d)
+route(G, ("J1", 2), (3.4, 17.875)); via(G, 3.4, 17.875)
 
 # ---- LED sense (KVM side)
 route("/LED_SENSE", ("J1", 3), ("U2", 4))
 route(G, ("U2", 3), (16.865, 14.0 + d), (15.6, 14.0 + d)); via(G, 15.6, 14.0 + d)
 
 # ---- reset channel (KVM side)
-route("/RST_DRV", ("J1", 4), (6.0, 19.02 + d), (7.91, 20.93 + d), ("R4", 1))
-route("/RST_DRV", ("R4", 1), ("R5", 1))
-route("/RST_DRV", ("R7", 1), (7.4625, 20.4825 + d))
+yr = C3 - 1.27
+route("/RST_DRV", ("J1", 4), (6.0, 20.375), (6.0 + (yr - 20.375), yr), ("R4", 1))
+route("/RST_DRV", ("R5", 1), (8.9875, yr))
+route("/RST_DRV", ("R7", 1), (7.2625, 20.375 + 1.2625))
 route("/RST_A", ("R4", 2), ("U3", 1))
-route("/RST_LED", ("R7", 2), (7.4625, 27.95), ("D4", 2))
-route(G, ("U3", 2), (15.0, 23.47 + d)); via(G, 15.0, 23.47 + d)
-route(G, ("R5", 2), (12.3875, 28.0)); via(G, 12.3875, 28.0)
-route(G, ("D4", 1), (11.0, 28.55)); via(G, 11.0, 28.55)
+route("/RST_LED", ("R7", 2), ("D4", 2))
+route(G, ("U3", 2), (15.0, C3 + 1.27)); via(G, 15.0, C3 + 1.27)
+route(G, ("R5", 2), (12.1, 23.95)); via(G, 12.1, 23.95)
+route(G, ("D4", 1), (10.2, 28.6)); via(G, 10.2, 28.6)
 
-# ---- target side: parallel 45-degree lanes to J2 (pins 6..1 = PWR+, PWR-, PLED+, PLED-, RST+, RST-)
-route("/PWR_SW+", ("U1", 4), (27.0, 11.73), (33.72, 18.45), ("J2", 6))
-route("/PWR_SW-", ("U1", 3), (27.5, 14.27), (32.93, 19.7), ("J2", 5))
-route("/RST_SW+", ("U3", 4), (27.5, 23.13), (28.37, 24.0), (36.95, 24.0), (37.5, 23.45), ("J2", 2))
-route("/RST_SW-", ("U3", 3), (27.5, 25.67), (28.47, 24.7), ("J2", 1))
+# ---- target side: lanes to J2 (pins 6..1 = PWR+, PWR-, PLED+, PLED-, RST+, RST-)
+route("/PWR_SW+", ("U1", 4), (27.0, C1 - 1.27), (31.16, 15.045), ("J2", 6))
+route("/PWR_SW-", ("U1", 3), (27.5, C1 + 1.27), (30.37, 16.295), ("J2", 5))
+route("/RST_SW+", ("U3", 4), (27.0, C3 - 1.27), (28.985, 20.3), (37.9, 20.3), (38.155, 20.045), ("J2", 2))
+route("/RST_SW-", ("U3", 3), (27.5, C3 + 1.27), (31.03, 21.295), ("J2", 1))
 route("/PLED+", ("J2", 4), ("R3", 1))
 route("/PLED_R", ("R3", 2), ("D2", 2))
-route("/PLED_R", ("JP1", 2), (33.225, 21.4))
-route("/PLED_A", ("JP1", 1), (31.575, 21.4))
-route("/PLED_A", ("D2", 1), (28.42, 20.95), (27.44, 19.97), ("U2", 1))
+route("/PLED_R", ("JP1", 2), (33.725, 18.0))
+route("/PLED_A", ("JP1", 1), (32.075, 18.0))
+route("/PLED_A", ("D2", 1), (29.5, 17.545), (27.92, 19.125), ("U2", 1))
 # PLED- crosses the PLED+ chain on the back copper
-route("/PLED-", ("U2", 2), (28.3, 17.43)); via("/PLED-", 28.3, 17.43)
-route("/PLED-", (28.3, 17.43), (33.07, 22.2), (37.6, 22.2), layer=B)
-via("/PLED-", 37.6, 22.2)
-route("/PLED-", (37.6, 22.2), ("J2", 3))
+route("/PLED-", ("U2", 2), (28.3, C2 - 1.27)); via("/PLED-", 28.3, C2 - 1.27)
+route("/PLED-", (28.3, C2 - 1.27), (30.51, 18.795), (38.2, 18.795), layer=B)
+via("/PLED-", 38.2, 18.795)
+route("/PLED-", (38.2, 18.795), ("J2", 3))
 
 
 # ------------------------------------------------------------------ ground pours (back copper)
@@ -297,9 +302,9 @@ def zone(netname, name, poly, layer=pcbnew.B_Cu):
 
 
 # USB ground: a strip under the USB lane plus the J3 and J4 blocks (return path under D+/D-)
-zone(UG, "USB_GND", [(0, 0), (W, 0), (W, 15.2), (30.8, 15.2), (30.8, 10.8), (0, 10.8)])
+zone(UG, "USB_GND", [(0, 0), (W, 0), (W, 10.9), (0, 10.9)])
 # P4 ground: KVM side only, 5 mm clear of every target pad
-zone(G, "P4_GND", [(0, 11.4), (20.2, 11.4), (20.2, H), (0, H)])
+zone(G, "P4_GND", [(0, 11.5), (20.2, 11.5), (20.2, H), (0, H)])
 
 
 # ------------------------------------------------------------------ outline
@@ -351,14 +356,15 @@ def text(s, x, y, size=0.8, thick=0.13, just="c", layer=pcbnew.F_SilkS, ang=0):
 
 
 S, ST = 0.8, 0.13
-for nm, y in (("P", 17.47), ("G", 18.72), ("L", 19.97), ("R", 21.22)):
+for nm, y in (("P", 16.625), ("G", 17.875), ("L", 19.125), ("R", 20.375)):
     text(nm, 6.3, y, S, 0.12, "l")
-text("ON", 29.2, 5.0, S, ST)                 # SW1 slides toward pad 1 for ON
-text("VBUS", 15.9, 5.3, S, ST)               # D1: target is powering the KVM
-text("PWR", 13.2, 16.55, S, ST)              # D3: power command sent
-text("RST", 5.9, 29.0, S, ST)                # D4: reset command sent
-text("TGT ON", 32.4, 19.2, S, ST)           # D2: target is on
-text("BYP", 34.9, 22.8, S, ST)
+text("USB", 7.6, 2.6, S, ST)                 # J3
+text("ON", 28.0, 4.9, S, ST)                 # SW1 slides toward pad 1 for ON
+text("VBUS", 25.4, 7.6, S, ST)               # D1: target is powering the KVM
+text("PWR", 13.2, 15.705, S, ST)             # D3: power command sent
+text("RST", 5.0, 28.6, S, ST)                # D4: reset command sent
+text("TGT", 32.9, 15.95, S, ST)               # D2: target is on
+text("BYP", 35.6, 19.25, S, ST)
 text("KVM", 15.5, 28.6, 0.8, 0.13)
 text("TARGET", 27.0, 28.6, 0.8, 0.13)
 
