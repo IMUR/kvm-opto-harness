@@ -146,8 +146,9 @@ place("LED", "D3", "yellow", KX, C2 - 1.27, 180)      # GND row (U2 pin 3); anod
 place("R", "R6", "1k", 9.9, C2 - 1.27, 0)
 place("R", "R4", "390", KX, C3 - 1.27, 0)             # RST_A row (U3 pin 1)
 place("R", "R5", "10k", KX, C3 + 1.27, 0)             # GND row (U3 pin 2); boot guard
-place("R", "R7", "1k", 7.2625, 24.855, 270)
-place("LED", "D4", "yellow", 8.2, 28.6, 180)
+YD4 = C3 - 1.27 - 1.925                               # D4 row: between R4 and the LED-sense lane
+place("R", "R7", "1k", 9.9, C3 - 1.27 - 0.9125, 90)  # R6's column; pin 1 on the RST row, pin 2 down to D4's row
+place("LED", "D4", "yellow", KX, YD4, 180)            # in the main column; anode toward R7
 
 # target side: R3 / D2 on the PLED+ line, JP1 under D2
 place("R", "R3", "390", 36.4, 17.545, 180)             # pin 1 toward J2
@@ -156,11 +157,11 @@ place("R0603", "JP1", "D2 BYPASS", 32.9, 19.25, 0)     # 0603 pads: bridge with 
 
 # USB lane
 place("SOT23", "U6", "CH213K", 18.0, 7.125 - 0.95, 0)  # output (pin 2) level with J3 pin 1; input (pin 3) on the V_SW row
-place("R", "R8", "2.2k", 27.65, 7.125 - 0.95, 0)       # same row as U6's input, other side of the switch
-place("LED", "D1", "red", 30.0, 4.0, 180)              # anode (left) drops to R8
-place("F", "F1", "0.5A PTC", 31.9, 1.6, 0)             # pin 1 (switch side) left
+place("R", "R8", "2.2k", 27.7, 7.125 - 0.95, 0)       # same row as U6's input, other side of the switch
+place("LED", "D1", "red", 28.6125 + 0.9375, 3.85, 180)   # anode straight under R8 pin 2; on the R10 row
+place("F", "F1", "0.5A PTC", 31.9, 1.75, 0)             # pin 1 (switch side) left
 place("R0603", "R9", "5.1k", 34.2, 7.4, 180)           # CC1: pin 1 (CC) right, pin 2 (GND) left
-place("R0603", "R10", "5.1k", 34.4, 3.6, 180)          # CC2
+place("R0603", "R10", "5.1k", 34.4, 3.85, 180)          # CC2
 
 
 # ------------------------------------------------------------------ copper
@@ -212,12 +213,13 @@ SV = dict(d=0.5, drill=0.25)     # small vias in the USB-C fan-out
 # ---- USB-C (J4): grounds to the shell tabs, VBUS, CC, D+/D- tied for either plug orientation
 route(UG, ("J4", "A12"), (37.6, 2.35), (37.6, 1.28), width=0.3)
 route(UG, ("J4", "A1"), (37.6, 8.85), (37.6, 9.92), width=0.3)
-route("/USB_V_TGT", ("F1", 2), (36.2, 1.6), (36.2, 3.15), ("J4", "A9"), width=0.3)
+route("/USB_V_TGT", ("F1", 2), (36.2, 1.75), (36.2, 3.15), ("J4", "A9"), width=0.3)
 route("/USB_V_TGT", ("J4", "A4"), (36.05, 8.05), width=0.3); via("/USB_V_TGT", 36.05, 8.05, 0.6, 0.3)
-route("/USB_V_TGT", (36.05, 8.05), (35.3, 8.8), (34.6, 8.8), (34.6, 1.6), layer=B, width=0.3)
-via("/USB_V_TGT", 34.6, 1.6, 0.6, 0.3)
+route("/USB_V_TGT", (36.05, 8.05), (35.3, 8.8), (34.6, 8.8), (34.6, 1.75), layer=B, width=0.3)
+via("/USB_V_TGT", 34.6, 1.75, 0.6, 0.3)
 route("/USB_CC2", ("J4", "B5"), ("R10", 1), width=DW)
-route(UG, ("R10", 2), (32.6, 3.6)); via(UG, 32.6, 3.6)
+# D1 and R10 share one ground via on their common row
+route(UG, ("D1", 1), (32.25, 3.85), ("R10", 2)); via(UG, 32.25, 3.85, 0.6, 0.3)
 route("/USB_CC1", ("J4", "A5"), (35.2, 6.85), ("R9", 1), width=DW)
 route(UG, ("R9", 2), (33.375, 8.45)); via(UG, 33.375, 8.45)
 # D+: B6 and A6 joined by a short loop in front of the pad row (under the receptacle)
@@ -227,16 +229,18 @@ route("/USB_D-", ("J4", "B7"), (38.75, 6.35), width=DW); via("/USB_D-", 38.75, 6
 route("/USB_D-", (38.75, 6.35), (38.0, 5.6), (35.95, 5.6), (35.2, 4.85), layer=B, width=DW)
 via("/USB_D-", 35.2, 4.85, **SV)
 # corridor to J3: straight runs level with J3's D- and D+ pins (one bend each)
-route("/USB_D-", ("J4", "A7"), (36.2, 5.35), (35.7, 4.85), (32.3, 4.85), (32.3 - (8.375 - 4.85), 8.375), ("J3", 2), width=DW)
+# D- runs straight off A7, parallel to D+; the B7 via tees in from just below the line
+YA7 = 5.35
+route("/USB_D-", ("J4", "A7"), (32.3, YA7), (32.3 - (8.375 - YA7), 8.375), ("J3", 2), width=DW)
+route("/USB_D-", (35.2, YA7), (35.2, 4.85), width=DW)
 route("/USB_D+", ("J4", "A6"), (32.6, 5.85), (32.6 - (9.625 - 5.85), 9.625), ("J3", 3), width=DW)
 
 # ---- V lane: J4 VBUS -> F1 -> SW1 -> U6 ideal diode -> J3 (P4 5 V)
 YV = 7.125 - 0.95                                       # V_SW row
-route("/USB_V_F", ("SW1", 1), (25.5, 3.9), (25.5, 1.9), ("F1", 1))
+route("/USB_V_F", ("SW1", 1), (25.5, 3.9), (25.5, 1.75), ("F1", 1))   # level run: F1 sits on this row
 route("/USB_V_SW", ("SW1", 2), (22.23, YV), ("U6", 3))  # straight down from the switch, then left ...
 route("/USB_V_SW", (22.23, YV), ("R8", 1))              # ... and right
-route("/USB_V_LED", ("D1", 2), (28.5625, 4.5), ("R8", 2))
-route(UG, ("D1", 1), (31.0, 5.2)); via(UG, 31.0, 5.2, 0.6, 0.3)
+route("/USB_V_LED", ("D1", 2), ("R8", 2))               # straight down
 route("/USB_V_KVM", ("U6", 2), ("J3", 1))               # one straight run to the P4
 route(UG, ("U6", 1), (16.0, YV - 0.95)); via(UG, 16.0, YV - 0.95)
 route(UG, ("J3", 4), (6.6, 10.6)); via(UG, 6.6, 10.6)
@@ -256,13 +260,12 @@ route("/LED_SENSE", ("J1", 3), (5.9, 21.625), (6.4, C2 + 1.27), ("U2", 4))
 
 # ---- reset channel (KVM side): J1 RST -> R4 -> U3, R5 boot guard straight above R4
 yr = C3 - 1.27
-route("/RST_DRV", ("J1", 4), (6.4, 22.875), (6.4 + (yr - 22.875), yr), ("R4", 1))
+route("/RST_DRV", ("J1", 4), (6.4, 22.875), (6.4 + (yr - 22.875), yr), ("R7", 1), ("R4", 1))
 route("/RST_DRV", ("R4", 1), ("R5", 1))
-route("/RST_DRV", ("R7", 1), (7.2625, 22.875 + (7.2625 - 6.4)))
 route("/RST_A", ("R4", 2), ("U3", 1))
 route(G, ("R5", 2), (GX, C3 + 1.27), ("U3", 2)); via(G, GX, C3 + 1.27)
-route("/RST_LED", ("R7", 2), ("D4", 2))
-route(G, ("D4", 1), (10.2, 28.6)); via(G, 10.2, 28.6)
+route("/RST_LED", (9.9, YD4), ("D4", 2))   # R7 pin 2 pad spans this row
+route(G, ("D4", 1), (GX, YD4)); via(G, GX, YD4)
 
 # ---- target side: lanes to J2 (pins 6..1 = PWR+, PWR-, PLED+, PLED-, RST+, RST-)
 # each lane: one 45-degree bend
@@ -362,9 +365,9 @@ for nm, y in (("P", 19.125), ("G", 20.375), ("L", 21.625), ("R", 22.875)):
     text(nm, 6.3, y, S, 0.12, "l")
 text("USB", 7.6, 11.8, S, ST)                # J3
 text("ON", 26.0, 7.4, S, ST)                 # SW1 slides toward pad 1 for ON
-text("VBUS", 29.9, 7.6, S, ST)               # D1: target is powering the KVM
+text("VBUS", 28.6, 7.6, S, ST)               # D1: target is powering the KVM
 text("PWR", KX, C2 - 1.27 - 1.55, S, ST)     # D3: power command sent
-text("RST", 5.0, 28.6, S, ST)                # D4: reset command sent
+text("RST", 9.9, 26.0, S, ST)                # D4 (with R7): reset command sent
 text("TGT", 32.9, 15.95, S, ST)               # D2: target is on
 text("BYP", 35.6, 19.25, S, ST)
 text("KVM", 15.5, 28.6, 0.8, 0.13)
