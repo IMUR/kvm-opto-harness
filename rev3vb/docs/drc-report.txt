@@ -1,0 +1,13 @@
+** Drc report for atx-opto.kicad_pcb **
+** Created on 2026-12-10 13:52:02 **
+
+** Found 1 DRC violations **
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(115.0000 mm, 90.5000 mm): Line on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **
