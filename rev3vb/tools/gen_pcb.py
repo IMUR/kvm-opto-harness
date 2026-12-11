@@ -29,9 +29,10 @@ TRK = 0.4
 # The two holes nearest the KVM edge are dropped: the PicoBlades and the USB-C need those corners.
 HOLES = [(11.5, 3.5), (41.5, 26.5), (11.5, 26.5)]
 XU = 21.63                      # opto centre column (same barrier line as rev 2)
-C2 = 19.125 - 1.27              # opto rows unchanged; LED sense now takes one 45-degree jog from J1
+DY = 1.355                      # KVM-side parts, relative to the first rev 3 VB pass
+YR4 = 22.285                    # reset drive row (R4)
+C2 = 19.125 - 1.27 + 2.0        # optos sit 2 mm further from the USB lane, to free room there
 C1, C3 = C2 - 5.7, C2 + 5.7     # even 5.7 mm pitch
-DY = C1 - 10.8                  # KVM-side parts, relative to the first rev 3 VB pass
 
 
 # Rev 3: the whole layout is turned 180 degrees inside the outline, so the hole pattern lands
@@ -140,7 +141,7 @@ place("R", "R1", "390", 13.3, 9.53 + DY, 0)
 place("R", "R2", "10k", 12.3875, 12.3 + DY, 270)       # pin 1 at the top
 place("R", "R6", "1k", 10.0, 16.0 + DY, 0)
 place("LED", "D3", "yellow", 13.4, 16.0 + DY, 180)     # anode (pin 2) toward R6
-place("R", "R4", "390", 13.3, C3 - 1.27, 0)
+place("R", "R4", "390", 13.3, YR4, 0)
 place("R", "R5", "10k", 9.9, 24.0, 0)                  # hangs under the RST drive line, clear of H3
 place("R", "R7", "1k", 7.2625, 24.855, 270)
 place("LED", "D4", "yellow", 8.2, 28.6, 180)
@@ -242,41 +243,41 @@ y1 = 15.27 + d                                          # J1 pin 1
 route("/PWR_DRV", ("J1", 1), (6.0, 19.125), (6.0, y1 + 0.6475), (6.6475, y1), ("R1", 1))
 route("/PWR_DRV", ("R1", 1), ("R2", 1))
 route("/PWR_DRV", ("R6", 1), (9.0875, y1 - (9.0875 - 6.6475)))
-route("/PWR_A", ("R1", 2), ("U1", 1))
+route("/PWR_A", ("R1", 2), (15.0, 9.53 + d), (16.865, 11.395 + d), ("U1", 1))
 route("/PWR_LED", ("R6", 2), ("D3", 2))
 route(G, ("U1", 2), (15.0, C1 + 1.27)); via(G, 15.0, C1 + 1.27)
 route(G, ("R2", 2), (10.6, 13.2125 + d)); via(G, 10.6, 13.2125 + d)
-route(G, ("D3", 1), (16.2, 16.0 + d))
+route(G, ("D3", 1), (16.2, C1 + 1.27 + 0.675))       # into U1 pin 2
 route(G, ("J1", 2), (3.4, 20.375)); via(G, 3.4, 20.375)
 
 # ---- LED sense (KVM side)
-route("/LED_SENSE", ("J1", 3), (7.2, 21.625), (9.7, 19.125), ("U2", 4))
-route(G, ("U2", 3), (16.865, 14.0 + d), (15.6, 14.0 + d)); via(G, 15.6, 14.0 + d)
+route("/LED_SENSE", ("J1", 3), (5.9, 21.625), (6.4, C2 + 1.27), ("U2", 4))
+route(G, ("U2", 3), (15.6, C2 - 1.27)); via(G, 15.6, C2 - 1.27)
 
 # ---- reset channel (KVM side)
-yr = C3 - 1.27
+yr = YR4
 route("/RST_DRV", ("J1", 4), (6.4, 22.875), (6.4 + (22.875 - yr), yr), ("R4", 1))
 route("/RST_DRV", ("R5", 1), (8.9875, yr))
 route("/RST_DRV", ("R7", 1), (7.2625, yr))
-route("/RST_A", ("R4", 2), ("U3", 1))
+route("/RST_A", ("R4", 2), (14.9, yr), (14.9 + (C3 - 1.27) - yr, C3 - 1.27), ("U3", 1))
 route("/RST_LED", ("R7", 2), ("D4", 2))
 route(G, ("U3", 2), (15.0, C3 + 1.27)); via(G, 15.0, C3 + 1.27)
 route(G, ("R5", 2), (12.1, 23.95)); via(G, 12.1, 23.95)
 route(G, ("D4", 1), (10.2, 28.6)); via(G, 10.2, 28.6)
 
 # ---- target side: lanes to J2 (pins 6..1 = PWR+, PWR-, PLED+, PLED-, RST+, RST-)
-route("/PWR_SW+", ("U1", 4), (27.0, C1 - 1.27), (31.16, 15.045), ("J2", 6))
-route("/PWR_SW-", ("U1", 3), (27.5, C1 + 1.27), (30.37, 16.295), ("J2", 5))
-route("/RST_SW+", ("U3", 4), (27.0, C3 - 1.27), (28.985, 20.3), (37.9, 20.3), (38.155, 20.045), ("J2", 2))
-route("/RST_SW-", ("U3", 3), (27.5, C3 + 1.27), (31.03, 21.295), ("J2", 1))
+route("/PWR_SW+", ("U1", 4), (27.0, C1 - 1.27), (27.0 + 15.045 - (C1 - 1.27), 15.045), ("J2", 6))
+route("/PWR_SW-", ("U1", 3), (27.5, C1 + 1.27), (27.5 + (C1 + 1.27) - 16.295, 16.295), ("J2", 5))
+route("/RST_SW+", ("U3", 4), (27.0, C3 - 1.27), (27.0 + (C3 - 1.27) - 20.3, 20.3), (37.9, 20.3), (38.155, 20.045), ("J2", 2))
+route("/RST_SW-", ("U3", 3), (27.5, C3 + 1.27), (27.5 + (C3 + 1.27) - 21.295, 21.295), ("J2", 1))
 route("/PLED+", ("J2", 4), ("R3", 1))
 route("/PLED_R", ("R3", 2), ("D2", 2))
 route("/PLED_R", ("JP1", 2), (33.725, 18.0))
 route("/PLED_A", ("JP1", 1), (32.075, 18.0))
-route("/PLED_A", ("D2", 1), (29.5, 17.545), (27.92, 19.125), ("U2", 1))
+route("/PLED_A", ("U2", 1), (27.5, C2 + 1.27), (27.5 + (C2 + 1.27) - 17.6625, 17.6625), ("D2", 1))
 # PLED- crosses the PLED+ chain on the back copper
 route("/PLED-", ("U2", 2), (28.3, C2 - 1.27)); via("/PLED-", 28.3, C2 - 1.27)
-route("/PLED-", (28.3, C2 - 1.27), (30.51, 18.795), (38.2, 18.795), layer=B)
+route("/PLED-", (28.3, C2 - 1.27), (28.3 + 18.795 - (C2 - 1.27), 18.795), (38.2, 18.795), layer=B)
 via("/PLED-", 38.2, 18.795)
 route("/PLED-", (38.2, 18.795), ("J2", 3))
 
