@@ -14,9 +14,10 @@ INTENT = {
     "RST_SW+": "U3.4 J2.2", "RST_SW-": "U3.3 J2.1",
     # USB pass-through (not isolated)
     "USB_V_KVM": "J3.1 U6.2", "USB_V_SW": "U6.3 SW1.2 R8.1", "USB_V_LED": "R8.2 D1.2",
-    "USB_V_F": "SW1.1 F1.1", "USB_V_TGT": "F1.2 J4.1 U7.5",
-    "USB_D-": "J3.2 J4.2 U7.1 U7.6", "USB_D+": "J3.3 J4.3 U7.3 U7.4",
-    "USB_GND": "J3.4 J4.4 U6.1 U7.2 D1.1",
+    "USB_V_F": "SW1.1 F1.1", "USB_V_TGT": "F1.2 J4.A4 J4.A9 J4.B4 J4.B9",
+    "USB_D-": "J3.2 J4.A7 J4.B7", "USB_D+": "J3.3 J4.A6 J4.B6",
+    "USB_CC1": "J4.A5 R9.1", "USB_CC2": "J4.B5 R10.1",
+    "USB_GND": "J3.4 J4.A1 J4.A12 J4.B1 J4.B12 J4.S1 U6.1 D1.1 R9.2 R10.2",
 }
 
 
