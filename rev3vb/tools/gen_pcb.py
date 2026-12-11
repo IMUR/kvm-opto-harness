@@ -27,7 +27,7 @@ RC = 3.0
 TRK = 0.4
 # HC100F hole pattern mirrored against the circuit (3.5 mm in from the target-side edge).
 # The two holes nearest the KVM edge are dropped: the PicoBlades and the USB-C need those corners.
-HOLES = [(11.5, 3.5), (41.5, 26.5), (11.5, 26.5)]
+HOLES = [(11.5, 3.5), (41.5, 26.5)]   # the third hole gave way to the KVM-side parts column
 XU = 21.63                      # opto centre column (same barrier line as rev 2)
 DY = 1.355                      # KVM-side parts, relative to the first rev 3 VB pass
 YR4 = 22.285                    # reset drive row (R4)
@@ -136,13 +136,16 @@ place("U", "U1", "PC817S", XU, C1, 0)
 place("U", "U2", "PC817S", XU, C2, 180)                # LED on the target side
 place("U", "U3", "PC817S", XU, C3, 0)
 
-# KVM side
-place("R", "R1", "390", 13.3, 9.53 + DY, 0)
-place("R", "R2", "10k", 12.3875, 12.3 + DY, 270)       # pin 1 at the top
-place("R", "R6", "1k", 10.0, 16.0 + DY, 0)
-place("LED", "D3", "yellow", 13.4, 16.0 + DY, 180)     # anode (pin 2) toward R6
-place("R", "R4", "390", 13.3, YR4, 0)
-place("R", "R5", "10k", 9.9, 24.0, 0)                  # hangs under the RST drive line, clear of H3
+# KVM side: one column (x 13.3) of horizontal parts, each on the row of the opto pin it serves.
+# Left pads face J1, right pads face the optos; ground vias form a column at x 15.3.
+KX = 13.3
+GX = 15.3
+place("R", "R1", "390", KX, C1 - 1.27, 0)             # PWR_A row (U1 pin 1)
+place("R", "R2", "10k", KX, C1 + 1.27, 0)             # GND row (U1 pin 2); boot guard
+place("LED", "D3", "yellow", KX, C2 - 1.27, 180)      # GND row (U2 pin 3); anode left toward R6
+place("R", "R6", "1k", 9.9, C2 - 1.27, 0)
+place("R", "R4", "390", KX, C3 - 1.27, 0)             # RST_A row (U3 pin 1)
+place("R", "R5", "10k", KX, C3 + 1.27, 0)             # GND row (U3 pin 2); boot guard
 place("R", "R7", "1k", 7.2625, 24.855, 270)
 place("LED", "D4", "yellow", 8.2, 28.6, 180)
 
@@ -152,10 +155,10 @@ place("LED", "D2", "green", 32.9, 17.545, 0)           # cathode (pin 1) toward 
 place("R0603", "JP1", "D2 BYPASS", 32.9, 19.25, 0)     # 0603 pads: bridge with solder (or a 0R) to bypass D2
 
 # USB lane
-place("SOT23", "U6", "CH213K", 15.5, 4.6, 0)           # 1 GND (left top), 2 VOUT (left bottom), 3 VIN (right)
-place("R", "R8", "2.2k", 17.81, 7.6, 0)
-place("LED", "D1", "red", 21.2, 7.6, 180)              # anode toward R8
-place("F", "F1", "0.5A PTC", 31.0, 1.6, 0)             # pin 1 (switch side) left
+place("SOT23", "U6", "CH213K", 18.0, 7.125 - 0.95, 0)  # output (pin 2) level with J3 pin 1; input (pin 3) on the V_SW row
+place("R", "R8", "2.2k", 27.65, 7.125 - 0.95, 0)       # same row as U6's input, other side of the switch
+place("LED", "D1", "red", 30.0, 4.0, 180)              # anode (left) drops to R8
+place("F", "F1", "0.5A PTC", 31.9, 1.6, 0)             # pin 1 (switch side) left
 place("R0603", "R9", "5.1k", 34.2, 7.4, 180)           # CC1: pin 1 (CC) right, pin 2 (GND) left
 place("R0603", "R10", "5.1k", 34.4, 3.6, 180)          # CC2
 
@@ -223,53 +226,51 @@ route("/USB_D+", ("J4", "B6"), (38.5, 4.85), (38.5, 5.85), ("J4", "A6"), width=D
 route("/USB_D-", ("J4", "B7"), (38.75, 6.35), width=DW); via("/USB_D-", 38.75, 6.35, **SV)
 route("/USB_D-", (38.75, 6.35), (38.0, 5.6), (35.95, 5.6), (35.2, 4.85), layer=B, width=DW)
 via("/USB_D-", 35.2, 4.85, **SV)
-# corridor to J3: D- y 8.8, D+ y 9.4 (under the switch, U6 and the LEDs)
-route("/USB_D-", ("J4", "A7"), (36.2, 5.35), (35.7, 4.85), (32.3, 4.85), (28.35, 8.8), (6.825, 8.8), (6.4, 8.375), ("J3", 2), width=DW)
-route("/USB_D+", ("J4", "A6"), (32.6, 5.85), (29.05, 9.4), (6.4, 9.4), (6.175, 9.625), ("J3", 3), width=DW)
+# corridor to J3: straight runs level with J3's D- and D+ pins (one bend each)
+route("/USB_D-", ("J4", "A7"), (36.2, 5.35), (35.7, 4.85), (32.3, 4.85), (32.3 - (8.375 - 4.85), 8.375), ("J3", 2), width=DW)
+route("/USB_D+", ("J4", "A6"), (32.6, 5.85), (32.6 - (9.625 - 5.85), 9.625), ("J3", 3), width=DW)
 
 # ---- V lane: J4 VBUS -> F1 -> SW1 -> U6 ideal diode -> J3 (P4 5 V)
-route("/USB_V_F", ("SW1", 1), (25.5, 3.9), (25.5, 2.4), (28.8, 2.4), ("F1", 1))
-route("/USB_V_SW", ("U6", 3), (16.9, 5.06), (16.9, 6.4), (21.6, 6.4), (22.23, 5.77), ("SW1", 2))
-route("/USB_V_SW", ("R8", 1), (16.9, 6.4))
-route("/USB_V_LED", ("R8", 2), ("D1", 2))
-route(UG, ("D1", 1), (22.9, 7.9)); via(UG, 22.9, 7.9, 0.6, 0.3)
-route("/USB_V_KVM", ("J3", 1), (5.9, 7.125), (7.725, 5.3), (13.8, 5.3), ("U6", 2))
-route(UG, ("U6", 1), (13.7, 2.9)); via(UG, 13.7, 2.9)
+YV = 7.125 - 0.95                                       # V_SW row
+route("/USB_V_F", ("SW1", 1), (25.5, 3.9), (25.5, 1.9), ("F1", 1))
+route("/USB_V_SW", ("SW1", 2), (22.23, YV), ("U6", 3))  # straight down from the switch, then left ...
+route("/USB_V_SW", (22.23, YV), ("R8", 1))              # ... and right
+route("/USB_V_LED", ("D1", 2), (28.5625, 4.5), ("R8", 2))
+route(UG, ("D1", 1), (31.0, 5.2)); via(UG, 31.0, 5.2, 0.6, 0.3)
+route("/USB_V_KVM", ("U6", 2), ("J3", 1))               # one straight run to the P4
+route(UG, ("U6", 1), (16.0, YV - 0.95)); via(UG, 16.0, YV - 0.95)
 route(UG, ("J3", 4), (6.6, 10.6)); via(UG, 6.6, 10.6)
 
-# ---- power-button channel (KVM side)
-d = DY
-y1 = 15.27 + d                                          # J1 pin 1
-route("/PWR_DRV", ("J1", 1), (6.0, 19.125), (6.0, y1 + 0.6475), (6.6475, y1), ("R1", 1))
-route("/PWR_DRV", ("R1", 1), ("R2", 1))
-route("/PWR_DRV", ("R6", 1), (9.0875, y1 - (9.0875 - 6.6475)))
-route("/PWR_A", ("R1", 2), (15.0, 9.53 + d), (16.865, 11.395 + d), ("U1", 1))
+# ---- power-button channel (KVM side): J1 PWR -> R6 -> R2 -> R1 -> U1, a U-shaped run
+route("/PWR_DRV", ("J1", 1), (8.4475, 19.125), ("R6", 1))
+route("/PWR_DRV", ("R6", 1), (8.9875, C1 + 1.27 + 0.575), (9.5625, C1 + 1.27), ("R2", 1))
+route("/PWR_DRV", ("R2", 1), ("R1", 1))
+route("/PWR_A", ("R1", 2), ("U1", 1))
+route(G, ("R2", 2), (GX, C1 + 1.27), ("U1", 2)); via(G, GX, C1 + 1.27)
 route("/PWR_LED", ("R6", 2), ("D3", 2))
-route(G, ("U1", 2), (15.0, C1 + 1.27)); via(G, 15.0, C1 + 1.27)
-route(G, ("R2", 2), (10.6, 13.2125 + d)); via(G, 10.6, 13.2125 + d)
-route(G, ("D3", 1), (16.2, C1 + 1.27 + 0.675))       # into U1 pin 2
+route(G, ("D3", 1), (GX, C2 - 1.27), ("U2", 3)); via(G, GX, C2 - 1.27)
 route(G, ("J1", 2), (3.4, 20.375)); via(G, 3.4, 20.375)
 
 # ---- LED sense (KVM side)
 route("/LED_SENSE", ("J1", 3), (5.9, 21.625), (6.4, C2 + 1.27), ("U2", 4))
-route(G, ("U2", 3), (15.6, C2 - 1.27)); via(G, 15.6, C2 - 1.27)
 
-# ---- reset channel (KVM side)
-yr = YR4
-route("/RST_DRV", ("J1", 4), (6.4, 22.875), (6.4 + (22.875 - yr), yr), ("R4", 1))
-route("/RST_DRV", ("R5", 1), (8.9875, yr))
-route("/RST_DRV", ("R7", 1), (7.2625, yr))
-route("/RST_A", ("R4", 2), (14.9, yr), (14.9 + (C3 - 1.27) - yr, C3 - 1.27), ("U3", 1))
+# ---- reset channel (KVM side): J1 RST -> R4 -> U3, R5 boot guard straight above R4
+yr = C3 - 1.27
+route("/RST_DRV", ("J1", 4), (6.4, 22.875), (6.4 + (yr - 22.875), yr), ("R4", 1))
+route("/RST_DRV", ("R4", 1), ("R5", 1))
+route("/RST_DRV", ("R7", 1), (7.2625, 22.875 + (7.2625 - 6.4)))
+route("/RST_A", ("R4", 2), ("U3", 1))
+route(G, ("R5", 2), (GX, C3 + 1.27), ("U3", 2)); via(G, GX, C3 + 1.27)
 route("/RST_LED", ("R7", 2), ("D4", 2))
-route(G, ("U3", 2), (15.0, C3 + 1.27)); via(G, 15.0, C3 + 1.27)
-route(G, ("R5", 2), (12.1, 23.95)); via(G, 12.1, 23.95)
 route(G, ("D4", 1), (10.2, 28.6)); via(G, 10.2, 28.6)
 
 # ---- target side: lanes to J2 (pins 6..1 = PWR+, PWR-, PLED+, PLED-, RST+, RST-)
-route("/PWR_SW+", ("U1", 4), (27.0, C1 - 1.27), (27.0 + 15.045 - (C1 - 1.27), 15.045), ("J2", 6))
-route("/PWR_SW-", ("U1", 3), (27.5, C1 + 1.27), (27.5 + (C1 + 1.27) - 16.295, 16.295), ("J2", 5))
-route("/RST_SW+", ("U3", 4), (27.0, C3 - 1.27), (27.0 + (C3 - 1.27) - 20.3, 20.3), (37.9, 20.3), (38.155, 20.045), ("J2", 2))
-route("/RST_SW-", ("U3", 3), (27.5, C3 + 1.27), (27.5 + (C3 + 1.27) - 21.295, 21.295), ("J2", 1))
+# each lane: one 45-degree bend
+route("/PWR_SW+", ("U1", 4), (26.395 + 15.045 - (C1 - 1.27), 15.045), ("J2", 6))
+route("/PWR_SW-", ("U1", 3), (26.395 + 16.295 - (C1 + 1.27), 16.295), ("J2", 5))
+XB = 30.2                                               # RST bends start here, clear of JP1 / D2
+route("/RST_SW+", ("U3", 4), (XB, C3 - 1.27), (XB + (C3 - 1.27) - 20.045, 20.045), ("J2", 2))
+route("/RST_SW-", ("U3", 3), (XB, C3 + 1.27), (XB + (C3 + 1.27) - 21.295, 21.295), ("J2", 1))
 route("/PLED+", ("J2", 4), ("R3", 1))
 route("/PLED_R", ("R3", 2), ("D2", 2))
 route("/PLED_R", ("JP1", 2), (33.725, 18.0))
@@ -360,9 +361,9 @@ S, ST = 0.8, 0.13
 for nm, y in (("P", 19.125), ("G", 20.375), ("L", 21.625), ("R", 22.875)):
     text(nm, 6.3, y, S, 0.12, "l")
 text("USB", 7.6, 11.8, S, ST)                # J3
-text("ON", 28.0, 4.9, S, ST)                 # SW1 slides toward pad 1 for ON
-text("VBUS", 25.4, 7.6, S, ST)               # D1: target is powering the KVM
-text("PWR", 13.2, 15.705, S, ST)             # D3: power command sent
+text("ON", 26.0, 7.4, S, ST)                 # SW1 slides toward pad 1 for ON
+text("VBUS", 29.9, 7.6, S, ST)               # D1: target is powering the KVM
+text("PWR", KX, C2 - 1.27 - 1.55, S, ST)     # D3: power command sent
 text("RST", 5.0, 28.6, S, ST)                # D4: reset command sent
 text("TGT", 32.9, 15.95, S, ST)               # D2: target is on
 text("BYP", 35.6, 19.25, S, ST)
