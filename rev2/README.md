@@ -6,6 +6,8 @@ ESP-KVM (ESP32-P4) to target-PC interface: an isolated ATX power-button driver, 
 
 ![board](docs/atx-opto-board.png)
 
+Built and working: see the [build log](BUILD-LOG.md).
+
 - Board 45 x 30 mm, 3 mm corner radius, 2 layers, 1.6 mm, all through-hole, no LEDs
 - Three M2.5 holes (2.7 mm) at the Waveshare HDMI to CSI Adapter (HC100F) positions: 3.5 mm in, 30 x 23 mm pattern, top-right hole omitted for the USB-C breakout
 - KiCad 7 files (opens in 8 and 9)
@@ -82,7 +84,9 @@ Cable: PicoBlade 1x6 plug breaking out into three 2-pin pairs, each pair ending 
 | Barrier rule live | Tightened to 7 mm on the real board it flags 52 items |
 | Drill files | Counts above match the BOM |
 
-Not checked: nothing is built or powered; high-speed USB signal integrity is untested.
+Built and tested: power press, power-LED sense and reset all work ([build log](BUILD-LOG.md)). High-speed USB signal integrity has not been measured.
+
+**Known issue:** the mounting-hole pattern is mirrored left to right against the HDMI-to-CSI adapter for the intended stacking direction. Turning the board 180 degrees should line it up; rev 3 fixes it in the layout.
 
 ## Open items
 

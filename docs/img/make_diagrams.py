@@ -590,7 +590,7 @@ def decisions():
         "",
         f"Of the {known} decisions whose origin is recorded, the human made {hum} "
         f"({100 * hum / known:.0f} %, including {total.get('H<-AI', 0)} chosen from options the AI laid out), "
-        f"{total.get('AI->H', 0)} came from the AI and was explicitly accepted, and the AI made {total.get('AI', 0)} "
+        f"{total.get('AI->H', 0)} came from the AI and {'was' if total.get('AI->H', 0) == 1 else 'were'} explicitly accepted, and the AI made {total.get('AI', 0)} "
         f"({100 * total.get('AI', 0) / known:.0f} %) without explicit review. {total.get('?', 0)} early decisions "
         "are not attributable.",
         "",

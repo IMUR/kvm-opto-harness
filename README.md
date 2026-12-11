@@ -4,8 +4,8 @@
 
 | Rev 2 (current) | Rev 1 |
 |---|---|
-| ![rev 2](rev2/docs/atx-opto-board.png) | ![rev 1](rev1/docs/atx-opto-board.png) |
-| 45 x 30 mm, stacks under the capture board, USB pass-through | 57 x 41 mm, ATX only |
+| ![rev 2](rev2/docs/photos/rev2-assembled.jpg) | ![rev 1](rev1/docs/photos/rev1-assembled.jpg) |
+| 45 x 30 mm, stacks under the capture board, USB pass-through. [Build log](rev2/BUILD-LOG.md) | 57 x 41 mm, ATX only. [Build log](rev1/BUILD-LOG.md) |
 
 ## At a glance
 
@@ -15,7 +15,7 @@
 | **Does** | Presses power (and optionally reset). Reads the power LED. Rev 2: passes USB through, with a 5 V switch |
 | **Isolation** | PC817 optocouplers. The KVM and the target never share a ground |
 | **Parts** | 1 to 3 PC817s, 2 to 5 resistors, PicoBlade headers. All through-hole. [Fit only what you need](#populate-what-you-need) |
-| **Status** | ⚠️ The circuit is proven as a hand-wired harness. **Neither PCB has been fabricated yet** |
+| **Status** | ✅ Rev 1 and rev 2 built and working: power press, power-LED sense and reset. Rev 2's holes are mirrored for stacking (see its [build log](rev2/BUILD-LOG.md)) |
 | **Licence** | Free: [CERN-OHL-P v2](LICENSE) |
 | **Made by** | A person and an AI assistant. [Who decided what](HUMAN-AI-DECISIONS.md) |
 
@@ -33,7 +33,7 @@ ESP-KVM's docs suggest [generic PC817 modules](https://espkvm.io/modules/pc817/)
 | Wiring | Screw terminals, loose wires | Keyed PicoBlade plugs; a Y-cable keeps the case button working |
 | Mounting | Loose in the case | Stacks under the HDMI-to-CSI adapter (rev 2) |
 | USB | Separate cable | Optional pass-through with a 5 V switch (rev 2) |
-| Tested | ESP-KVM's page says it was written from the datasheet, not yet run on one | Circuit measured as a hand-wired harness; PCB not yet built |
+| Tested | ESP-KVM's page says it was written from the datasheet, not yet run on one | Rev 1 and rev 2 boards built and working on all three channels |
 
 Already have a module that works? Keep it. Nothing here needs different firmware.
 

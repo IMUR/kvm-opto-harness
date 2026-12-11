@@ -52,3 +52,16 @@ Publish,Explain in the README why ESP-KVM's suggested PC817 module is not enough
 Publish,Make the README readable at a glance,H,
 Publish,"README structure: at-a-glance table, module comparison table, collapsed layout section",AI,
 Publish,Move the decision record to the repository root,H,
+Build,"Rev 1 built (5 boards, PCBWay) and verified first time: power, sense and reset",H,Assembled the night the boards arrived
+Build,"Rev 2 built (20 boards) and verified: power, sense and reset",H,
+Build,Rev 2 mounting holes found mirrored left to right against the HDMI-to-CSI adapter,H,Found when stacking
+Build,Rev 2 right-angle PicoBlade fitted reversed by copying rev 1's orientation,H,Builder note; check the latch side
+Rev 3,"Split rev 3: VA through-hole kit without LEDs, VB SMD with LEDs assembled by the owner",H,
+Rev 3,"VB indicator LEDs on the V lane, target-on sense, and the power and reset presses",H,
+Rev 3,"Press LEDs show ""command sent""; true press confirmation (a detect opto per channel) deferred",H<-AI,AI explained a GPIO-side LED cannot see a miswire
+Rev 3,"VB V lane protection: polyfuse plus CH213K ideal diode against back-feed",H<-AI,Human asked which fault is most damaging; AI recommended
+Rev 3,USBLC6-2SC6 ESD clamp on D+ and D-,AI,
+Rev 3,"D2 in series with the sense opto, with solder jumper JP1 to bypass it for 3.3 V sources",AI,Needs a bench test
+Rev 3,Even 5.7 mm opto pitch (RST- takes one 45-degree jog),AI->H,
+Rev 3,Turn the layout 180 degrees inside the outline so the holes match the adapter,H<-AI,Human chose this over moving the holes
+Rev 3,"Go full SMD on VB: SMD slide switch, on-board 16-pin USB-C, SMD PicoBlades",H,In progress

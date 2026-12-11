@@ -10,6 +10,8 @@ PCB form of the original hand-wired KVM-to-ATX opto harness ("the harness" below
 
 ![board](docs/atx-opto-board.png)
 
+Built and working on all three channels, first time: see the [build log](BUILD-LOG.md).
+
 ## Circuit
 
 Unchanged from the harness.
