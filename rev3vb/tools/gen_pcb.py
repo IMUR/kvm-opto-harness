@@ -26,7 +26,7 @@ W, H = 45.0, 30.0
 RC = 3.0
 TRK = 0.4
 # HC100F hole pattern mirrored against the circuit (3.5 mm in from the target-side edge).
-# The two holes nearest the KVM edge are dropped: the PicoBlades and the USB-C need those corners.
+# The hole under the USB-C is dropped; the other three are used.
 HOLES = [(11.5, 3.5), (41.5, 26.5), (11.5, 26.5)]   # third hole back: the resistors stack below it
 XU = 21.63                      # opto centre column (same barrier line as rev 2)
 # Opto distribution.  The KVM column rows are the opto pin rows, so the optos are packed between
@@ -38,9 +38,8 @@ C1 = Y11 + 1.27
 C2, C3 = C1 + PITCH, C1 + 2 * PITCH
 
 
-# Rev 3: the whole layout is turned 180 degrees inside the outline, so the hole pattern lands
-# 3.5 mm from the *right* edge as the HDMI-to-CSI board needs (rev 2 had it mirrored).
-# Placement and routing below are still written in rev 2's frame; P() does the turn.
+# Placement and routing below are written in rev 2's frame (KVM left, target right, USB lane at
+# the top); P() turns that frame 180 degrees into the physical board.
 ROT180 = True
 
 

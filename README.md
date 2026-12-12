@@ -15,7 +15,7 @@
 | **Does** | Presses power (and optionally reset). Reads the power LED. Rev 2: passes USB through, with a 5 V switch |
 | **Isolation** | PC817 optocouplers. The KVM and the target never share a ground |
 | **Parts** | 1 to 3 PC817s, 2 to 5 resistors, PicoBlade headers. All through-hole. [Fit only what you need](#populate-what-you-need) |
-| **Status** | ✅ Rev 1 and rev 2 built and working: power press, power-LED sense and reset. Rev 2's holes are mirrored for stacking (see its [build log](rev2/BUILD-LOG.md)) |
+| **Status** | ✅ Rev 1 and rev 2 built and working: power press, power-LED sense and reset. Rev 2's holes are mirrored for stacking (see its [build log](rev2/BUILD-LOG.md)). 🛠️ [Rev 3 VB](rev3vb/README.md), an all-SMD version with indicator LEDs and an on-board USB-C, is laid out but not yet ordered |
 | **Licence** | Free: [CERN-OHL-P v2](LICENSE) |
 | **Made by** | A person and an AI assistant. [Who decided what](HUMAN-AI-DECISIONS.md) |
 
@@ -103,6 +103,7 @@ Critique is the point of publishing this. Most wanted:
 - **PiKVM and other KVMs.** Mapping is on paper only; the sense output is active low and needs a pull-up.
 - **USB.** High-speed through a header and hand-soldered breakout; CC resistors for C-to-C cables.
 - **Rev 2 footprints:** the slide switch and right-angle PicoBlades. **EP-0214 fit.**
+- **Rev 3 VB (preliminary):** the SMD slide switch footprint and rating, the CH213K ideal diode, the 0.5 mm-pitch USB-C routing, and the [open items](rev3vb/README.md#open-items-before-ordering).
 - Anything in [docs/design-notes.md](docs/design-notes.md).
 
 Open an issue ([CONTRIBUTING.md](CONTRIBUTING.md)). Build reports, even "works on board X" with a photo, are very welcome.
@@ -113,7 +114,7 @@ Open an issue ([CONTRIBUTING.md](CONTRIBUTING.md)). Build reports, even "works o
 | Path | What |
 |---|---|
 | `HUMAN-AI-DECISIONS.md` | Who decided what, with charts (data in `docs/human-ai-decisions.csv`) |
-| `rev1/`, `rev2/` | Self-contained KiCad 7 projects (open in 8 and 9): `fab/` Gerbers and drills, a ready Gerber zip, `docs/` (schematic, render, BOM, DRC report), `tools/` |
+| `rev1/`, `rev2/`, `rev3vb/` | Self-contained KiCad 7 projects (open in 8 and 9): `fab/` Gerbers and drills, a ready Gerber zip, `docs/` (schematic, render, BOM, DRC report), `tools/` |
 | `docs/build-variants.md` | Which parts to fit for which setup |
 | `docs/sourcing.md` | Part numbers, where to buy, PicoBlade naming, crimping |
 | `docs/wiring.md` | Cable, front-panel header, KVM pin mapping |

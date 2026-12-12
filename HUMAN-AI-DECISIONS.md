@@ -8,7 +8,7 @@ This board was designed by a person (the repository owner) working with an AI as
 
 Of the 69 decisions whose origin is recorded, the human made 49 (71 %, including 11 chosen from options the AI laid out), 3 came from the AI and were explicitly accepted, and the AI made 17 (25 %) without explicit review. 4 early decisions are not attributable.
 
-Reading the chart: **scope and publication were set by the human; the AI's share is concentrated in rev 2, where it did the layout.** The orange segments are where independent review is most useful.
+Reading the chart: **scope and publication were set by the human; the AI's share is concentrated in rev 2, where it did the layout.** In rev 3 VB the owner directed the layout line by line in review, so most rev 3 decisions are his. The orange segments are where independent review is most useful.
 
 ## Categories
 
@@ -85,11 +85,11 @@ Reading the chart: **scope and publication were set by the human; the AI's share
 | 59 | Rev 3 | VB indicator LEDs on the V lane, target-on sense, and the power and reset presses | `H` |  |
 | 60 | Rev 3 | Press LEDs show "command sent"; true press confirmation (a detect opto per channel) deferred | `H<-AI` | AI explained a GPIO-side LED cannot see a miswire |
 | 61 | Rev 3 | VB V lane protection: polyfuse plus CH213K ideal diode against back-feed | `H<-AI` | Human asked which fault is most damaging; AI recommended |
-| 62 | Rev 3 | USBLC6-2SC6 ESD clamp on D+ and D- | `AI` |  |
+| 62 | Rev 3 | USBLC6-2SC6 ESD clamp on D+ and D- | `AI` | Superseded: dropped in the all-SMD pass, no room beside the on-board USB-C |
 | 63 | Rev 3 | D2 in series with the sense opto, with solder jumper JP1 to bypass it for 3.3 V sources | `AI` | Needs a bench test |
-| 64 | Rev 3 | Even 5.7 mm opto pitch (RST- takes one 45-degree jog) | `AI->H` |  |
-| 65 | Rev 3 | Turn the layout 180 degrees inside the outline so the holes match the adapter | `H<-AI` | Human chose this over moving the holes |
-| 66 | Rev 3 | Go full SMD on VB: SMD slide switch, on-board 16-pin USB-C, SMD PicoBlades | `H` | In progress |
+| 64 | Rev 3 | Even 5.7 mm opto pitch (RST- takes one 45-degree jog) | `AI->H` | Superseded: 5.82 mm in the later optimization pass |
+| 65 | Rev 3 | Turn the layout 180 degrees inside the outline so the holes match the adapter | `H<-AI` | Human chose this over moving the holes. Superseded: the turn moved the holes with the circuit; see the 3.5 mm placement below |
+| 66 | Rev 3 | Go full SMD on VB: SMD slide switch, on-board 16-pin USB-C, SMD PicoBlades | `H` | Layout done; not yet ordered |
 | 67 | Rev 3 | Hole pattern 3.5 mm from the target-side edge relative to the circuit (the 180-degree turn had defeated the purpose) | `H` |  |
 | 68 | Rev 3 | KVM and USB PicoBlades side by side, centred on the KVM edge | `H` |  |
 | 69 | Rev 3 | 16-pin USB-C only; the 6-pin parts on hand are power-only | `AI->H` |  |
