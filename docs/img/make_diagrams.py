@@ -595,7 +595,8 @@ def decisions():
         "are not attributable.",
         "",
         "Reading the chart: **scope and publication were set by the human; the AI's share is concentrated in rev 2, "
-        "where it did the layout.** The orange segments are where independent review is most useful.",
+        "where it did the layout.** In rev 3 VB the owner directed the layout line by line in review, so most "
+        "rev 3 decisions are his. The orange segments are where independent review is most useful.",
         "",
         "## Categories",
         "",

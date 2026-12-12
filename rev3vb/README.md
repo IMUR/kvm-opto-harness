@@ -1,6 +1,8 @@
-# Rev 3 VB: SMD version with indicators and USB protection (preliminary)
+# Rev 3 VB: all-SMD version with indicators and an on-board USB-C (preliminary)
 
-Same 45 x 30 mm outline and the same connector pinouts as rev 2, so rev 2 cables and the USB-C breakout fit unchanged. The layout is turned 180 degrees inside the outline: the M2.5 holes now sit at x = 11.5 / 41.5 mm (3.5 mm from the right edge), matching the HDMI-to-CSI board, which rev 2 had mirrored. KVM connectors (J1, J3) are on the right edge, the motherboard connector (J2) and the USB-C breakout on the left, and the USB lane and switch along the bottom. The open corner (no hole) is bottom-left, under the breakout. All SMD parts sit on the top side, so the board takes one stencil and a hot plate. The PicoBlade headers, J4 and SW1 stay through-hole and are hand-soldered after reflow.
+Same 45 x 30 mm outline and the same J1/J2/J3 pinouts as rev 2, so rev 2 cables fit. Every part is SMD on the top side, so the board takes one stencil and a hot plate; the only through-hole items are the USB-C shell tabs.
+
+The HDMI-to-CSI adapter's hole pattern sits 3.5 mm from one edge and 11.5 mm from the other. Rev 2 had it on the KVM side; rev 3 VB puts it on the target side, as the adapter needs. Both 4-pin PicoBlades (KVM and USB) sit side by side on the KVM edge; the USB-C and the 6-pin share the target edge. Three of the adapter's four holes are used; the one under the USB-C is dropped. On the KVM side the six resistors stack in one column below the third hole, numbered by channel: R1, R2, R4 for power and R5, R6, R7 for reset (R3 is the target-side sense resistor).
 
 ![top](docs/rev3vb-top.png)
 
@@ -9,13 +11,17 @@ Same 45 x 30 mm outline and the same connector pinouts as rev 2, so rev 2 cables
 | Area | Rev 2 | Rev 3 VB |
 |---|---|---|
 | Optos | PC817 DIP-4 | PC817 gull-wing (SMDIP-4, 9.53 mm), all three fitted |
-| Resistors | axial, vertical | 0805, same values |
+| Resistors | axial | 0805 (0603 for the CC pull-downs) |
+| Connectors | through-hole right-angle PicoBlades; USB header on its own edge | SMD right-angle PicoBlades (53261), same pinout; KVM and USB headers side by side on the KVM edge |
+| USB to the target | 4-pin header for a USB-C breakout | on-board 16-pin USB-C, D+/D- tied for either orientation, 5.1 k CC pull-downs |
+| V switch | SK12D07VG3 through-hole | SMD right-angle slide switch; actuator sticks out about 0.6 mm past the edge |
 | Indicators | none | D1 VBUS (red), D2 target on (green), D3 PWR sent, D4 RST sent (yellow) |
-| USB V lane | J3 to SW1 to J4 | J4 to F1 PTC 0.5 A to SW1 to U6 CH213K ideal diode to J3 |
-| USB data | straight through | USBLC6-2SC6 ESD clamp (flow-through) |
-| Opto pitch | 5.7 / 6.755 mm | even 5.7 mm (RST- gets one 45-degree jog) |
-| Orientation | holes 3.5 mm from the left edge | holes 3.5 mm from the right edge (whole layout turned 180 degrees) |
+| USB V lane | J3 to SW1 to J4 | USB-C to F1 PTC 0.5 A to SW1 to U6 CH213K ideal diode to J3 |
+| Holes | 3, mirrored against the adapter | 3 on the adapter's pattern (the one under the USB-C is dropped) |
+| Opto pitch | 5.7 / 6.755 mm | even 5.82 mm, packed between the USB data lines and the third hole |
 | Grounds | P4 GND pour (back) | P4 GND pour (back, KVM side) plus a separate USB_GND pour under the USB lane |
+
+The ESD clamp from the first rev 3 VB pass (USBLC6) was dropped: with the USB-C on board there was no room for it next to the connector without going below 0603.
 
 ## Indicator behaviour
 
@@ -27,20 +33,23 @@ Same 45 x 30 mm outline and the same connector pinouts as rev 2, so rev 2 cables
 
 | Check | Result |
 |---|---|
-| Schematic netlist against the intended circuit (`tools/netcheck.py`) | Match: 24 nets, 69 pins |
-| DRC with the 5 mm KVM/TARGET rule | 0 errors, 0 unconnected; 1 silk-clipping warning on the breakout outline |
+| Schematic netlist against the intended circuit (`tools/netcheck.py`) | Match: 26 nets, 78 pins |
+| DRC with the 5 mm KVM/TARGET rule | 0 violations, 0 unconnected |
 | Barrier rule live | At 8 mm it flags 32 items |
 | Actual barrier | 5.2 mm from the P4 GND pour to the nearest target pad; 7.5 mm pad to pad across each opto |
 
 ## Open items (before ordering)
 
+- **USB-C footprint** is KiCad's HRO TYPE-C-31-M-12; checked against the seller drawing of the 16-pin part on hand (pads, slots, pegs and front edge all match).
+- **Slide switch footprint** is drawn from the seller's drawing (pads at -2.3 / +0.77 / +2.3 mm, 7.7 x 2.7 mm anchors, 3 mm locating holes). Print it 1:1 and check against a real part. Its current rating is unknown; tiny slides are often rated well under 0.5 A.
+- **SMD PicoBlade orientation:** check the latch side against your existing cables before soldering (rev 2 had one fitted reversed).
+- **USB-C fine pitch:** D+/D- and CC use 0.2 mm tracks and 0.5 / 0.25 mm vias at the connector; both are within PCBWay's standard process.
 - **CH213K** pinout (1 GND, 2 VOUT, 3 VIN) is from the WCH datasheet. Confirm stock and the marking orientation.
-- **USBLC6-2SC6 VBUS** goes to the target's VBUS (J4.1). D- leaves U7 over the top of J4.1 and enters J4.2 from the right, under the breakout board.
 - **D2 brightness** in series with the opto at motherboard PLED currents needs a bench test (ASUS and Pi).
-- **LED visibility** when stacked under the HDMI-to-CSI board has not been checked (8-10 mm standoffs).
-- **Hole positions** follow the author's finding that rev 2's pattern was mirrored left-right against the HDMI-to-CSI board. Check the stacked orientation (which edges face the P4 and the target) against this render before ordering.
-- **Rev 2 items** carry over: the SW1 leg span, the J4 pad-to-edge distance and the PicoBlade mating part numbers.
-- **Silk** text is 0.8 mm, at the fab minimum.
+- **LED visibility** when stacked under the HDMI-to-CSI board has not been checked.
+- **Third-hole standoff:** R6 sits about 0.06 mm inside a 2.95 mm radius around H3. Check the real standoff or screw head before ordering.
+- **D+ clearance:** U1 pin 1 is 0.285 mm from the D+ track (rule 0.25).
+- **Silk** text is 0.8 mm, at the fab minimum. J1's labels are single letters (P G L R); the legend is on the back.
 
 ## Files
 

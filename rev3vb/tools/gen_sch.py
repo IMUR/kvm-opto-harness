@@ -65,7 +65,7 @@ LIBS = [
     ("Device", "R", None), ("Device", "LED", None), ("Device", "Polyfuse", None),
     ("Isolator", "PC817", None), ("Connector_Generic", "Conn_01x04", None),
     ("Connector_Generic", "Conn_01x06", None), ("Switch", "SW_SPDT", None),
-    ("Jumper", "SolderJumper_2_Open", None), ("Power_Protection", "USBLC6-2P6", "USBLC6-2SC6"),
+    ("Jumper", "SolderJumper_2_Open", None), ("Connector", "USB_C_Receptacle_USB2.0_16P", None),
     ("Mechanical", "MountingHole", None),
 ]
 LIBTEXT = {f"{lib}:{nn or n}": grab(lib, n, nn) for lib, n, nn in LIBS}
@@ -85,10 +85,11 @@ FP = {
     "R": "Resistor_SMD:R_0805_2012Metric",
     "LED": "LED_SMD:LED_0805_2012Metric",
     "U": "Package_DIP:SMDIP-4_W9.53mm",
-    "J4P": "Connector_Molex:Molex_PicoBlade_53048-0410_1x04_P1.25mm_Horizontal",
-    "J6P": "Connector_Molex:Molex_PicoBlade_53048-0610_1x06_P1.25mm_Horizontal",
-    "HDR": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
-    "SW": "atx-opto:SW_Slide_SPDT_RA_SK12D07VG3",
+    "J4P": "Connector_Molex:Molex_PicoBlade_53261-0471_1x04-1MP_P1.25mm_Horizontal",
+    "J6P": "Connector_Molex:Molex_PicoBlade_53261-0671_1x06-1MP_P1.25mm_Horizontal",
+    "USBC": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+    "SW": "atx-opto:SW_Slide_SPDT_SMD_RA_8.1x2.7",
+    "R0603": "Resistor_SMD:R_0603_1608Metric",
     "F": "Fuse:Fuse_1206_3216Metric",
     "JP": "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm",
     "SOT23": "Package_TO_SOT_SMD:SOT-23",
@@ -195,7 +196,7 @@ part("Connector_Generic:Conn_01x06", "J2", "MOBO", 238.76, 88.9, 0,
 # power button: GPIO -> 390 -> opto LED; 10k boot guard; 1k + LED = "command sent"
 R("R1", "390", 91.44, 45.72, 90, "PWR_DRV", "PWR_A")
 R("R2", "10k", 73.66, 55.88, 0, "PWR_DRV", "GND")
-R("R6", "1k", 91.44, 60.96, 90, "PWR_DRV", "PWR_LED")
+R("R4", "1k", 91.44, 60.96, 90, "PWR_DRV", "PWR_LED")
 LED("D3", "yellow 0805", 104.14, 71.12, "GND", "PWR_LED")
 OPTO("U1", UX, 50.8, ("PWR_A", "GND", "PWR_SW-", "PWR_SW+"))
 
@@ -203,11 +204,11 @@ OPTO("U1", UX, 50.8, ("PWR_A", "GND", "PWR_SW-", "PWR_SW+"))
 OPTO("U2", UX, 88.9, ("PLED_A", "PLED-", "GND", "LED_SENSE"))
 R("R3", "390", 167.64, 83.82, 90, "PLED+", "PLED_R")
 LED("D2", "green 0805", 195.58, 83.82, "PLED_A", "PLED_R")
-part("Jumper:SolderJumper_2_Open", "JP1", "bypass D2", 195.58, 96.52, 0, {"1": "PLED_A", "2": "PLED_R"}, FP["JP"],
+part("Jumper:SolderJumper_2_Open", "JP1", "bypass D2 (0603 pads, bridge or 0R)", 195.58, 96.52, 0, {"1": "PLED_A", "2": "PLED_R"}, FP["R0603"],
      refoff=(0, -3.5), valoff=(0, 3.5))
 
 # reset: same shape as the power button
-R("R4", "390", 91.44, 124.46, 90, "RST_DRV", "RST_A")
+R("R6", "390", 91.44, 124.46, 90, "RST_DRV", "RST_A")
 R("R5", "10k", 73.66, 134.62, 0, "RST_DRV", "GND")
 R("R7", "1k", 91.44, 139.7, 90, "RST_DRV", "RST_LED")
 LED("D4", "yellow 0805", 104.14, 144.78, "GND", "RST_LED")
@@ -216,8 +217,12 @@ OPTO("U3", UX, 129.54, ("RST_A", "GND", "RST_SW-", "RST_SW+"))
 # ------------------------------------------------------------------ USB pass-through
 part("Connector_Generic:Conn_01x04", "J3", "KVM USB (P4)", 30.48, 180.34, 0,
      {"1": "USB_V_KVM", "2": "USB_D-", "3": "USB_D+", "4": "USB_GND"}, FP["J4P"], refoff=(0, -6.0), valoff=(0, 10.0))
-part("Connector_Generic:Conn_01x04", "J4", "USB-C BREAKOUT", 256.54, 147.32, 0,
-     {"1": "USB_V_TGT", "2": "USB_D-", "3": "USB_D+", "4": "USB_GND"}, FP["HDR"], refoff=(0, -6.0), valoff=(0, 10.0))
+part("Connector:USB_C_Receptacle_USB2.0_16P", "J4", "USB-C 16P (HRO TYPE-C-31-M-12)", 264.16, 152.4, 180,
+     {**{p: "USB_GND" for p in ("A1", "A12", "B1", "B12", "S1")}, **{p: "USB_V_TGT" for p in ("A4", "A9", "B4", "B9")},
+      "A5": "USB_CC1", "B5": "USB_CC2", "A6": "USB_D+", "B6": "USB_D+", "A7": "USB_D-", "B7": "USB_D-"},
+     FP["USBC"], refoff=(0, -27.0), valoff=(0, -24.5))
+part("Device:R", "R9", "5.1k", 228.6, 177.8, 0, {"1": "USB_CC1", "2": "USB_GND"}, FP["R0603"], refoff=(4.0, -1.3), valoff=(4.0, 1.3))
+part("Device:R", "R10", "5.1k", 241.3, 177.8, 0, {"1": "USB_CC2", "2": "USB_GND"}, FP["R0603"], refoff=(4.0, -1.3), valoff=(4.0, 1.3))
 part("Device:Polyfuse", "F1", "0.5 A hold 1206", 226.06, 147.32, 90, {"1": "USB_V_F", "2": "USB_V_TGT"}, FP["F"],
      refoff=(0, -3.5), valoff=(0, 3.5))
 part("Switch:SW_SPDT", "SW1", "V SWITCH", 193.04, 147.32, 180, {"1": "USB_V_F", "2": "USB_V_SW"}, FP["SW"],
@@ -226,11 +231,7 @@ part("atx-opto:CH213K", "U6", "CH213K ideal diode", 157.48, 147.32, 180, {"1": "
      "Package_TO_SOT_SMD:SOT-23", "https://www.wch-ic.com/products/CH213.html", refoff=(0, -6.5), valoff=(0, 9.0))
 R("R8", "2.2k", 157.48, 165.1, 90, "USB_V_SW", "USB_V_LED")
 LED("D1", "red 0805", 195.58, 165.1, "USB_GND", "USB_V_LED")
-part("Power_Protection:USBLC6-2SC6", "U7", "USBLC6-2SC6", 88.9, 177.8, 0,
-     {"1": "USB_D-", "2": "USB_GND", "3": "USB_D+", "4": "USB_D+", "5": "USB_V_TGT", "6": "USB_D-"}, FP["SOT23_6"],
-     "https://www.st.com/resource/en/datasheet/usblc6-2.pdf", refoff=(9.0, -5.5), valoff=(9.0, 5.5))
-
-for i, hx in enumerate((259.08, 269.24, 279.4)):
+for i, hx in enumerate((246.38, 256.54, 266.7, 276.86)):
     part("Mechanical:MountingHole", f"H{i+1}", "M2.5", hx, 30.48, 0, {}, FP["H"], in_bom=False,
          refoff=(0, -3.0), valoff=(0, 3.0))
 
@@ -247,11 +248,11 @@ text("RESET  P4 -> target.  D4 = command sent.", 55.88, 119.38)
 text("USB PASS-THROUGH  (not isolated; USB_GND is its own net)\n"
      "Target VBUS -> F1 polyfuse -> SW1 (default OFF) -> U6 ideal diode -> P4 5 V.\n"
      "U6 blocks the P4 rail from back-feeding the target port. D1 = target is powering the KVM.\n"
-     "U7 clamps D+/D- (and VBUS) to USB_GND at the cable side.", 25.4, 160.02)
+     "J4 USB-C: D+/D- pads tied for either plug orientation; R9/R10 = 5.1k Rd so a USB-C host turns VBUS on.", 25.4, 160.02)
 text("NOTES\n"
      "1. Firmware defaults unchanged: PWR = GPIO 21, LED = GPIO 22 (internal pull-up only), RST = GPIO 20.\n"
-     "2. J1, J2, J3, J4 pinouts are identical to rev 2, so rev 2 / rev 3 VA cables fit.\n"
-     "3. All SMD parts on the top side (0805 / SOT-23 / gull-wing DIP-4); connectors and SW1 are through-hole.",
+     "2. J1, J2, J3 pinouts are identical to rev 2 (SMD PicoBlade 53261), so rev 2 cables fit. J4 is now an on-board USB-C.\n"
+     "3. All parts SMD on the top side; only the USB-C shell tabs are through-hole.",
      25.4, 21.59)
 
 # ------------------------------------------------------------------ write
