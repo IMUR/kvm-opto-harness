@@ -103,7 +103,7 @@ Critique is the point of publishing this. Most wanted:
 - **PiKVM and other KVMs.** Mapping is on paper only; the sense output is active low and needs a pull-up.
 - **USB.** High-speed through a header and hand-soldered breakout; CC resistors for C-to-C cables.
 - **Rev 2 footprints:** the slide switch and right-angle PicoBlades. **EP-0214 fit.**
-- **Rev 3 VB (preliminary):** the SMD slide switch footprint and rating, the CH213K ideal diode, the 0.5 mm-pitch USB-C routing, and the [open items](rev3vb/README.md#open-items-before-ordering).
+- **Rev 3 VB (preliminary):** the SMD slide switch footprint and rating, the LM66100 ideal diode, the 0.5 mm-pitch USB-C routing, and the [open items](rev3vb/README.md#open-items-before-ordering).
 - Anything in [docs/design-notes.md](docs/design-notes.md).
 
 Open an issue ([CONTRIBUTING.md](CONTRIBUTING.md)). Build reports, even "works on board X" with a photo, are very welcome.

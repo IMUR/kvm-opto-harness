@@ -80,6 +80,8 @@ LIB = {
     "JP": ("Jumper", "SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"),
     "SOT23": ("Package_TO_SOT_SMD", "SOT-23"),
     "SOT23_6": ("Package_TO_SOT_SMD", "SOT-23-6"),
+    "SC70_6": ("Package_TO_SOT_SMD", "SOT-363_SC-70-6"),
+    "C0603": ("Capacitor_SMD", "C_0603_1608Metric"),
     "J4P": ("Connector_Molex", "Molex_PicoBlade_53261-0471_1x04-1MP_P1.25mm_Horizontal"),
     "J6P": ("Connector_Molex", "Molex_PicoBlade_53261-0671_1x06-1MP_P1.25mm_Horizontal"),
     "USBC": ("Connector_USB", "USB_C_Receptacle_HRO_TYPE-C-31-M-12"),
@@ -166,7 +168,10 @@ place("LED", "D2", "green", 32.9, 17.545, 0)           # cathode (pin 1) toward 
 place("R0603", "JP1", "D2 BYPASS", 32.9, 19.25, 0)     # 0603 pads: bridge with solder (or a 0R) to bypass D2
 
 # USB lane
-place("SOT23", "U6", "CH213K", 18.0, 7.125 - 0.95, 0)  # output (pin 2) level with J3 pin 1; input (pin 3) on the V_SW row
+UROT, CROT = 180, 0
+YU = 7.125                                              # U6 row: level with J3 pin 1 (V)
+place("SC70_6", "U6", "LM66100", 18.0, YU - 0.65, UROT)  # VIN (1) east and VOUT (6) west, both on the YU row
+place("C0603", "C1", "1uF", 23.75, YU, CROT)            # U6 input cap, on the same row past the switch drop
 place("R", "R8", "2.2k", 27.7, 7.125 - 0.95, 0)       # same row as U6's input, other side of the switch
 place("LED", "D1", "red", 28.6125 + 0.9375, 3.85, 180)   # anode straight under R8 pin 2; on the R10 row
 place("F", "F1", "0.5A PTC", 31.9, 1.75, 0)             # pin 1 (switch side) left
@@ -250,11 +255,19 @@ YV = 7.125 - 0.95                                       # V_SW row
 # level run at YF: clears the dual-fit switch's tab pad below it and enters F1 pad 1 above its centre
 YF = 2.2
 route("/USB_V_F", (25.5, 3.9), (25.5, YF), (padpos("F1", 1)[0], YF))
-route("/USB_V_SW", ("SW1", 2), (22.25, YV), ("U6", 3))  # straight down from the switch, then left ...
+route("/USB_V_SW", ("SW1", 2), (22.25, YV), (22.25, YU))  # straight down from the switch ...
+route("/USB_V_SW", (22.25, YU), ("U6", 1), width=0.3)       # ... left into U6 VIN on the J3 V row
+route("/USB_V_SW", (22.25, YU), ("C1", 1))                   # ... and right into U6's input cap
+route(UG, ("C1", 2), (25.5, YU)); via(UG, 25.5, YU, 0.6, 0.3)
 route("/USB_V_SW", (22.25, YV), ("R8", 1))              # ... and right
 route("/USB_V_LED", ("D1", 2), ("R8", 2))               # straight down
-route("/USB_V_KVM", ("U6", 2), ("J3", 1))               # one straight run to the P4
-route(UG, ("U6", 1), (16.0, YV - 0.95)); via(UG, 16.0, YV - 0.95)
+route("/USB_V_KVM", ("U6", 6), ("J3", 1), width=0.3)    # one straight run to the P4
+# LM66100: CE tied to VOUT (reverse-current blocking) by a short run under the body; GND and ST each to a via
+_ux = 18.0
+_p3, _p2, _p5 = padpos("U6", 3), padpos("U6", 2), padpos("U6", 5)
+route("/USB_V_KVM", ("U6", 3), (_ux + 0.2, _p3[1]), (_ux + 0.2, YU - 0.225), (_ux - 0.025, YU), ("U6", 6), width=0.2)
+route(UG, ("U6", 2), (_ux + 2.0, _p2[1]), width=0.3); via(UG, _ux + 2.0, _p2[1], 0.5, 0.25)
+route(UG, ("U6", 5), (_ux - 2.0, _p5[1]), width=0.3); via(UG, _ux - 2.0, _p5[1], 0.5, 0.25)
 route(UG, ("J3", 4), (6.6, 10.6)); via(UG, 6.6, 10.6)
 
 # ---- power channel (KVM side): J1 PWR -> one bend into R4 -> down the pad column to R2, R1
@@ -379,7 +392,7 @@ S, ST = 0.8, 0.13
 for nm, y in (("P", 19.125), ("G", 20.375), ("L", 21.625), ("R", 22.875)):
     text(nm, 6.3, y, S, 0.12, "l")
 text("USB", 6.2, 11.8, S, ST)                # J3
-text("ON", 26.0, 7.4, S, ST)                 # SW1 slides toward pad 1 for ON
+text("ON", 25.8, 8.05, S, ST)                 # SW1 slides toward pad 1 for ON
 text("VBUS", 28.6, 7.6, S, ST)               # D1: target is powering the KVM
 text("PWR", KX, YR4 - 1.65, S, ST)            # D3: power command sent
 text("RST", KX + 0.5, YR7 - 1.65, S, ST)            # D4: reset command sent

@@ -30,8 +30,8 @@ BY_ORIGIN = {"SW1"}
 
 # value/footprint key -> part data.  LCSC numbers checked on jlcpcb.com / lcsc.com, Dec 2026.
 PARTS = {
-    "PC817S": dict(desc="Optocoupler, phototransistor, 5 kV, SMD-4 gull-wing", mfr="Everlight",
-                   mpn="EL817S1(C)(TU)-F", lcsc="C106900", pkg="SMD-4 (gull-wing)"),
+    "PC817S": dict(desc="Optocoupler, phototransistor, 5 kV, CTR 200-400 %, SMD-4P gull-wing", mfr="GOODWORK",
+                   mpn="PC817C", lcsc="C3025164", pkg="SMD-4P (gull-wing)"),
     "390": dict(desc="Resistor 390 ohm 1% 0805", mfr="UNI-ROYAL", mpn="0805W8F3900T5E",
                 lcsc="C17655", pkg="0805"),
     "10k": dict(desc="Resistor 10 kohm 1% 0805", mfr="UNI-ROYAL", mpn="0805W8F1002T5E",
@@ -47,8 +47,10 @@ PARTS = {
     "yellow": dict(desc="LED yellow 0805", mfr="Hubei KENTO", mpn="KT-0805Y", lcsc="C2296", pkg="0805"),
     "0.5A PTC": dict(desc="PTC resettable fuse, 0.5 A hold, 6 V, 1206", mfr="Littelfuse",
                      mpn="1206L050YR", lcsc="C163512", pkg="1206"),
-    "CH213K": dict(desc="Ideal diode 5 V 0.5 A (pin 1 GND, 2 VOUT, 3 VIN)", mfr="WCH",
-                   mpn="CH213K", lcsc="C5456874", pkg="SOT-23-3"),
+    "LM66100": dict(desc="Ideal diode 5.5 V 1.5 A, SC-70-6 (1 VIN, 2 GND, 3 CE to VOUT, 4 NC, 5 ST to GND, 6 VOUT)",
+                    mfr="Texas Instruments", mpn="LM66100DCKR", lcsc="C2869734", pkg="SC-70-6"),
+    "1uF": dict(desc="Capacitor 1 uF 50 V X5R 0603 (U6 input)", mfr="Samsung", mpn="CL10A105KB8NNNC",
+                lcsc="C15849", pkg="0603"),
     "USB-C 16P": dict(desc="USB-C receptacle 16-pin, SMD with through-hole shell tabs",
                       mfr="Korean Hroparts (HRO)", mpn="TYPE-C-31-M-12", lcsc="C165948",
                       pkg="SMD + 4 shell tabs"),
@@ -116,7 +118,7 @@ def main(pcb):
             cw.writerows(data)
 
     w("jlcpcb-bom.csv", ["Comment", "Designator", "Footprint", "LCSC Part #"],
-      [[PARTS[k]["mpn"] if k in ("PC817S", "CH213K", "USB-C 16P", "PB4", "PB6", "V SWITCH") else
+      [[PARTS[k]["mpn"] if k in ("PC817S", "LM66100", "USB-C 16P", "PB4", "PB6", "V SWITCH", "1uF") else
         f"{k} {PARTS[k]['pkg']}" if k[0].isdigit() else f"LED {k}",
         ",".join(r["ref"] for r in g), g[0]["fpn"], PARTS[k]["lcsc"]] for k, g in groups.items()])
     cpl = [[r["ref"], f"{r['x']:.4f}mm", f"{r['y']:.4f}mm", "Top", f"{r['rot']:.1f}"] for r in rows]

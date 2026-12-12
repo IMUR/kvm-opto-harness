@@ -6,7 +6,7 @@ This board was designed by a person (the repository owner) working with an AI as
 
 ![Decisions in order, coloured by who made them](docs/img/decisions-timeline.svg)
 
-Of the 72 decisions whose origin is recorded, the human made 51 (71 %, including 12 chosen from options the AI laid out), 4 came from the AI and were explicitly accepted, and the AI made 17 (24 %) without explicit review. 4 early decisions are not attributable.
+Of the 74 decisions whose origin is recorded, the human made 53 (72 %, including 13 chosen from options the AI laid out), 4 came from the AI and were explicitly accepted, and the AI made 17 (23 %) without explicit review. 4 early decisions are not attributable.
 
 Reading the chart: **scope and publication were set by the human; the AI's share is concentrated in rev 2, where it did the layout.** In rev 3 VB the owner directed the layout line by line in review, so most rev 3 decisions are his. The orange segments are where independent review is most useful.
 
@@ -100,6 +100,8 @@ Reading the chart: **scope and publication were set by the human; the AI's share
 | 74 | Rev 3 | JLCPCB and PCBWay assembly files generated from the board (pad-centre positions, KiCad rotations) | `AI->H` |  |
 | 75 | Rev 3 | Dual-fit switch footprint: G-Switch MK-12C02-G015 (1 A, fab-placeable) or the owner-sourced switch; paste sized for a home stencil | `H<-AI` | The owner-sourced switch is likely rated about 50 mA |
 | 76 | Rev 3 | Keep D2 in series with JP1 for now; a KVM-side D2 needs a 3.3 V wire J1 does not carry | `H` | Removing D2 discussed, not decided |
+| 77 | Rev 3 | U6 becomes a TI LM66100 (SC-70-6) with a 1 uF input cap; the WCH CH213K was out of stock at JLCPCB and LCSC | `H<-AI` | Owner picked LM66100DCKR in JLCPCB's stock; AI redrew U6 and C1 |
+| 78 | Rev 3 | Optos for JLCPCB assembly: GOODWORK PC817C (C3025164), SMD-4P gull-wing | `H` | EL817S1 was short at JLCPCB |
 
 ## Open, not yet decided
 

@@ -43,21 +43,24 @@ def grab(lib, name, newname=None):
     return t
 
 
-# CH213K ideal diode (WCH, SOT-23-3): 1 GND, 2 VOUT (cathode), 3 VIN (anode)
-CH213K = '''(symbol "atx-opto:CH213K" (in_bom yes) (on_board yes)
-      (property "Reference" "U" (at 0 6.35 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "CH213K" (at 0 -6.35 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (property "Datasheet" "https://www.wch-ic.com/products/CH213.html" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (symbol "CH213K_0_1"
-        (rectangle (start -5.08 3.81) (end 5.08 -3.81) (stroke (width 0.254) (type default)) (fill (type background)))
+# LM66100 ideal diode (TI, SC-70-6 / DCK): 1 VIN, 2 GND, 3 CE (to VOUT for reverse blocking), 4 NC, 5 ST (to GND), 6 VOUT
+LM66100 = '''(symbol "atx-opto:LM66100" (in_bom yes) (on_board yes)
+      (property "Reference" "U" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "LM66100" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm66100.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (symbol "LM66100_0_1"
+        (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
         (polyline (pts (xy -1.27 1.27) (xy -1.27 -1.27) (xy 1.27 0) (xy -1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
         (polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
       )
-      (symbol "CH213K_1_1"
-        (pin power_in line (at -7.62 0 0) (length 2.54) (name "VIN" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
-        (pin power_out line (at 7.62 0 180) (length 2.54) (name "VOUT" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
-        (pin power_in line (at 0 -6.35 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+      (symbol "LM66100_1_1"
+        (pin power_in line (at -7.62 2.54 0) (length 2.54) (name "VIN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+        (pin power_in line (at -2.54 -7.62 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+        (pin input line (at 7.62 -2.54 180) (length 2.54) (name "~{CE}" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+        (pin no_connect line (at -7.62 -2.54 0) (length 2.54) hide (name "NC" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+        (pin open_collector line (at 2.54 -7.62 90) (length 2.54) (name "~{ST}" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+        (pin power_out line (at 7.62 2.54 180) (length 2.54) (name "VOUT" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
       )
     )'''
 
@@ -66,10 +69,10 @@ LIBS = [
     ("Isolator", "PC817", None), ("Connector_Generic", "Conn_01x04", None),
     ("Connector_Generic", "Conn_01x06", None), ("Switch", "SW_SPDT", None),
     ("Jumper", "SolderJumper_2_Open", None), ("Connector", "USB_C_Receptacle_USB2.0_16P", None),
-    ("Mechanical", "MountingHole", None),
+    ("Mechanical", "MountingHole", None), ("Device", "C", None),
 ]
 LIBTEXT = {f"{lib}:{nn or n}": grab(lib, n, nn) for lib, n, nn in LIBS}
-LIBTEXT["atx-opto:CH213K"] = CH213K
+LIBTEXT["atx-opto:LM66100"] = LM66100
 
 
 def pins_of(libtext):
@@ -227,8 +230,11 @@ part("Device:Polyfuse", "F1", "0.5 A hold 1206", 226.06, 147.32, 90, {"1": "USB_
      refoff=(0, -3.5), valoff=(0, 3.5))
 part("Switch:SW_SPDT", "SW1", "V SWITCH", 193.04, 147.32, 180, {"1": "USB_V_F", "2": "USB_V_SW"}, FP["SW"],
      refoff=(0, -6.5), valoff=(0, 6.5))
-part("atx-opto:CH213K", "U6", "CH213K ideal diode", 157.48, 147.32, 180, {"1": "USB_GND", "2": "USB_V_KVM", "3": "USB_V_SW"},
-     "Package_TO_SOT_SMD:SOT-23", "https://www.wch-ic.com/products/CH213.html", refoff=(0, -6.5), valoff=(0, 9.0))
+part("atx-opto:LM66100", "U6", "LM66100 ideal diode", 157.48, 147.32, 0,
+     {"1": "USB_V_SW", "2": "USB_GND", "3": "USB_V_KVM", "5": "USB_GND", "6": "USB_V_KVM"},
+     "Package_TO_SOT_SMD:SOT-363_SC-70-6", "https://www.ti.com/lit/ds/symlink/lm66100.pdf", refoff=(0, -9.0), valoff=(0, 11.5))
+part("Device:C", "C1", "1uF 0603", 175.26, 160.02, 0, {"1": "USB_V_SW", "2": "USB_GND"}, "Capacitor_SMD:C_0603_1608Metric",
+     refoff=(3.5, -1.3), valoff=(3.5, 1.3))
 R("R8", "2.2k", 157.48, 165.1, 90, "USB_V_SW", "USB_V_LED")
 LED("D1", "red 0805", 195.58, 165.1, "USB_GND", "USB_V_LED")
 for i, hx in enumerate((246.38, 256.54, 266.7, 276.86)):
@@ -247,7 +253,7 @@ text("POWER-LED SENSE  target -> P4.  D2 lights when the target is on (powered b
 text("RESET  P4 -> target.  D4 = command sent.", 55.88, 119.38)
 text("USB PASS-THROUGH  (not isolated; USB_GND is its own net)\n"
      "Target VBUS -> F1 polyfuse -> SW1 (default OFF) -> U6 ideal diode -> P4 5 V.\n"
-     "U6 blocks the P4 rail from back-feeding the target port. D1 = target is powering the KVM.\n"
+     "U6 (LM66100, CE tied to VOUT) blocks the P4 rail from back-feeding the target port; C1 is its input capacitor. D1 = target is powering the KVM.\n"
      "J4 USB-C: D+/D- pads tied for either plug orientation; R9/R10 = 5.1k Rd so a USB-C host turns VBUS on.", 25.4, 160.02)
 text("NOTES\n"
      "1. Firmware defaults unchanged: PWR = GPIO 21, LED = GPIO 22 (internal pull-up only), RST = GPIO 20.\n"

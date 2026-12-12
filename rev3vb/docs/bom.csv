@@ -9,7 +9,8 @@ D1,1,LED red,0805,top,reflow,VBUS: target is powering the KVM through the lane
 D2,1,LED green,0805,top,reflow,TGT ON: in series with the sense opto; JP1 bypasses it
 "D3, D4",2,LED yellow,0805,top,reflow,PWR / RST command sent
 F1,1,PTC resettable fuse 0.5 A hold 6 V,1206,top,reflow,V lane short protection
-U6,1,WCH CH213K ideal diode 5 V 0.5 A,SOT-23-3,top,reflow,1 GND 2 VOUT 3 VIN; blocks P4 rail back-feeding the target port
+U6,1,"TI LM66100DCKR ideal diode 5.5 V 1.5 A (LCSC C2869734)",SC-70-6,top,reflow,"1 VIN, 2 GND, 3 CE to VOUT, 4 NC, 5 ST to GND, 6 VOUT; blocks the P4 rail back-feeding the target port"
+C1,1,"1 µF 50 V X5R ceramic (Samsung CL10A105KB8NNNC, LCSC C15849)",0603,top,reflow,U6 input capacitor
 JP1,1,"open (bridge with solder, or fit 0R)",0603 pads,top,iron,Bypass D2 for 3.3 V PLED sources (e.g. Pi GPIO)
 "J1, J3",2,Molex PicoBlade 53261-0471 (1x4) right-angle SMD,1.25 mm,top,reflow,Same pinout as rev 2; mates with 51021 housings
 J2,1,Molex PicoBlade 53261-0671 (1x6) right-angle SMD,1.25 mm,top,reflow,Same pinout as rev 2
