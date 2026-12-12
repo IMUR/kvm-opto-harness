@@ -88,7 +88,7 @@ FP = {
     "J4P": "Connector_Molex:Molex_PicoBlade_53261-0471_1x04-1MP_P1.25mm_Horizontal",
     "J6P": "Connector_Molex:Molex_PicoBlade_53261-0671_1x06-1MP_P1.25mm_Horizontal",
     "USBC": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
-    "SW": "atx-opto:SW_Slide_SPDT_SMD_RA_8.1x2.7",
+    "SW": "atx-opto:SW_Slide_SPDT_SMD_RA_DualFit",
     "R0603": "Resistor_SMD:R_0603_1608Metric",
     "F": "Fuse:Fuse_1206_3216Metric",
     "JP": "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm",

@@ -14,7 +14,7 @@ The HDMI-to-CSI adapter's hole pattern sits 3.5 mm from one edge and 11.5 mm fro
 | Resistors | axial | 0805 (0603 for the CC pull-downs) |
 | Connectors | through-hole right-angle PicoBlades; USB header on its own edge | SMD right-angle PicoBlades (53261), same pinout; KVM and USB headers side by side on the KVM edge |
 | USB to the target | 4-pin header for a USB-C breakout | on-board 16-pin USB-C, D+/D- tied for either orientation, 5.1 k CC pull-downs |
-| V switch | SK12D07VG3 through-hole | SMD right-angle slide switch; actuator sticks out about 0.6 mm past the edge |
+| V switch | SK12D07VG3 through-hole | SMD right-angle slide switch, G-Switch MK-12C02-G015 (1 A); dual-fit footprint also takes the owner-sourced 8.1 x 2.7 mm switch; actuator sticks out about 0.5 mm past the edge |
 | Indicators | none | D1 VBUS (red), D2 target on (green), D3 PWR sent, D4 RST sent (yellow) |
 | USB V lane | J3 to SW1 to J4 | USB-C to F1 PTC 0.5 A to SW1 to U6 CH213K ideal diode to J3 |
 | Holes | 3, mirrored against the adapter | 3 on the adapter's pattern (the one under the USB-C is dropped) |
@@ -41,7 +41,7 @@ The ESD clamp from the first rev 3 VB pass (USBLC6) was dropped: with the USB-C 
 ## Open items (before ordering)
 
 - **USB-C footprint** is KiCad's HRO TYPE-C-31-M-12; checked against the seller drawing of the 16-pin part on hand (pads, slots, pegs and front edge all match).
-- **Slide switch footprint** is drawn from the seller's drawing (pads at -2.3 / +0.77 / +2.3 mm, 7.7 x 2.7 mm anchors, 3 mm locating holes). Print it 1:1 and check against a real part. Its current rating is unknown; tiny slides are often rated well under 0.5 A.
+- **Slide switch footprint** is dual fit: G-Switch MK-12C02-G015 (1 A at 6 V, from its datasheet land pattern) or the owner-sourced 8.1 x 2.7 mm switch (from the seller drawing). Paste apertures cover only the area both parts use. Print it 1:1 and check both parts; the owner-sourced switch is likely rated about 50 mA, so use the G-Switch on the USB lane. Test which slide direction is ON on whichever part is fitted.
 - **SMD PicoBlade orientation:** check the latch side against your existing cables before soldering (rev 2 had one fitted reversed).
 - **USB-C fine pitch:** D+/D- and CC use 0.2 mm tracks and 0.5 / 0.25 mm vias at the connector; both are within PCBWay's standard process.
 - **CH213K** pinout (1 GND, 2 VOUT, 3 VIN) is from the WCH datasheet. Confirm stock and the marking orientation.
@@ -55,4 +55,4 @@ The ESD clamp from the first rev 3 VB pass (USBLC6) was dropped: with the USB-C 
 
 `tools/build.sh` regenerates everything: schematic, netlist check, board, DRC, Gerbers (including F.Paste for the stencil), drill files, the top-side placement file and the renders.
 
-For fab assembly (JLCPCB or PCBWay), `fab/assembly/` has each fab's BOM and placement file; see [its README](fab/assembly/README.md). SW1 and JP1 are left for hand soldering.
+For fab assembly (JLCPCB or PCBWay), `fab/assembly/` has each fab's BOM and placement file; see [its README](fab/assembly/README.md). Only JP1 is left for hand soldering.

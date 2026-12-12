@@ -11,7 +11,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Foot
 10,"R4,R7",2,UNI-ROYAL,0805W8F1001T5E,Resistor 1 kohm 1% 0805,0805,SMD,LCSC C17513 as a cross-reference
 11,R8,1,UNI-ROYAL,0805W8F2201T5E,Resistor 2.2 kohm 1% 0805,0805,SMD,LCSC C17520 as a cross-reference
 12,"R9,R10",2,UNI-ROYAL,0603WAF5101T5E,Resistor 5.1 kohm 1% 0603 (USB-C CC pull-down),0603,SMD,LCSC C23186 as a cross-reference
-13,"U1,U2,U3",3,Everlight,EL817S1(C)(TU)-F,"Optocoupler, phototransistor, 5 kV, SMD-4 gull-wing",SMD-4 (gull-wing),SMD,LCSC C106900 as a cross-reference
-14,U6,1,WCH,CH213K,"Ideal diode 5 V 0.5 A (pin 1 GND, 2 VOUT, 3 VIN)",SOT-23-3,SMD,LCSC C5456874 as a cross-reference
-15,JP1,1,,,solder jumper: leave open (bridge by hand for 3.3 V PLED sources),,DNP,Do not place
-16,SW1,1,,,owner-sourced slide switch: hand-solder after assembly,,DNP,Do not place
+13,SW1,1,G-Switch,MK-12C02-G015,"Slide switch SPDT, right angle SMD, 1 A at 6 V (dual-fit footprint)","SMD, 6.6 x 2.7 mm",SMD,LCSC C2911519 as a cross-reference
+14,"U1,U2,U3",3,Everlight,EL817S1(C)(TU)-F,"Optocoupler, phototransistor, 5 kV, SMD-4 gull-wing",SMD-4 (gull-wing),SMD,LCSC C106900 as a cross-reference
+15,U6,1,WCH,CH213K,"Ideal diode 5 V 0.5 A (pin 1 GND, 2 VOUT, 3 VIN)",SOT-23-3,SMD,LCSC C5456874 as a cross-reference
+16,JP1,1,,,solder jumper: leave open (bridge by hand for 3.3 V PLED sources),,DNP,Do not place

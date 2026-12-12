@@ -6,7 +6,7 @@ This board was designed by a person (the repository owner) working with an AI as
 
 ![Decisions in order, coloured by who made them](docs/img/decisions-timeline.svg)
 
-Of the 69 decisions whose origin is recorded, the human made 49 (71 %, including 11 chosen from options the AI laid out), 3 came from the AI and were explicitly accepted, and the AI made 17 (25 %) without explicit review. 4 early decisions are not attributable.
+Of the 72 decisions whose origin is recorded, the human made 51 (71 %, including 12 chosen from options the AI laid out), 4 came from the AI and were explicitly accepted, and the AI made 17 (24 %) without explicit review. 4 early decisions are not attributable.
 
 Reading the chart: **scope and publication were set by the human; the AI's share is concentrated in rev 2, where it did the layout.** In rev 3 VB the owner directed the layout line by line in review, so most rev 3 decisions are his. The orange segments are where independent review is most useful.
 
@@ -97,6 +97,9 @@ Reading the chart: **scope and publication were set by the human; the AI's share
 | 71 | Rev 3 | D- crossover stays a tee via below the line; a D+ loop behind the USB-C pads was tried and rejected | `H<-AI` | Human preferred the tee to the loop |
 | 72 | Rev 3 | KVM resistors in one column numbered by channel (R1 R2 R4 power, R5 R6 R7 reset), LEDs in their own column | `H` | Brings back the third mounting hole; LED sense crosses on the back |
 | 73 | Rev 3 | Optos re-spaced to 5.82 mm and packed between the USB data lines and the third hole so the column rows meet the opto pins | `H<-AI` | R5 and R7/D4 cannot land on opto pins; done by a Fable 5.2 pass |
+| 74 | Rev 3 | JLCPCB and PCBWay assembly files generated from the board (pad-centre positions, KiCad rotations) | `AI->H` |  |
+| 75 | Rev 3 | Dual-fit switch footprint: G-Switch MK-12C02-G015 (1 A, fab-placeable) or the owner-sourced switch; paste sized for a home stencil | `H<-AI` | The owner-sourced switch is likely rated about 50 mA |
+| 76 | Rev 3 | Keep D2 in series with JP1 for now; a KVM-side D2 needs a 3.3 V wire J1 does not carry | `H` | Removing D2 discussed, not decided |
 
 ## Open, not yet decided
 
@@ -107,6 +110,7 @@ Reading the chart: **scope and publication were set by the human; the AI's share
 | Target-side SMD buttons for power and reset, usable without the KVM | Human tabled for later |
 | Through-hole pads in parallel with J2 so the case front-panel leads still work | Human raised; not decided |
 | Check the real standoff clears R6 at the third hole (about 0.06 mm margin) | Open |
+| D2 in series with the sense opto fails on 3.3 V PLED sources (needs JP1 bridged); remove D2 or keep | Human deferred |
 
 ## How this record was made
 

@@ -9,8 +9,8 @@ Positions are the centre of each part's pads (KiCad's PicoBlade origins sit on p
 assemblers place by body centre), in mm from the board's lower-left corner, Y up, which is the
 same frame as fab/atx-opto-top-pos.csv. Rotations are KiCad's; check them in the fab's preview.
 
-Not placed by the fab: SW1 (owner-sourced slide switch, hand-solder it), JP1 (solder jumper, left
-open), H1-H3 (holes).
+Not placed by the fab: JP1 (solder jumper, left open) and H1-H3 (holes). SW1 is the G-Switch
+MK-12C02-G015 (1 A); the dual-fit footprint also takes the owner-sourced switch for home builds.
 """
 import csv
 import os
@@ -23,8 +23,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "fab", "assembly")
 
-DNP = {"SW1": "owner-sourced slide switch: hand-solder after assembly",
-       "JP1": "solder jumper: leave open (bridge by hand for 3.3 V PLED sources)"}
+DNP = {"JP1": "solder jumper: leave open (bridge by hand for 3.3 V PLED sources)"}
+# Parts placed by their footprint origin (the body centre) instead of the pad centre: the switch's
+# pads are all on one side of its body, so their centre is not where the part sits.
+BY_ORIGIN = {"SW1"}
 
 # value/footprint key -> part data.  LCSC numbers checked on jlcpcb.com / lcsc.com, Dec 2026.
 PARTS = {
@@ -52,6 +54,8 @@ PARTS = {
                       pkg="SMD + 4 shell tabs"),
     "PB4": dict(desc="PicoBlade header 1x4, 1.25 mm, right angle SMD", mfr="Molex",
                 mpn="53261-0471", lcsc="C696092", pkg="SMD, 1.25 mm"),
+    "V SWITCH": dict(desc="Slide switch SPDT, right angle SMD, 1 A at 6 V (dual-fit footprint)",
+                     mfr="G-Switch", mpn="MK-12C02-G015", lcsc="C2911519", pkg="SMD, 6.6 x 2.7 mm"),
     "PB6": dict(desc="PicoBlade header 1x6, 1.25 mm, right angle SMD", mfr="Molex",
                 mpn="53261-0671", lcsc="C17393620", pkg="SMD, 1.25 mm"),
 }
@@ -92,6 +96,8 @@ def main(pcb):
             ys += [pcbnew.ToMM(pb.GetTop()), pcbnew.ToMM(pb.GetBottom())]
         x = (min(xs) + max(xs)) / 2 - ox
         y = oy - (min(ys) + max(ys)) / 2
+        if ref in BY_ORIGIN:
+            x, y = pcbnew.ToMM(fp.GetPosition().x) - ox, oy - pcbnew.ToMM(fp.GetPosition().y)
         rot = fp.GetOrientationDegrees() % 360
         rows.append(dict(ref=ref, k=k, x=x, y=y, rot=rot,
                          fpn=str(fp.GetFPID().GetLibItemName()), smt=not any(
@@ -110,7 +116,7 @@ def main(pcb):
             cw.writerows(data)
 
     w("jlcpcb-bom.csv", ["Comment", "Designator", "Footprint", "LCSC Part #"],
-      [[PARTS[k]["mpn"] if k in ("PC817S", "CH213K", "USB-C 16P", "PB4", "PB6") else
+      [[PARTS[k]["mpn"] if k in ("PC817S", "CH213K", "USB-C 16P", "PB4", "PB6", "V SWITCH") else
         f"{k} {PARTS[k]['pkg']}" if k[0].isdigit() else f"LED {k}",
         ",".join(r["ref"] for r in g), g[0]["fpn"], PARTS[k]["lcsc"]] for k, g in groups.items()])
     cpl = [[r["ref"], f"{r['x']:.4f}mm", f"{r['y']:.4f}mm", "Top", f"{r['rot']:.1f}"] for r in rows]
