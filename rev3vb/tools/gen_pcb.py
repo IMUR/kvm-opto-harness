@@ -83,7 +83,7 @@ LIB = {
     "J4P": ("Connector_Molex", "Molex_PicoBlade_53261-0471_1x04-1MP_P1.25mm_Horizontal"),
     "J6P": ("Connector_Molex", "Molex_PicoBlade_53261-0671_1x06-1MP_P1.25mm_Horizontal"),
     "USBC": ("Connector_USB", "USB_C_Receptacle_HRO_TYPE-C-31-M-12"),
-    "SW": ("atx-opto", "SW_Slide_SPDT_SMD_RA_8.1x2.7"),
+    "SW": ("atx-opto", "SW_Slide_SPDT_SMD_RA_DualFit"),
     "R0603": ("Resistor_SMD", "R_0603_1608Metric"),
     "H": ("MountingHole", "MountingHole_2.7mm_M2.5"),
 }
@@ -128,7 +128,7 @@ place("J4P", "J3", "KVM USB", 2.6, 9.0, 270)           # the pair is centred on 
 place("J4P", "J1", "KVM", 2.6, 21.0, 270)              # pins at x 5.0: PWR 19.125, GND 20.375, LED 21.625, RST 22.875
 place("USBC", "J4", "USB-C 16P", 41.35, 5.6, 90)       # target edge, top; opening flush with the edge
 place("J6P", "J2", "MOBO", 41.8, 18.17, 90)            # target edge under the USB-C; pins y 15.045 (6) .. 21.295 (1)
-place("SW", "SW1", "V SWITCH", 23.0, 2.26, 180)        # actuator over the top edge; pad 1 x 25.3, pad 2 (common) x 22.23
+place("SW", "SW1", "V SWITCH", 23.0, 2.26, 180)        # actuator over the top edge; pad 1 x 25.25, pad 2 (common) x 22.25; dual fit: owner switch or G-Switch MK-12C02-G015
 for i, (hx, hy) in enumerate(HOLES):
     h = place("H", f"H{i+1}", "M2.5", hx, hy)
     h.Reference().SetVisible(False)
@@ -247,9 +247,11 @@ route("/USB_D+", ("J4", "A6"), (32.6, 5.85), (32.6 - (9.625 - 5.85), 9.625), ("J
 
 # ---- V lane: J4 VBUS -> F1 -> SW1 -> U6 ideal diode -> J3 (P4 5 V)
 YV = 7.125 - 0.95                                       # V_SW row
-route("/USB_V_F", ("SW1", 1), (25.5, 3.9), (25.5, 1.75), ("F1", 1))   # level run: F1 sits on this row
-route("/USB_V_SW", ("SW1", 2), (22.23, YV), ("U6", 3))  # straight down from the switch, then left ...
-route("/USB_V_SW", (22.23, YV), ("R8", 1))              # ... and right
+# level run at YF: clears the dual-fit switch's tab pad below it and enters F1 pad 1 above its centre
+YF = 2.2
+route("/USB_V_F", (25.5, 3.9), (25.5, YF), (padpos("F1", 1)[0], YF))
+route("/USB_V_SW", ("SW1", 2), (22.25, YV), ("U6", 3))  # straight down from the switch, then left ...
+route("/USB_V_SW", (22.25, YV), ("R8", 1))              # ... and right
 route("/USB_V_LED", ("D1", 2), ("R8", 2))               # straight down
 route("/USB_V_KVM", ("U6", 2), ("J3", 1))               # one straight run to the P4
 route(UG, ("U6", 1), (16.0, YV - 0.95)); via(UG, 16.0, YV - 0.95)

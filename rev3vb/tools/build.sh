@@ -15,5 +15,6 @@ kicad-cli pcb export drill -o fab/ --format excellon --drill-origin absolute \
   --excellon-zeros-format decimal --excellon-units mm --excellon-separate-th \
   --generate-map --map-format pdf atx-opto.kicad_pcb >/dev/null
 kicad-cli pcb export pos -o fab/atx-opto-top-pos.csv --side front --format csv --units mm --smd-only --use-drill-file-origin atx-opto.kicad_pcb >/dev/null
+python3 tools/assembly.py
 kicad-cli sch export pdf -o docs/atx-opto-schematic.pdf atx-opto.kicad_sch >/dev/null
 ./tools/render.sh

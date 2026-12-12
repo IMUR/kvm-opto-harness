@@ -4,3 +4,4 @@ Fit the reset channel by default,Human fits it in practice; rev 3 VB fits it by 
 "Target-side SMD buttons for power and reset, usable without the KVM",Human tabled for later
 Through-hole pads in parallel with J2 so the case front-panel leads still work,Human raised; not decided
 Check the real standoff clears R6 at the third hole (about 0.06 mm margin),Open
+D2 in series with the sense opto fails on 3.3 V PLED sources (needs JP1 bridged); remove D2 or keep,Human deferred

@@ -2011,7 +2011,7 @@
     (property "Value" "V SWITCH" (at 193.04 153.82 0)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "atx-opto:SW_Slide_SPDT_SMD_RA_8.1x2.7" (at 193.04 147.32 0)
+    (property "Footprint" "atx-opto:SW_Slide_SPDT_SMD_RA_DualFit" (at 193.04 147.32 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "~" (at 193.04 147.32 0)
