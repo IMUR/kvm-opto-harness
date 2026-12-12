@@ -223,17 +223,16 @@ route(UG, ("D1", 1), (32.25, 3.85), ("R10", 2)); via(UG, 32.25, 3.85, 0.6, 0.3)
 route("/USB_CC1", ("J4", "A5"), (35.2, 6.85), ("R9", 1), width=DW)
 route(UG, ("R9", 2), (33.375, 8.45)); via(UG, 33.375, 8.45)
 # D+: B6 and A6 joined by a short loop in front of the pad row (under the receptacle)
-# D+: B6 and A6 joined by a racetrack loop behind the pad row (under the receptacle)
-route("/USB_D+", ("J4", "B6"), (39.0, 4.85), (39.5, 4.35), (40.7, 4.35), (41.2, 4.85),
-      (41.2, 5.85), (40.7, 6.35), (39.5, 6.35), (39.0, 5.85), ("J4", "A6"), width=DW)
-# D-: B7 and A7 each run back to a via inside the D+ loop, one column; a short back-copper hop joins them
-route("/USB_D-", ("J4", "B7"), (38.25, 6.35), (39.0, 7.1), (40.0, 7.1), width=DW); via("/USB_D-", 40.0, 7.1, **SV)
-route("/USB_D-", ("J4", "A7"), (40.0, 5.35), width=DW); via("/USB_D-", 40.0, 5.35, **SV)
-route("/USB_D-", (40.0, 7.1), (40.0, 5.35), layer=B, width=DW)
+route("/USB_D+", ("J4", "B6"), (38.5, 4.85), (38.5, 5.85), ("J4", "A6"), width=DW)
+# D-: B7 drops to the back copper in front of the pads and rejoins A7's line behind them
+route("/USB_D-", ("J4", "B7"), (38.75, 6.35), width=DW); via("/USB_D-", 38.75, 6.35, **SV)
+route("/USB_D-", (38.75, 6.35), (38.0, 5.6), (35.95, 5.6), (35.2, 4.85), layer=B, width=DW)
+via("/USB_D-", 35.2, 4.85, **SV)
 # corridor to J3: straight runs level with J3's D- and D+ pins (one bend each)
-# D- runs straight off A7, parallel to D+
+# D- runs straight off A7, parallel to D+; the B7 via tees in from just below the line
 YA7 = 5.35
 route("/USB_D-", ("J4", "A7"), (32.3, YA7), (32.3 - (8.375 - YA7), 8.375), ("J3", 2), width=DW)
+route("/USB_D-", (35.2, YA7), (35.2, 4.85), width=DW)
 route("/USB_D+", ("J4", "A6"), (32.6, 5.85), (32.6 - (9.625 - 5.85), 9.625), ("J3", 3), width=DW)
 
 # ---- V lane: J4 VBUS -> F1 -> SW1 -> U6 ideal diode -> J3 (P4 5 V)
