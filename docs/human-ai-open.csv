@@ -1,3 +1,6 @@
 item,status
 Swap J2's LED pair order to remove the one 90-degree jog,AI proposed; human has not decided
 Fit the reset channel by default,Human fits it in practice; rev 3 VB fits it by default
+"Target-side SMD buttons for power and reset, usable without the KVM",Human tabled for later
+Through-hole pads in parallel with J2 so the case front-panel leads still work,Human raised; not decided
+Check the real standoff clears R6 at the third hole (about 0.06 mm margin),Open

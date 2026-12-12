@@ -18,7 +18,7 @@ The HDMI-to-CSI adapter's hole pattern sits 3.5 mm from one edge and 11.5 mm fro
 | Indicators | none | D1 VBUS (red), D2 target on (green), D3 PWR sent, D4 RST sent (yellow) |
 | USB V lane | J3 to SW1 to J4 | USB-C to F1 PTC 0.5 A to SW1 to U6 CH213K ideal diode to J3 |
 | Holes | 3, mirrored against the adapter | 3 on the adapter's pattern (the one under the USB-C is dropped) |
-| Opto pitch | 5.7 / 6.755 mm | even 5.7 mm |
+| Opto pitch | 5.7 / 6.755 mm | even 5.82 mm, packed between the USB data lines and the third hole |
 | Grounds | P4 GND pour (back) | P4 GND pour (back, KVM side) plus a separate USB_GND pour under the USB lane |
 
 The ESD clamp from the first rev 3 VB pass (USBLC6) was dropped: with the USB-C on board there was no room for it next to the connector without going below 0603.
@@ -47,6 +47,8 @@ The ESD clamp from the first rev 3 VB pass (USBLC6) was dropped: with the USB-C 
 - **CH213K** pinout (1 GND, 2 VOUT, 3 VIN) is from the WCH datasheet. Confirm stock and the marking orientation.
 - **D2 brightness** in series with the opto at motherboard PLED currents needs a bench test (ASUS and Pi).
 - **LED visibility** when stacked under the HDMI-to-CSI board has not been checked.
+- **Third-hole standoff:** R6 sits about 0.06 mm inside a 2.95 mm radius around H3. Check the real standoff or screw head before ordering.
+- **D+ clearance:** U1 pin 1 is 0.285 mm from the D+ track (rule 0.25).
 - **Silk** text is 0.8 mm, at the fab minimum. J1's labels are single letters (P G L R); the legend is on the back.
 
 ## Files

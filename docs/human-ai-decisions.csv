@@ -65,3 +65,10 @@ Rev 3,"D2 in series with the sense opto, with solder jumper JP1 to bypass it for
 Rev 3,Even 5.7 mm opto pitch (RST- takes one 45-degree jog),AI->H,
 Rev 3,Turn the layout 180 degrees inside the outline so the holes match the adapter,H<-AI,Human chose this over moving the holes
 Rev 3,"Go full SMD on VB: SMD slide switch, on-board 16-pin USB-C, SMD PicoBlades",H,In progress
+Rev 3,Hole pattern 3.5 mm from the target-side edge relative to the circuit (the 180-degree turn had defeated the purpose),H,
+Rev 3,"KVM and USB PicoBlades side by side, centred on the KVM edge",H,
+Rev 3,16-pin USB-C only; the 6-pin parts on hand are power-only,AI->H,
+Rev 3,"Voice layout review: one bend per lane, U-shaped power chain, ground vias in a column, straight USB data lines",H,"Terms: kink = unneeded bend, bend = 45-degree turn, jog = sideways offset"
+Rev 3,D- crossover stays a tee via below the line; a D+ loop behind the USB-C pads was tried and rejected,H<-AI,Human preferred the tee to the loop
+Rev 3,"KVM resistors in one column numbered by channel (R1 R2 R4 power, R5 R6 R7 reset), LEDs in their own column",H,Brings back the third mounting hole; LED sense crosses on the back
+Rev 3,Optos re-spaced to 5.82 mm and packed between the USB data lines and the third hole so the column rows meet the opto pins,H<-AI,R5 and R7/D4 cannot land on opto pins; done by a Fable 5.2 pass
