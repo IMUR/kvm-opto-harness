@@ -29,10 +29,13 @@ TRK = 0.4
 # The two holes nearest the KVM edge are dropped: the PicoBlades and the USB-C need those corners.
 HOLES = [(11.5, 3.5), (41.5, 26.5), (11.5, 26.5)]   # third hole back: the resistors stack below it
 XU = 21.63                      # opto centre column (same barrier line as rev 2)
-DY = 1.355                      # KVM-side parts, relative to the first rev 3 VB pass
-YR4 = 22.285                    # reset drive row (R4)
-C2 = 19.125 - 1.27 + 2.0        # optos sit 2 mm further from the USB lane, to free room there
-C1, C3 = C2 - 5.7, C2 + 5.7     # even 5.7 mm pitch
+# Opto distribution.  The KVM column rows are the opto pin rows, so the optos are packed between
+# the two hard limits: U1 pin 1 as close to the USB D+ line as clearance allows (pad edge 0.285 mm
+# from the track), U3 pin 1 as high as a resistor still clears the third mounting hole (22.6 max).
+PITCH = 5.82                    # opto pitch; a third of it (1.94) is the row pitch between U2 and U3
+Y11 = 10.9                      # U1 pin 1 row
+C1 = Y11 + 1.27
+C2, C3 = C1 + PITCH, C1 + 2 * PITCH
 
 
 # Rev 3: the whole layout is turned 180 degrees inside the outline, so the hole pattern lands
@@ -138,21 +141,25 @@ place("U", "U3", "PC817S", XU, C3, 0)
 
 # KVM side, two columns.  Resistor column (x 9.9): all six KVM resistors, numbered by channel
 # (R1 R2 R4 power, R5 R6 R7 reset), stacked under the third mounting hole.  LED column (x 13.3): D3, D4.
-# Ground vias at x 15.3 beside the opto pads.
+# Ground vias in one column at x 15.3 beside the opto pads.  Every row is an opto pin row, except the
+# two rows that split the U2 pin 3 .. U3 pin 1 gap in thirds (U3 pin 2 is above the hole limit).
 KX = 13.3
 GX = 15.3
 RX = 9.9
-RP = 1.94                                              # resistor pitch (0805 courtyards just clear)
 YR1 = C1 - 1.27                                        # U1 pin 1 row
-YR2, YR4, YR5, YR7, YR6 = (YR1 + RP * k for k in (1, 2, 3, 4, 5))
+YR2 = C1 + 1.27                                        # U1 pin 2 row (ground)
+YR4 = C2 - 1.27                                        # U2 pin 3 row (ground)
+YR6 = C3 - 1.27                                        # U3 pin 1 row
+RP = (YR6 - YR4) / 3                                   # 1.94: 0805 courtyards just clear
+YR5, YR7 = YR4 + RP, YR4 + 2 * RP
 place("R", "R1", "390", RX, YR1, 0)                   # PWR series, straight to U1 pin 1
-place("R", "R2", "10k", RX, YR2, 0)                   # PWR boot guard, own ground via
+place("R", "R2", "10k", RX, YR2, 0)                   # PWR boot guard, shares U1 pin 2's ground via
 place("R", "R4", "1k", RX, YR4, 0)                    # D3 drive
-place("LED", "D3", "yellow", KX, YR4, 180)            # anode toward R4
+place("LED", "D3", "yellow", KX, YR4, 180)            # anode toward R4, cathode shares U2 pin 3's ground via
 place("R", "R5", "10k", RX, YR5, 0)                   # RST boot guard, own ground via
 place("R", "R7", "1k", RX, YR7, 0)                    # D4 drive
 place("LED", "D4", "yellow", KX, YR7, 180)            # anode toward R7
-place("R", "R6", "390", RX, YR6, 0)                   # RST series: top of the stack, one bend up to U3 pin 1
+place("R", "R6", "390", RX, YR6, 0)                   # RST series, straight to U3 pin 1
 
 # target side: R3 / D2 on the PLED+ line, JP1 under D2
 place("R", "R3", "390", 36.4, 17.545, 180)             # pin 1 toward J2
@@ -249,44 +256,43 @@ route("/USB_V_KVM", ("U6", 2), ("J3", 1))               # one straight run to th
 route(UG, ("U6", 1), (16.0, YV - 0.95)); via(UG, 16.0, YV - 0.95)
 route(UG, ("J3", 4), (6.6, 10.6)); via(UG, 6.6, 10.6)
 
-# ---- power channel (KVM side): J1 PWR -> bus down the resistor column's J1 side -> R4, R2, R1
-route("/PWR_DRV", ("J1", 1), (7.0, 19.125), (7.0, YR4 + 1.0), (8.0, YR4), ("R4", 1))
+# ---- power channel (KVM side): J1 PWR -> one bend into R4 -> down the pad column to R2, R1
+route("/PWR_DRV", ("J1", 1), (8.9875 - (19.125 - YR4), 19.125), ("R4", 1))
 route("/PWR_DRV", ("R4", 1), ("R2", 1), ("R1", 1))
 route("/PWR_A", ("R1", 2), ("U1", 1))
-route(G, ("R2", 2), (12.3, YR2)); via(G, 12.3, YR2)
-route(G, ("U1", 2), (GX, C1 + 1.27)); via(G, GX, C1 + 1.27)
+route(G, ("R2", 2), (GX, YR2), ("U1", 2)); via(G, GX, YR2)          # one run, one shared via
 route("/PWR_LED", ("R4", 2), ("D3", 2))
-route(G, ("D3", 1), (GX, YR4)); via(G, GX, YR4)
-route(G, ("U2", 3), (GX, C2 - 1.27)); via(G, GX, C2 - 1.27)
+route(G, ("D3", 1), (GX, YR4), ("U2", 3)); via(G, GX, YR4)          # one run, one shared via
 route(G, ("J1", 2), (3.4, 20.375)); via(G, 3.4, 20.375)
 
-# ---- LED sense (KVM side): crosses the resistor column on the back copper
+# ---- LED sense (KVM side): crosses the resistor column on the back copper, one bend there
 LS = dict(d=0.6, drill=0.3)
+YLS = C2 + 1.27                                         # U2 pin 4 row
 route("/LED_SENSE", ("J1", 3), (7.6, 21.625)); via("/LED_SENSE", 7.6, 21.625, **LS)
-route("/LED_SENSE", (7.6, 21.625), (GX, 21.625), layer=B)
-via("/LED_SENSE", GX, 21.625, **LS); route("/LED_SENSE", (GX, 21.625), ("U2", 4))
+route("/LED_SENSE", (7.6, 21.625), (GX - (21.625 - YLS), 21.625), (GX, YLS), layer=B)
+via("/LED_SENSE", GX, YLS, **LS); route("/LED_SENSE", (GX, YLS), ("U2", 4))
 
-# ---- reset channel (KVM side): J1 RST -> bus -> R6, R7, R5
-route("/RST_DRV", ("J1", 4), (6.4, 22.875), (6.4 + (22.875 - YR6), YR6), ("R6", 1))
-route("/RST_DRV", ("R6", 1), ("R7", 1), ("R5", 1))
-route("/RST_A", ("R6", 2), (15.0, YR6), (15.0 + (24.285 - YR6), 24.285), ("U3", 1))
-route(G, ("R5", 2), (12.3, YR5)); via(G, 12.3, YR5)
+# ---- reset channel (KVM side): J1 RST straight into R6's pad -> down the pad column to R7, R5
+route("/RST_DRV", ("J1", 4), (8.9875, 22.875))          # lands inside R6 pad 1 (pad spans y 21.84 .. 23.24)
+route("/RST_DRV", (8.9875, 22.875), ("R6", 1), ("R7", 1), ("R5", 1))
+route("/RST_A", ("R6", 2), ("U3", 1))
+route(G, ("R5", 2), (12.1, YR5)); via(G, 12.1, YR5)
 route(G, ("U3", 2), (GX, C3 + 1.27)); via(G, GX, C3 + 1.27)
 route("/RST_LED", ("R7", 2), ("D4", 2))
-route(G, ("D4", 1), (15.2, YR7)); via(G, 15.2, YR7, 0.6, 0.3)
+route(G, ("D4", 1), (GX, YR7)); via(G, GX, YR7)
 
 # ---- target side: lanes to J2 (pins 6..1 = PWR+, PWR-, PLED+, PLED-, RST+, RST-)
-# each lane: one 45-degree bend
-route("/PWR_SW+", ("U1", 4), (26.395 + 15.045 - (C1 - 1.27), 15.045), ("J2", 6))
-route("/PWR_SW-", ("U1", 3), (26.395 + 16.295 - (C1 + 1.27), 16.295), ("J2", 5))
-XB = 30.2                                               # RST bends start here, clear of JP1 / D2
+# all four switch lanes leave the optos level and bend at one x, past JP1 / D2 and the TGT label
+XB = 32.5
+route("/PWR_SW+", ("U1", 4), (XB, C1 - 1.27), (XB + 15.045 - (C1 - 1.27), 15.045), ("J2", 6))
+route("/PWR_SW-", ("U1", 3), (XB, C1 + 1.27), (XB + 16.295 - (C1 + 1.27), 16.295), ("J2", 5))
 route("/RST_SW+", ("U3", 4), (XB, C3 - 1.27), (XB + (C3 - 1.27) - 20.045, 20.045), ("J2", 2))
 route("/RST_SW-", ("U3", 3), (XB, C3 + 1.27), (XB + (C3 + 1.27) - 21.295, 21.295), ("J2", 1))
 route("/PLED+", ("J2", 4), ("R3", 1))
 route("/PLED_R", ("R3", 2), ("D2", 2))
 route("/PLED_R", ("JP1", 2), (33.725, 18.0))
 route("/PLED_A", ("JP1", 1), (32.075, 18.0))
-route("/PLED_A", ("U2", 1), (27.5, C2 + 1.27), (27.5 + (C2 + 1.27) - 17.6625, 17.6625), ("D2", 1))
+route("/PLED_A", ("U2", 1), (27.5, C2 + 1.27), (27.5 + (C2 + 1.27) - 17.545, 17.545), ("D2", 1))
 # PLED- crosses the PLED+ chain on the back copper
 route("/PLED-", ("U2", 2), (28.3, C2 - 1.27)); via("/PLED-", 28.3, C2 - 1.27)
 route("/PLED-", (28.3, C2 - 1.27), (28.3 + 18.795 - (C2 - 1.27), 18.795), (38.2, 18.795), layer=B)
@@ -374,8 +380,8 @@ for nm, y in (("P", 19.125), ("G", 20.375), ("L", 21.625), ("R", 22.875)):
 text("USB", 6.2, 11.8, S, ST)                # J3
 text("ON", 26.0, 7.4, S, ST)                 # SW1 slides toward pad 1 for ON
 text("VBUS", 28.6, 7.6, S, ST)               # D1: target is powering the KVM
-text("PWR", KX + 0.5, YR4 - 1.65, S, ST)            # D3: power command sent
-text("RST", KX, YR7 + 1.65, S, ST)            # D4: reset command sent
+text("PWR", KX, YR4 - 1.65, S, ST)            # D3: power command sent
+text("RST", KX + 0.5, YR7 - 1.65, S, ST)            # D4: reset command sent
 text("TGT", 32.9, 15.95, S, ST)               # D2: target is on
 text("BYP", 35.6, 19.25, S, ST)
 text("KVM", 15.5, 28.6, 0.8, 0.13)
