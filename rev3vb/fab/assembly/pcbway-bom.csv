@@ -1,0 +1,17 @@
+Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Footprint,Type,Your Instructions / Notes
+1,D1,1,NationStar,NCD0805R1,LED red 0805,0805,SMD,LCSC C84256 as a cross-reference
+2,D2,1,Hubei KENTO,KT-0805G,LED green 0805,0805,SMD,LCSC C2297 as a cross-reference
+3,"D3,D4",2,Hubei KENTO,KT-0805Y,LED yellow 0805,0805,SMD,LCSC C2296 as a cross-reference
+4,F1,1,Littelfuse,1206L050YR,"PTC resettable fuse, 0.5 A hold, 6 V, 1206",1206,SMD,LCSC C163512 as a cross-reference
+5,"J1,J3",2,Molex,53261-0471,"PicoBlade header 1x4, 1.25 mm, right angle SMD","SMD, 1.25 mm",SMD,LCSC C696092 as a cross-reference
+6,J2,1,Molex,53261-0671,"PicoBlade header 1x6, 1.25 mm, right angle SMD","SMD, 1.25 mm",SMD,LCSC C17393620 as a cross-reference
+7,J4,1,Korean Hroparts (HRO),TYPE-C-31-M-12,"USB-C receptacle 16-pin, SMD with through-hole shell tabs",SMD + 4 shell tabs,SMD + THT,LCSC C165948 as a cross-reference
+8,"R1,R3,R6",3,UNI-ROYAL,0805W8F3900T5E,Resistor 390 ohm 1% 0805,0805,SMD,LCSC C17655 as a cross-reference
+9,"R2,R5",2,UNI-ROYAL,0805W8F1002T5E,Resistor 10 kohm 1% 0805,0805,SMD,LCSC C17414 as a cross-reference
+10,"R4,R7",2,UNI-ROYAL,0805W8F1001T5E,Resistor 1 kohm 1% 0805,0805,SMD,LCSC C17513 as a cross-reference
+11,R8,1,UNI-ROYAL,0805W8F2201T5E,Resistor 2.2 kohm 1% 0805,0805,SMD,LCSC C17520 as a cross-reference
+12,"R9,R10",2,UNI-ROYAL,0603WAF5101T5E,Resistor 5.1 kohm 1% 0603 (USB-C CC pull-down),0603,SMD,LCSC C23186 as a cross-reference
+13,"U1,U2,U3",3,Everlight,EL817S1(C)(TU)-F,"Optocoupler, phototransistor, 5 kV, SMD-4 gull-wing",SMD-4 (gull-wing),SMD,LCSC C106900 as a cross-reference
+14,U6,1,WCH,CH213K,"Ideal diode 5 V 0.5 A (pin 1 GND, 2 VOUT, 3 VIN)",SOT-23-3,SMD,LCSC C5456874 as a cross-reference
+15,JP1,1,,,solder jumper: leave open (bridge by hand for 3.3 V PLED sources),,DNP,Do not place
+16,SW1,1,,,owner-sourced slide switch: hand-solder after assembly,,DNP,Do not place

@@ -54,3 +54,5 @@ The ESD clamp from the first rev 3 VB pass (USBLC6) was dropped: with the USB-C 
 ## Files
 
 `tools/build.sh` regenerates everything: schematic, netlist check, board, DRC, Gerbers (including F.Paste for the stencil), drill files, the top-side placement file and the renders.
+
+For fab assembly (JLCPCB or PCBWay), `fab/assembly/` has each fab's BOM and placement file; see [its README](fab/assembly/README.md). SW1 and JP1 are left for hand soldering.
