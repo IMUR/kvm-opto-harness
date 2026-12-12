@@ -27,7 +27,7 @@ RC = 3.0
 TRK = 0.4
 # HC100F hole pattern mirrored against the circuit (3.5 mm in from the target-side edge).
 # The two holes nearest the KVM edge are dropped: the PicoBlades and the USB-C need those corners.
-HOLES = [(11.5, 3.5), (41.5, 26.5)]   # the third hole gave way to the KVM-side parts column
+HOLES = [(11.5, 3.5), (41.5, 26.5), (11.5, 26.5)]   # third hole back: the resistors stack below it
 XU = 21.63                      # opto centre column (same barrier line as rev 2)
 DY = 1.355                      # KVM-side parts, relative to the first rev 3 VB pass
 YR4 = 22.285                    # reset drive row (R4)
@@ -136,19 +136,23 @@ place("U", "U1", "PC817S", XU, C1, 0)
 place("U", "U2", "PC817S", XU, C2, 180)                # LED on the target side
 place("U", "U3", "PC817S", XU, C3, 0)
 
-# KVM side: one column (x 13.3) of horizontal parts, each on the row of the opto pin it serves.
-# Left pads face J1, right pads face the optos; ground vias form a column at x 15.3.
+# KVM side, two columns.  Resistor column (x 9.9): all six KVM resistors, numbered by channel
+# (R1 R2 R4 power, R5 R6 R7 reset), stacked under the third mounting hole.  LED column (x 13.3): D3, D4.
+# Ground vias at x 15.3 beside the opto pads.
 KX = 13.3
 GX = 15.3
-place("R", "R1", "390", KX, C1 - 1.27, 0)             # PWR_A row (U1 pin 1)
-place("R", "R2", "10k", KX, C1 + 1.27, 0)             # GND row (U1 pin 2); boot guard
-place("LED", "D3", "yellow", KX, C2 - 1.27, 180)      # GND row (U2 pin 3); anode left toward R6
-place("R", "R6", "1k", 9.9, C2 - 1.27, 0)
-place("R", "R4", "390", KX, C3 - 1.27, 0)             # RST_A row (U3 pin 1)
-place("R", "R5", "10k", KX, C3 + 1.27, 0)             # GND row (U3 pin 2); boot guard
-YD4 = C3 - 1.27 - 1.925                               # D4 row: between R4 and the LED-sense lane
-place("R", "R7", "1k", 9.9, C3 - 1.27 - 0.9125, 90)  # R6's column; pin 1 on the RST row, pin 2 down to D4's row
-place("LED", "D4", "yellow", KX, YD4, 180)            # in the main column; anode toward R7
+RX = 9.9
+RP = 1.94                                              # resistor pitch (0805 courtyards just clear)
+YR1 = C1 - 1.27                                        # U1 pin 1 row
+YR2, YR4, YR5, YR7, YR6 = (YR1 + RP * k for k in (1, 2, 3, 4, 5))
+place("R", "R1", "390", RX, YR1, 0)                   # PWR series, straight to U1 pin 1
+place("R", "R2", "10k", RX, YR2, 0)                   # PWR boot guard, own ground via
+place("R", "R4", "1k", RX, YR4, 0)                    # D3 drive
+place("LED", "D3", "yellow", KX, YR4, 180)            # anode toward R4
+place("R", "R5", "10k", RX, YR5, 0)                   # RST boot guard, own ground via
+place("R", "R7", "1k", RX, YR7, 0)                    # D4 drive
+place("LED", "D4", "yellow", KX, YR7, 180)            # anode toward R7
+place("R", "R6", "390", RX, YR6, 0)                   # RST series: top of the stack, one bend up to U3 pin 1
 
 # target side: R3 / D2 on the PLED+ line, JP1 under D2
 place("R", "R3", "390", 36.4, 17.545, 180)             # pin 1 toward J2
@@ -245,27 +249,31 @@ route("/USB_V_KVM", ("U6", 2), ("J3", 1))               # one straight run to th
 route(UG, ("U6", 1), (16.0, YV - 0.95)); via(UG, 16.0, YV - 0.95)
 route(UG, ("J3", 4), (6.6, 10.6)); via(UG, 6.6, 10.6)
 
-# ---- power-button channel (KVM side): J1 PWR -> R6 -> R2 -> R1 -> U1, a U-shaped run
-route("/PWR_DRV", ("J1", 1), (8.4475, 19.125), ("R6", 1))
-route("/PWR_DRV", ("R6", 1), (8.9875, C1 + 1.27 + 0.575), (9.5625, C1 + 1.27), ("R2", 1))
-route("/PWR_DRV", ("R2", 1), ("R1", 1))
+# ---- power channel (KVM side): J1 PWR -> bus down the resistor column's J1 side -> R4, R2, R1
+route("/PWR_DRV", ("J1", 1), (7.0, 19.125), (7.0, YR4 + 1.0), (8.0, YR4), ("R4", 1))
+route("/PWR_DRV", ("R4", 1), ("R2", 1), ("R1", 1))
 route("/PWR_A", ("R1", 2), ("U1", 1))
-route(G, ("R2", 2), (GX, C1 + 1.27), ("U1", 2)); via(G, GX, C1 + 1.27)
-route("/PWR_LED", ("R6", 2), ("D3", 2))
-route(G, ("D3", 1), (GX, C2 - 1.27), ("U2", 3)); via(G, GX, C2 - 1.27)
+route(G, ("R2", 2), (12.3, YR2)); via(G, 12.3, YR2)
+route(G, ("U1", 2), (GX, C1 + 1.27)); via(G, GX, C1 + 1.27)
+route("/PWR_LED", ("R4", 2), ("D3", 2))
+route(G, ("D3", 1), (GX, YR4)); via(G, GX, YR4)
+route(G, ("U2", 3), (GX, C2 - 1.27)); via(G, GX, C2 - 1.27)
 route(G, ("J1", 2), (3.4, 20.375)); via(G, 3.4, 20.375)
 
-# ---- LED sense (KVM side)
-route("/LED_SENSE", ("J1", 3), (5.9, 21.625), (6.4, C2 + 1.27), ("U2", 4))
+# ---- LED sense (KVM side): crosses the resistor column on the back copper
+LS = dict(d=0.6, drill=0.3)
+route("/LED_SENSE", ("J1", 3), (7.6, 21.625)); via("/LED_SENSE", 7.6, 21.625, **LS)
+route("/LED_SENSE", (7.6, 21.625), (GX, 21.625), layer=B)
+via("/LED_SENSE", GX, 21.625, **LS); route("/LED_SENSE", (GX, 21.625), ("U2", 4))
 
-# ---- reset channel (KVM side): J1 RST -> R4 -> U3, R5 boot guard straight above R4
-yr = C3 - 1.27
-route("/RST_DRV", ("J1", 4), (6.4, 22.875), (6.4 + (yr - 22.875), yr), ("R7", 1), ("R4", 1))
-route("/RST_DRV", ("R4", 1), ("R5", 1))
-route("/RST_A", ("R4", 2), ("U3", 1))
-route(G, ("R5", 2), (GX, C3 + 1.27), ("U3", 2)); via(G, GX, C3 + 1.27)
-route("/RST_LED", (9.9, YD4), ("D4", 2))   # R7 pin 2 pad spans this row
-route(G, ("D4", 1), (GX, YD4)); via(G, GX, YD4)
+# ---- reset channel (KVM side): J1 RST -> bus -> R6, R7, R5
+route("/RST_DRV", ("J1", 4), (6.4, 22.875), (6.4 + (22.875 - YR6), YR6), ("R6", 1))
+route("/RST_DRV", ("R6", 1), ("R7", 1), ("R5", 1))
+route("/RST_A", ("R6", 2), (15.0, YR6), (15.0 + (24.285 - YR6), 24.285), ("U3", 1))
+route(G, ("R5", 2), (12.3, YR5)); via(G, 12.3, YR5)
+route(G, ("U3", 2), (GX, C3 + 1.27)); via(G, GX, C3 + 1.27)
+route("/RST_LED", ("R7", 2), ("D4", 2))
+route(G, ("D4", 1), (15.2, YR7)); via(G, 15.2, YR7, 0.6, 0.3)
 
 # ---- target side: lanes to J2 (pins 6..1 = PWR+, PWR-, PLED+, PLED-, RST+, RST-)
 # each lane: one 45-degree bend
@@ -363,11 +371,11 @@ def text(s, x, y, size=0.8, thick=0.13, just="c", layer=pcbnew.F_SilkS, ang=0):
 S, ST = 0.8, 0.13
 for nm, y in (("P", 19.125), ("G", 20.375), ("L", 21.625), ("R", 22.875)):
     text(nm, 6.3, y, S, 0.12, "l")
-text("USB", 7.6, 11.8, S, ST)                # J3
+text("USB", 6.2, 11.8, S, ST)                # J3
 text("ON", 26.0, 7.4, S, ST)                 # SW1 slides toward pad 1 for ON
 text("VBUS", 28.6, 7.6, S, ST)               # D1: target is powering the KVM
-text("PWR", KX, C2 - 1.27 - 1.55, S, ST)     # D3: power command sent
-text("RST", 9.9, 26.0, S, ST)                # D4 (with R7): reset command sent
+text("PWR", KX + 0.5, YR4 - 1.65, S, ST)            # D3: power command sent
+text("RST", KX, YR7 + 1.65, S, ST)            # D4: reset command sent
 text("TGT", 32.9, 15.95, S, ST)               # D2: target is on
 text("BYP", 35.6, 19.25, S, ST)
 text("KVM", 15.5, 28.6, 0.8, 0.13)

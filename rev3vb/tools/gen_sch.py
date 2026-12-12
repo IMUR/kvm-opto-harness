@@ -196,7 +196,7 @@ part("Connector_Generic:Conn_01x06", "J2", "MOBO", 238.76, 88.9, 0,
 # power button: GPIO -> 390 -> opto LED; 10k boot guard; 1k + LED = "command sent"
 R("R1", "390", 91.44, 45.72, 90, "PWR_DRV", "PWR_A")
 R("R2", "10k", 73.66, 55.88, 0, "PWR_DRV", "GND")
-R("R6", "1k", 91.44, 60.96, 90, "PWR_DRV", "PWR_LED")
+R("R4", "1k", 91.44, 60.96, 90, "PWR_DRV", "PWR_LED")
 LED("D3", "yellow 0805", 104.14, 71.12, "GND", "PWR_LED")
 OPTO("U1", UX, 50.8, ("PWR_A", "GND", "PWR_SW-", "PWR_SW+"))
 
@@ -208,7 +208,7 @@ part("Jumper:SolderJumper_2_Open", "JP1", "bypass D2 (0603 pads, bridge or 0R)",
      refoff=(0, -3.5), valoff=(0, 3.5))
 
 # reset: same shape as the power button
-R("R4", "390", 91.44, 124.46, 90, "RST_DRV", "RST_A")
+R("R6", "390", 91.44, 124.46, 90, "RST_DRV", "RST_A")
 R("R5", "10k", 73.66, 134.62, 0, "RST_DRV", "GND")
 R("R7", "1k", 91.44, 139.7, 90, "RST_DRV", "RST_LED")
 LED("D4", "yellow 0805", 104.14, 144.78, "GND", "RST_LED")

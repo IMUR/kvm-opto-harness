@@ -2,7 +2,7 @@
 
 Same 45 x 30 mm outline and the same J1/J2/J3 pinouts as rev 2, so rev 2 cables fit. Every part is SMD on the top side, so the board takes one stencil and a hot plate; the only through-hole items are the USB-C shell tabs.
 
-The HDMI-to-CSI adapter's hole pattern sits 3.5 mm from one edge and 11.5 mm from the other. Rev 2 had it on the KVM side; rev 3 VB puts it on the target side, as the adapter needs. Both 4-pin PicoBlades (KVM and USB) sit side by side on the KVM edge; the USB-C and the 6-pin share the target edge. Two of the adapter's four holes are used (diagonal corners): the one under the USB-C and the one by the KVM-side parts column are dropped.
+The HDMI-to-CSI adapter's hole pattern sits 3.5 mm from one edge and 11.5 mm from the other. Rev 2 had it on the KVM side; rev 3 VB puts it on the target side, as the adapter needs. Both 4-pin PicoBlades (KVM and USB) sit side by side on the KVM edge; the USB-C and the 6-pin share the target edge. Three of the adapter's four holes are used; the one under the USB-C is dropped. On the KVM side the six resistors stack in one column below the third hole, numbered by channel: R1, R2, R4 for power and R5, R6, R7 for reset (R3 is the target-side sense resistor).
 
 ![top](docs/rev3vb-top.png)
 
@@ -17,7 +17,7 @@ The HDMI-to-CSI adapter's hole pattern sits 3.5 mm from one edge and 11.5 mm fro
 | V switch | SK12D07VG3 through-hole | SMD right-angle slide switch; actuator sticks out about 0.6 mm past the edge |
 | Indicators | none | D1 VBUS (red), D2 target on (green), D3 PWR sent, D4 RST sent (yellow) |
 | USB V lane | J3 to SW1 to J4 | USB-C to F1 PTC 0.5 A to SW1 to U6 CH213K ideal diode to J3 |
-| Holes | 3, mirrored against the adapter | 2 diagonal holes on the adapter's pattern |
+| Holes | 3, mirrored against the adapter | 3 on the adapter's pattern (the one under the USB-C is dropped) |
 | Opto pitch | 5.7 / 6.755 mm | even 5.7 mm |
 | Grounds | P4 GND pour (back) | P4 GND pour (back, KVM side) plus a separate USB_GND pour under the USB lane |
 

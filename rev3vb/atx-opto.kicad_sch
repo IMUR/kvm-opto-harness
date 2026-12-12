@@ -1114,8 +1114,8 @@
   )
   (symbol (lib_id "Device:R") (at 91.44 60.96 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
-    (uuid cb4d6d93-34b2-5a01-bb4a-d76cd1a54651)
-    (property "Reference" "R6" (at 91.44 57.96 0)
+    (uuid 98bf6c4d-403e-5ab8-a8d2-97d770af6cb2)
+    (property "Reference" "R4" (at 91.44 57.96 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "1k" (at 91.44 63.96 0)
@@ -1127,12 +1127,12 @@
     (property "Datasheet" "~" (at 91.44 60.96 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (pin "1" (uuid b7aa67f6-8eca-58c7-a494-1696a8ddd78b))
-    (pin "2" (uuid c36a7717-6bd3-5d15-b28a-c7a5b54d7c14))
+    (pin "1" (uuid a91fed50-cda8-5245-be4f-47a8d2fa5b09))
+    (pin "2" (uuid fcc8f537-bbe5-5231-8a70-3231e7647697))
     (instances
       (project "atx-opto"
         (path "/d2033b41-db6b-5bdc-a804-a73d60448ec0"
-          (reference "R6") (unit 1)
+          (reference "R4") (unit 1)
         )
       )
     )
@@ -1437,8 +1437,8 @@
   )
   (symbol (lib_id "Device:R") (at 91.44 124.46 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
-    (uuid 98bf6c4d-403e-5ab8-a8d2-97d770af6cb2)
-    (property "Reference" "R4" (at 91.44 121.46 0)
+    (uuid cb4d6d93-34b2-5a01-bb4a-d76cd1a54651)
+    (property "Reference" "R6" (at 91.44 121.46 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "390" (at 91.44 127.46 0)
@@ -1450,12 +1450,12 @@
     (property "Datasheet" "~" (at 91.44 124.46 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (pin "1" (uuid a91fed50-cda8-5245-be4f-47a8d2fa5b09))
-    (pin "2" (uuid fcc8f537-bbe5-5231-8a70-3231e7647697))
+    (pin "1" (uuid b7aa67f6-8eca-58c7-a494-1696a8ddd78b))
+    (pin "2" (uuid c36a7717-6bd3-5d15-b28a-c7a5b54d7c14))
     (instances
       (project "atx-opto"
         (path "/d2033b41-db6b-5bdc-a804-a73d60448ec0"
-          (reference "R4") (unit 1)
+          (reference "R6") (unit 1)
         )
       )
     )

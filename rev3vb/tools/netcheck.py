@@ -4,10 +4,10 @@ import re, sys
 
 INTENT = {
     # KVM side (P4 GND referenced)
-    "PWR_DRV": "J1.1 R1.1 R2.1 R6.1", "PWR_A": "R1.2 U1.1", "PWR_LED": "R6.2 D3.2",
+    "PWR_DRV": "J1.1 R1.1 R2.1 R4.1", "PWR_A": "R1.2 U1.1", "PWR_LED": "R4.2 D3.2",
     "GND": "J1.2 R2.2 U1.2 U2.3 U3.2 R5.2 D3.1 D4.1",
     "LED_SENSE": "J1.3 U2.4",
-    "RST_DRV": "J1.4 R4.1 R5.1 R7.1", "RST_A": "R4.2 U3.1", "RST_LED": "R7.2 D4.2",
+    "RST_DRV": "J1.4 R6.1 R5.1 R7.1", "RST_A": "R6.2 U3.1", "RST_LED": "R7.2 D4.2",
     # target side (floating)
     "PWR_SW+": "U1.4 J2.6", "PWR_SW-": "U1.3 J2.5",
     "PLED+": "J2.4 R3.1", "PLED_R": "R3.2 D2.2 JP1.2", "PLED_A": "D2.1 JP1.1 U2.1", "PLED-": "U2.2 J2.3",
